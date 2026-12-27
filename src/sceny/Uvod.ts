@@ -115,11 +115,16 @@ export class Uvod extends Phaser.Scene {
 
     this.tecka.on("pointerup", () => {
       napoveda.setVisible(false);
+      // hlášky jdou popořadě; po poslední se Tečka zatočí a začíná se znovu od druhé
       this.pocetTuknuti++;
       const poradi = this.pocetTuknuti % t.hlasky.length;
-      ukazBublinu(t.hlasky[poradi]);
-      if (poradi === t.hlasky.length - 1) this.teckaSeZatoci();
-      else this.teckaPoskoci();
+      if (poradi === 0) {
+        ukazBublinu(t.toceni);
+        this.teckaSeZatoci();
+      } else {
+        ukazBublinu(t.hlasky[poradi]);
+        this.teckaPoskoci();
+      }
     });
   }
 
