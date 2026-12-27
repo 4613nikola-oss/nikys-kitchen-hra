@@ -1,21 +1,37 @@
-// Úvodní obrazovka: titulní strana novin, Tečka v komiksovém okénku, tlačítko Hrát.
+// Úvodní obrazovka: titulní strana novin, Tečka v komiksovém okénku (dá se na ni ťukat),
+// tlačítko Hrát a „menu dne“ s minihrami. V pozadí padají suroviny.
 import * as Phaser from "phaser";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
-import { nactiJazyk, texty, ulozJazyk, type Jazyk } from "../texty/jazyk";
+import { klicSuroviny, nactiObrazkySurovin } from "../suroviny";
+import { nactiJazyk, texty, ulozJazyk, type Jazyk, type Texty } from "../texty/jazyk";
 import { vytvorBublinu } from "../ui/bublina";
+import { vytvorKartuHry } from "../ui/kartaHry";
+import { spustPadajiciSuroviny } from "../ui/padajiciSuroviny";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 import { vytvorTlacitko } from "../ui/tlacitko";
 
 // Rozvržení obrazovky (hra má 720 × 960, viz main.ts)
 const OKRAJ = 40;
 const HLAVICKA = { horniLinka: 60, dolniLinka: 98, nazevY: 180, podtitulY: 250 };
-const OKENKO = { stredY: 520, sirka: 600, vyska: 420, stin: 10 };
+const OKENKO = { stredY: 470, sirka: 600, vyska: 330, stin: 10 };
 // Polohy v okénku se počítají od jeho středu
-const TECKA = { posunX: 40, posunY: 85, odStreduKHlave: 112 };  // obrázek má 260 × 260
-const BUBLINA = { posunX: -40, posunY: -120, sirka: 460 };
+const TECKA = { velikost: 220, posunX: 60, posunY: 60, odStreduKHlave: 112 };
+const BUBLINA = { posunX: -40, posunY: -105, sirka: 460 };
+const TUKNI_NA_ME = { posunX: -150, posunY: 95 };
+const TLACITKO_HRAT_Y = 700;
+const MENU = { nadpisY: 792, kartyY: 880, rozestup: 220 };
+
+// Obrázky Tečky: v klidu, když se raduje, a když slaví (točí se)
+const TECKA_KLID = "tecka-ahoj";
+const TECKA_RADOST = "tecka-radost";
+const TECKA_SLAVI = "tecka-slavi";
+const TECKA_VARI = "tecka-vari";
 
 export class Uvod extends Phaser.Scene {
   private jazyk: Jazyk = nactiJazyk();
+  private tecka!: Phaser.GameObjects.Image;
+  private bublina?: Phaser.GameObjects.Container;
+  private pocetTuknuti = 0;
 
   constructor() {
     super("Uvod");
@@ -23,20 +39,25 @@ export class Uvod extends Phaser.Scene {
 
   /** Načte obrázky dřív, než se obrazovka ukáže */
   preload() {
-    this.load.svg("tecka-ahoj", "obrazky/tecka/ahoj.svg", { width: 260, height: 260 });
+    const { velikost } = TECKA;
+    for (const klic of [TECKA_KLID, TECKA_RADOST, TECKA_SLAVI]) {
+      const soubor = klic.replace("tecka-", "");
+      this.load.svg(klic, `obrazky/tecka/${soubor}.svg`, { width: velikost, height: velikost });
+    }
+    this.load.svg(TECKA_VARI, "obrazky/tecka/vari.svg", { width: 96, height: 96 });
+    nactiObrazkySurovin(this, 96);
   }
 
-  /** Postaví obrazovku (spustí se jednou, po načtení) */
+  /** Postaví obrazovku (spustí se po načtení a znovu po přepnutí jazyka) */
   create() {
     const t = texty(this.jazyk).uvod;
-    const stred = this.scale.width / 2;
+    this.pocetTuknuti = 0;
 
+    spustPadajiciSuroviny(this);   // první = úplně vzadu
     this.vytvorHlavicku(t.hlavicka, t.nazev, t.podtitul);
-    this.vytvorOkenkoSTeckou(t.bublina);
-
-    const hrat = () => this.ukazHlasku(t.pripravujeme);
-    vytvorTlacitko(this, stred, 830, t.hrat, hrat);
-    this.input.keyboard?.on("keydown-ENTER", hrat);
+    this.vytvorOkenkoSTeckou(t);
+    this.vytvorTlacitkoHrat(t);
+    this.vytvorMenu(t);
 
     // přepínač jazyka v pravém horním rohu, nad novinovou hlavičkou
     vytvorTlacitko(this, this.scale.width - OKRAJ - 36, 28, t.prepnoutJazyk, () => this.prepniJazyk(), {
@@ -62,20 +83,97 @@ export class Uvod extends Phaser.Scene {
     }).setOrigin(0.5);
   }
 
-  /** Žluté komiksové okénko s tmavým obrysem a stínem, v něm Tečka a bublina */
-  private vytvorOkenkoSTeckou(textBubliny: string) {
+  /** Žluté komiksové okénko, v něm Tečka (dá se na ni ťuknout) a bublina nad ní */
+  private vytvorOkenkoSTeckou(t: Texty["uvod"]) {
     const stred = this.scale.width / 2;
     const { stredY, sirka, vyska, stin } = OKENKO;
     this.add.rectangle(stred + stin, stredY + stin, sirka, vyska, BARVY.inkoust);
     this.add.rectangle(stred, stredY, sirka, vyska, BARVY.horcice).setStrokeStyle(5, BARVY.inkoust);
 
-    // Tečka dole uprostřed okénka, bublina nad ní, ocásek míří na její hlavu
-    const tecka = this.add.image(stred + TECKA.posunX, stredY + TECKA.posunY, "tecka-ahoj");
+    // Tečka je v „krabičce“ (container): krabička se pohupuje, Tečka v ní skáče a točí se.
+    // Kdyby obojí dělal jeden objekt, animace by se praly.
+    const krabicka = this.add.container(stred + TECKA.posunX, stredY + TECKA.posunY);
+    this.tecka = this.add.image(0, 0, TECKA_KLID).setInteractive({ useHandCursor: true });
+    krabicka.add(this.tecka);
     if (!chceOmezitPohyb()) {
-      this.tweens.add({ targets: tecka, y: tecka.y - 15, duration: 1400, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+      this.tweens.add({ targets: krabicka, y: krabicka.y - 12, duration: 1400, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     }
-    const nadHlavou = { x: tecka.x, y: tecka.y - TECKA.odStreduKHlave };
-    vytvorBublinu(this, stred + BUBLINA.posunX, stredY + BUBLINA.posunY, textBubliny, nadHlavou, BUBLINA.sirka);
+
+    const napoveda = this.add.text(stred + TUKNI_NA_ME.posunX, stredY + TUKNI_NA_ME.posunY, t.tukniNaMe.toUpperCase(), {
+      fontFamily: PISMA.komiks, fontSize: "28px", color: BARVY_TEXTU.inkoust,
+    }).setOrigin(0.5).setAngle(-6);
+
+    const nadHlavou = { x: krabicka.x, y: krabicka.y - TECKA.odStreduKHlave };
+    const ukazBublinu = (text: string) => {
+      this.bublina?.destroy();
+      this.bublina = vytvorBublinu(this, stred + BUBLINA.posunX, stredY + BUBLINA.posunY, text, nadHlavou, BUBLINA.sirka);
+      if (!chceOmezitPohyb()) {
+        this.tweens.add({ targets: this.bublina, scale: { from: 0.85, to: 1 }, duration: 160, ease: "Back.out" });
+      }
+    };
+    ukazBublinu(t.hlasky[0]);
+
+    this.tecka.on("pointerup", () => {
+      napoveda.setVisible(false);
+      this.pocetTuknuti++;
+      const poradi = this.pocetTuknuti % t.hlasky.length;
+      ukazBublinu(t.hlasky[poradi]);
+      if (poradi === t.hlasky.length - 1) this.teckaSeZatoci();
+      else this.teckaPoskoci();
+    });
+  }
+
+  /** Tečka se zaraduje a poskočí */
+  private teckaPoskoci() {
+    this.tecka.setTexture(TECKA_RADOST);
+    if (!chceOmezitPohyb()) {
+      this.tweens.add({ targets: this.tecka, y: -40, duration: 180, yoyo: true, ease: "Quad.out" });
+    }
+    this.time.delayedCall(900, () => this.tecka.setTexture(TECKA_KLID));
+  }
+
+  /** Odměna za vytrvalé ťukání: Tečka slaví a dvakrát se otočí */
+  private teckaSeZatoci() {
+    this.tecka.setTexture(TECKA_SLAVI);
+    if (!chceOmezitPohyb()) {
+      this.tweens.add({ targets: this.tecka, angle: 720, duration: 900, ease: "Cubic.inOut", onComplete: () => this.tecka.setAngle(0) });
+    }
+    this.time.delayedCall(1400, () => this.tecka.setTexture(TECKA_KLID));
+  }
+
+  /** Velké tlačítko Hrát, které jemně „dýchá“, aby se na něj chtělo kliknout */
+  private vytvorTlacitkoHrat(t: Texty["uvod"]) {
+    const hrat = () => this.ukazHlasku(t.pripravujeme);
+    const tlacitko = vytvorTlacitko(this, this.scale.width / 2, TLACITKO_HRAT_Y, t.hrat, hrat);
+    if (!chceOmezitPohyb()) {
+      this.tweens.add({ targets: tlacitko, scale: 1.06, duration: 700, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+    }
+    this.input.keyboard?.on("keydown-ENTER", hrat);
+  }
+
+  /** „Dnes v menu“: nadpis mezi linkami a tři karty miniher */
+  private vytvorMenu(t: Texty["uvod"]) {
+    const W = this.scale.width;
+    const stred = W / 2;
+    const nadpis = this.add.text(stred, MENU.nadpisY, t.menu, {
+      fontFamily: PISMA.nadpis, fontStyle: "900", fontSize: "26px", color: BARVY_TEXTU.inkoust, letterSpacing: 3,
+      backgroundColor: "#f4efe2", padding: { x: 14, y: 0 },
+    }).setOrigin(0.5);
+    // linka za nadpisem – nadpis má barvu papíru, takže linku uprostřed „přeruší“
+    this.add.graphics().lineStyle(3, BARVY.inkoust).lineBetween(OKRAJ, MENU.nadpisY, W - OKRAJ, MENU.nadpisY);
+    nadpis.setDepth(1);
+
+    const zamceno = () => this.ukazHlasku(t.zamceno);
+    const karty = [
+      { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.ukazHlasku(t.pripravujeme) },
+      { nazev: t.hry.kulicka, obrazek: klicSuroviny("jahoda"), odemcena: false, akce: zamceno },
+      { nazev: t.hry.trh, obrazek: klicSuroviny("mrkev"), odemcena: false, akce: zamceno },
+    ];
+    karty.forEach((karta, i) => {
+      const x = stred + (i - 1) * MENU.rozestup;
+      const stitek = karta.odemcena ? t.stitekHraj : t.stitekBrzy;
+      vytvorKartuHry(this, x, MENU.kartyY, { ...karta, stitek }, karta.akce);
+    });
   }
 
   /** Přepne češtinu ↔ angličtinu a postaví obrazovku znovu */
@@ -87,10 +185,10 @@ export class Uvod extends Phaser.Scene {
 
   /** Krátká hláška dole (jako „toast“ v appce), po 2,5 s zmizí */
   private ukazHlasku(text: string) {
-    const hlaska = this.add.text(this.scale.width / 2, 910, text, {
+    const hlaska = this.add.text(this.scale.width / 2, TLACITKO_HRAT_Y + 50, text, {
       fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.bila,
       backgroundColor: "#1f1d1a", padding: { x: 18, y: 10 },
-    }).setOrigin(0.5);
+    }).setOrigin(0.5).setDepth(10);
     this.time.delayedCall(2500, () => hlaska.destroy());
   }
 }

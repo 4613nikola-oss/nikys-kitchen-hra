@@ -3,10 +3,26 @@
     "hlavicka": "ČERSTVÉ VYDÁNÍ · ZDARMA A BEZ VÝČITEK",
     "nazev": "TEČKA VAŘÍ",
     "podtitul": "Hra Niky's Kitchen",
-    "bublina": "Ahoj! Pomůžeš mi uvařit tajný recept?",
+    "hlasky": [
+      "Ahoj! Pomůžeš mi uvařit tajný recept?",
+      "Hihi, to lechtá!",
+      "Jsem Tečka. Umím se proměnit v cokoli!",
+      "Psst… v Hrnci čeká tajný recept.",
+      "Ještě jednou a začnu se kutálet!",
+      "Jůůů! Točí se mi hlava!"
+    ],
+    "tukniNaMe": "ťukni na mě",
     "hrat": "Hrát",
-    "pripravujeme": "Hrnec se teprve připravuje – to bude krok 2!",
-    "prepnoutJazyk": "EN"
+    "pripravujeme": "Hrnec se teprve vaří – to bude krok 2!",
+    "prepnoutJazyk": "EN",
+    "menu": "DNES V MENU",
+    "hry": {
+      "hrnec": "Hrnec",
+      "kulicka": "Žravá kulička",
+      "trh": "Trh"
+    },
+    "stitekHraj": "HRAJ!",
+    "stitekBrzy": "BRZY",
+    "zamceno": "Tahle hra se ještě vaří. Brzy!"
   }
 }
-
