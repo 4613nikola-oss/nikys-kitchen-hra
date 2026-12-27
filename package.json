@@ -1,0 +1,19 @@
+{
+  "name": "nikys-kitchen-hra",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Minihry s Tečkou pro Niky's Kitchen – první je Hrnec",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "kontrola": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

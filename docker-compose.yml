@@ -1,0 +1,14 @@
+# Hra se spouští jen v Dockeru: docker compose up -d → http://localhost:5173
+services:
+  hra:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules   # balíčky zůstanou v Dockeru, ne ve Windows
+
+volumes:
+  node_modules:

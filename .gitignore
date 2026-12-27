@@ -1,0 +1,22 @@
+# Soubory, které se nikdy nenahrají na GitHub
+node_modules/
+dist/
+
+# Soukromá složka a tajné údaje
+soukrome/
+.env*
+*.pem
+*.key
+*heslo*
+*hesla*
+*password*
+*secret*
+*token*
+
+# Archivy a systémové soubory
+*.zip
+*.rar
+*.7z
+Thumbs.db
+desktop.ini
+.DS_Store

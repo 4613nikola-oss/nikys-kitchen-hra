@@ -1,0 +1,3 @@
+# Konce řádků vždy jako na Linuxu (LF) – stejné ve Windows, v Dockeru i na GitHubu
+* text=auto eol=lf
+*.svg text eol=lf
