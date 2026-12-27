@@ -10,6 +10,9 @@ import { vytvorTlacitko } from "../ui/tlacitko";
 const OKRAJ = 40;
 const HLAVICKA = { horniLinka: 60, dolniLinka: 98, nazevY: 180, podtitulY: 250 };
 const OKENKO = { stredY: 520, sirka: 600, vyska: 420, stin: 10 };
+// Polohy v okénku se počítají od jeho středu
+const TECKA = { posunX: 40, posunY: 85, odStreduKHlave: 112 };  // obrázek má 260 × 260
+const BUBLINA = { posunX: -40, posunY: -120, sirka: 460 };
 
 export class Uvod extends Phaser.Scene {
   private jazyk: Jazyk = nactiJazyk();
@@ -66,11 +69,13 @@ export class Uvod extends Phaser.Scene {
     this.add.rectangle(stred + stin, stredY + stin, sirka, vyska, BARVY.inkoust);
     this.add.rectangle(stred, stredY, sirka, vyska, BARVY.horcice).setStrokeStyle(5, BARVY.inkoust);
 
-    const tecka = this.add.image(stred + 130, stredY + 80, "tecka-ahoj");
+    // Tečka dole uprostřed okénka, bublina nad ní, ocásek míří na její hlavu
+    const tecka = this.add.image(stred + TECKA.posunX, stredY + TECKA.posunY, "tecka-ahoj");
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: tecka, y: tecka.y - 15, duration: 1400, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     }
-    vytvorBublinu(this, stred - 110, stredY - 100, textBubliny, 320);
+    const nadHlavou = { x: tecka.x, y: tecka.y - TECKA.odStreduKHlave };
+    vytvorBublinu(this, stred + BUBLINA.posunX, stredY + BUBLINA.posunY, textBubliny, nadHlavou, BUBLINA.sirka);
   }
 
   /** Přepne češtinu ↔ angličtinu a postaví obrazovku znovu */

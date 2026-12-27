@@ -28,3 +28,4 @@ export const PISMA = {
   text: "Plus Jakarta Sans",
   komiks: "Bangers",
 } as const;
+
