@@ -33,7 +33,7 @@ export function vytvorKartuHry(
   // štítek vpravo nahoře, mírně natočený jako razítko
   const stitek = scena.add.text(SIRKA / 2 - 12, -VYSKA / 2 + 4, karta.stitek, {
     fontFamily: PISMA.komiks, fontSize: "22px", color: BARVY_TEXTU.bila,
-    backgroundColor: karta.odemcena ? "#3d5233" : "#5c544a", padding: { x: 8, y: 2 },
+    backgroundColor: karta.odemcena ? BARVY_TEXTU.zelena : BARVY_TEXTU.tlumeny, padding: { x: 8, y: 2 },
   }).setOrigin(1, 0.5).setAngle(6);
 
   const prvek = scena.add.container(x, y, [stin, plocha, obrazek, nazev, stitek]);

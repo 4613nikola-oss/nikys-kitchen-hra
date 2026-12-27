@@ -14,7 +14,6 @@
     "toceni": "Jůůů! Točí se mi hlava!",
     "tukniNaMe": "ťukni na mě",
     "hrat": "Hrát",
-    "pripravujeme": "Hrnec se teprve vaří – to bude krok 2!",
     "prepnoutJazyk": "EN",
     "menu": "DNES V MENU",
     "hry": {
@@ -25,5 +24,24 @@
     "stitekHraj": "HRAJ!",
     "stitekBrzy": "BRZY",
     "zamceno": "Tahle hra se ještě vaří. Brzy!"
+  },
+  "hrnec": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "recept": "RECEPT: ZELENINOVÁ POLÉVKA",
+    "napoveda": "Přetáhni surovinu do hrnce, nebo na ni ťukni",
+    "start": "Uvař polévku, než dojde čas!",
+    "spravne": ["Mňam!", "Přesně tak!", "Voní to!", "Jen tak dál!"],
+    "uzDost": "Tohohle už je dost!",
+    "nepatri": "To do polévky nepatří!",
+    "zkazene": "Fuj, zkažené!",
+    "varovaniZkazene": "Pozor, něco se kazí!",
+    "konecHotovo": "Polévka je hotová!",
+    "konecCas": "Čas vypršel!",
+    "konecSouhrn": "Body: {body} · Chyby: {chyby}",
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Dobrý začátek!", "Skvělá práce!", "Mistrovský kuchař!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
   }
 }

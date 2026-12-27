@@ -1,5 +1,6 @@
 // Vstup do hry: nastavení Phaseru a spuštění první obrazovky.
 import * as Phaser from "phaser";
+import { Hrnec } from "./sceny/Hrnec";
 import { Uvod } from "./sceny/Uvod";
 import { BARVY, PISMA } from "./styl";
 
@@ -15,7 +16,7 @@ const nastaveni: Phaser.Types.Core.GameConfig = {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [Uvod],                // seznam obrazovek; další přidáme v kroku 2
+  scene: [Uvod, Hrnec],         // seznam obrazovek; první v seznamu se spustí sama
 };
 
 // Písma z Google Fonts se načítají chvilku. Počkáme na ně, jinak by Phaser

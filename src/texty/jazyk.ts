@@ -26,3 +26,8 @@ export function ulozJazyk(jazyk: Jazyk): void {
 export function texty(jazyk: Jazyk): Texty {
   return TEXTY[jazyk];
 }
+
+/** Doplní čísla do textu: doplnText("Body: {body}", { body: 30 }) → "Body: 30" */
+export function doplnText(sablona: string, hodnoty: Record<string, string | number>): string {
+  return sablona.replace(/\{(\w+)\}/g, (cele, klic: string) => String(hodnoty[klic] ?? cele));
+}

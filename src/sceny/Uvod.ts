@@ -3,6 +3,7 @@
 import * as Phaser from "phaser";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { klicSuroviny, nactiObrazkySurovin } from "../suroviny";
+import { klicTecky, nactiTecku } from "../tecka";
 import { nactiJazyk, texty, ulozJazyk, type Jazyk, type Texty } from "../texty/jazyk";
 import { vytvorBublinu } from "../ui/bublina";
 import { vytvorKartuHry } from "../ui/kartaHry";
@@ -21,11 +22,12 @@ const TUKNI_NA_ME = { posunX: -150, posunY: 95 };
 const TLACITKO_HRAT_Y = 700;
 const MENU = { nadpisY: 792, kartyY: 880, rozestup: 220 };
 
-// Obrázky Tečky: v klidu, když se raduje, a když slaví (točí se)
-const TECKA_KLID = "tecka-ahoj";
-const TECKA_RADOST = "tecka-radost";
-const TECKA_SLAVI = "tecka-slavi";
-const TECKA_VARI = "tecka-vari";
+// Obrázky Tečky: velká v okénku (v klidu, když se raduje, když slaví) a malá na kartě Hrnce
+const TECKA_KLID = klicTecky("ahoj", TECKA.velikost);
+const TECKA_RADOST = klicTecky("radost", TECKA.velikost);
+const TECKA_SLAVI = klicTecky("slavi", TECKA.velikost);
+const VELIKOST_NA_KARTE = 96;
+const TECKA_VARI = klicTecky("vari", VELIKOST_NA_KARTE);
 
 export class Uvod extends Phaser.Scene {
   private jazyk: Jazyk = nactiJazyk();
@@ -39,12 +41,8 @@ export class Uvod extends Phaser.Scene {
 
   /** Načte obrázky dřív, než se obrazovka ukáže */
   preload() {
-    const { velikost } = TECKA;
-    for (const klic of [TECKA_KLID, TECKA_RADOST, TECKA_SLAVI]) {
-      const soubor = klic.replace("tecka-", "");
-      this.load.svg(klic, `obrazky/tecka/${soubor}.svg`, { width: velikost, height: velikost });
-    }
-    this.load.svg(TECKA_VARI, "obrazky/tecka/vari.svg", { width: 96, height: 96 });
+    nactiTecku(this, ["ahoj", "radost", "slavi"], TECKA.velikost);
+    nactiTecku(this, ["vari"], VELIKOST_NA_KARTE);
     nactiObrazkySurovin(this, 96);
   }
 
@@ -148,7 +146,7 @@ export class Uvod extends Phaser.Scene {
 
   /** Velké tlačítko Hrát, které jemně „dýchá“, aby se na něj chtělo kliknout */
   private vytvorTlacitkoHrat(t: Texty["uvod"]) {
-    const hrat = () => this.ukazHlasku(t.pripravujeme);
+    const hrat = () => this.scene.start("Hrnec");
     const tlacitko = vytvorTlacitko(this, this.scale.width / 2, TLACITKO_HRAT_Y, t.hrat, hrat);
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: tlacitko, scale: 1.06, duration: 700, yoyo: true, repeat: -1, ease: "Sine.inOut" });
@@ -162,7 +160,7 @@ export class Uvod extends Phaser.Scene {
     const stred = W / 2;
     const nadpis = this.add.text(stred, MENU.nadpisY, t.menu, {
       fontFamily: PISMA.nadpis, fontStyle: "900", fontSize: "26px", color: BARVY_TEXTU.inkoust, letterSpacing: 3,
-      backgroundColor: "#f4efe2", padding: { x: 14, y: 0 },
+      backgroundColor: BARVY_TEXTU.papir, padding: { x: 14, y: 0 },
     }).setOrigin(0.5);
     // linka za nadpisem – nadpis má barvu papíru, takže linku uprostřed „přeruší“
     this.add.graphics().lineStyle(3, BARVY.inkoust).lineBetween(OKRAJ, MENU.nadpisY, W - OKRAJ, MENU.nadpisY);
@@ -170,7 +168,7 @@ export class Uvod extends Phaser.Scene {
 
     const zamceno = () => this.ukazHlasku(t.zamceno);
     const karty = [
-      { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.ukazHlasku(t.pripravujeme) },
+      { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.scene.start("Hrnec") },
       { nazev: t.hry.kulicka, obrazek: klicSuroviny("jahoda"), odemcena: false, akce: zamceno },
       { nazev: t.hry.trh, obrazek: klicSuroviny("mrkev"), odemcena: false, akce: zamceno },
     ];
@@ -192,7 +190,7 @@ export class Uvod extends Phaser.Scene {
   private ukazHlasku(text: string) {
     const hlaska = this.add.text(this.scale.width / 2, TLACITKO_HRAT_Y + 50, text, {
       fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.bila,
-      backgroundColor: "#1f1d1a", padding: { x: 18, y: 10 },
+      backgroundColor: BARVY_TEXTU.tmavePozadi, padding: { x: 18, y: 10 },
     }).setOrigin(0.5).setDepth(10);
     this.time.delayedCall(2500, () => hlaska.destroy());
   }

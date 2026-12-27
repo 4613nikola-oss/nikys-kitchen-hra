@@ -19,6 +19,9 @@ export const BARVY_TEXTU = {
   inkoust: "#1f1d1a",
   zelena: "#3d5233",
   tlumeny: "#5c544a",
+  terakota: "#a24e33",   // chyby a mínusové body (5,4 : 1 na papíře)
+  papir: "#f4efe2",      // pozadí textu, který má „přerušit“ linku
+  tmavePozadi: "#1f1d1a",
   bila: "#ffffff",
 } as const;
 

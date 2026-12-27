@@ -14,7 +14,6 @@
     "toceni": "Wheee! I'm so dizzy!",
     "tukniNaMe": "tap me",
     "hrat": "Play",
-    "pripravujeme": "The pot is still cooking – that's step 2!",
     "prepnoutJazyk": "CZ",
     "menu": "TODAY'S MENU",
     "hry": {
@@ -25,5 +24,24 @@
     "stitekHraj": "PLAY!",
     "stitekBrzy": "SOON",
     "zamceno": "This game is still cooking. Soon!"
+  },
+  "hrnec": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "recept": "RECIPE: VEGETABLE SOUP",
+    "napoveda": "Drag an ingredient into the pot, or tap it",
+    "start": "Cook the soup before time runs out!",
+    "spravne": ["Yum!", "Exactly!", "Smells great!", "Keep going!"],
+    "uzDost": "We have enough of that!",
+    "nepatri": "That doesn't go in soup!",
+    "zkazene": "Yuck, it's rotten!",
+    "varovaniZkazene": "Careful, something is going bad!",
+    "konecHotovo": "The soup is ready!",
+    "konecCas": "Time's up!",
+    "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
+    "konecHvezdy": ["Try again, you'll get it next time!", "Good start!", "Great job!", "Master chef!"],
+    "znovu": "Again",
+    "menu": "Menu"
   }
 }

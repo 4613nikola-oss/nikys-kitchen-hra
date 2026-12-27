@@ -21,6 +21,7 @@ Vzhled je stejný jako na webu: novinový a komiksový styl, barvy a písma Niky
 docker compose up -d                                    # hra → http://localhost:5173
 docker compose logs -f hra                              # co se děje (Ctrl+C ukončí výpis)
 docker compose run --rm --no-deps hra npm run kontrola  # kontrola typů (TypeScript)
+docker compose run --rm --no-deps hra npm test          # testy pravidel (Node test runner)
 docker compose run --rm --no-deps hra npm run build     # hotová hra do složky dist/
 docker compose down                                     # zastavit
 ```
@@ -34,16 +35,27 @@ index.html            stránka s plátnem hry a písmy z Google Fonts
 src/
   main.ts             vstup: nastavení Phaseru (velikost 720 × 960, přizpůsobení oknu), seznam obrazovek
   styl.ts             barvy a písma – jediné místo, kde se mění vzhled
+  suroviny.ts         seznam surovin a načtení jejich obrázků
+  tecka.ts            obrázky Tečky podle nálady (ahoj, radost, jejda…)
   sceny/              obrazovky hry (jedna obrazovka = jeden soubor)
-    Uvod.ts           úvodní obrazovka
+    Uvod.ts           úvodní obrazovka a menu miniher
+    Hrnec.ts          minihra Hrnec – co je vidět a na co se kliká
+  hrnec/              části Hrnce
+    pravidla.ts       body, chyby, hvězdy a všechna čísla obtížnosti (bez kreslení)
+    kresbaHrnce.ts    hrnec s polévkou a párou
+    polozkaNaPolici.ts surovina na polici (i zkažená)
+    konecKola.ts      okno s hvězdami na konci
   ui/                 opakovaně použitelné prvky (jeden prvek = jeden soubor)
     tlacitko.ts       komiksové tlačítko
-    bublina.ts        komiksová bublina
+    bublina.ts        komiksová bublina, ocásek míří na postavu
+    kartaHry.ts       karta minihry v menu
+    padajiciSuroviny.ts ozdoba pozadí
     pristupnost.ts    „omezit pohyb“ a další nastavení přístupnosti
   texty/              všechny texty hry
     cs.json, en.json  čeština a angličtina (stejné klíče, hlídá TypeScript)
-    jazyk.ts          zvolený jazyk a jeho uložení
-public/obrazky/       obrázky (Tečka z webu Niky's Kitchen)
+    jazyk.ts          zvolený jazyk, jeho uložení a doplňování čísel do textů
+testy/                testy pravidel (spouští Node přímo z TypeScriptu)
+public/obrazky/       obrázky: tecka/ (Tečka z webu), suroviny/ (kresby z appky)
 ```
 
 **Pravidla, aby se v kódu dalo vyznat i za rok:**
