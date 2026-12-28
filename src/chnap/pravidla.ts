@@ -1,5 +1,7 @@
 // Pravidla minihry Chňap!: Tečka vyhazuje suroviny do vzduchu a hráč chytá
-// ťuknutím ty z receptu, než spadnou na zem. Zkažené a nepatřící nechá spadnout.
+// ty z receptu, než spadnou na zem. Zkažené a nepatřící nechá spadnout.
+// Hra má tři chody (ovocný salát → zeleninový salát → smoothie). Ve druhém se pravidla
+// otočí: chytá se zelenina a ovoce je najednou špatně.
 // Je tu jen logika, žádné kreslení – proto se dá otestovat (testy/chnap-pravidla.test.ts)
 // a ladit obtížnost na jednom místě.
 import type { Surovina } from "../suroviny";
@@ -7,39 +9,100 @@ import type { Surovina } from "../suroviny";
 /** Kolik kusů které suroviny recept potřebuje */
 export type Recept = Partial<Record<Surovina, number>>;
 
-/** Recept: ovocný salát (16 surovin) */
-export const OVOCNY_SALAT: Recept = { jahoda: 5, banan: 4, jablko: 4, citron: 3 };
+/** Rozsah hodnoty od začátku do konce chodu */
+interface Rozsah {
+  od: number;
+  do: number;
+}
 
-/** Suroviny, které do salátu nepatří (Tečka je vyhazuje jako chyták) */
-export const CHYTAKY: readonly Surovina[] = ["rajce", "mrkev", "brokolice", "syr", "vejce"];
+/** Jeden chod hry: recept, chytáky a jak je těžký */
+export interface Chod {
+  nazev: "ovocnySalat" | "zeleninovySalat" | "smoothie";
+  recept: Recept;
+  /** Suroviny, které do receptu nepatří (Tečka je vyhazuje jako chyták) */
+  chytaky: readonly Surovina[];
+  delka: number;               // s
+  interval: Rozsah;            // ms mezi hody – během chodu se zkracuje
+  rychlost: Rozsah;            // jak rychle suroviny letí (1 = základ)
+  dvojhodOdSekundy: number;    // od kdy Tečka občas hodí dvě rychle po sobě
+  sanceNaDvojhod: Rozsah;
+  kazeniOdSekundy: number;
+  sanceNaZkazenou: Rozsah;
+  /** Šance, že potřebná surovina bude zlatá (bonus navíc) */
+  sanceNaZlatou: number;
+}
 
-/** Všechna čísla, která ovlivňují obtížnost, na jednom místě */
+export type NazevChodu = Chod["nazev"];
+
+/** Nikdy (pro chod bez dvojhodů) */
+const NIKDY = Number.POSITIVE_INFINITY;
+
+/** Tři chody jednoho kola – každý těžší a s něčím novým */
+export const CHODY: readonly Chod[] = [
+  {
+    // 1. chod: rozjezd – jedna surovina po druhé
+    nazev: "ovocnySalat",
+    recept: { jahoda: 4, banan: 3, jablko: 3, citron: 2 },
+    chytaky: ["rajce", "mrkev", "brokolice", "syr", "vejce"],
+    delka: 60,
+    interval: { od: 1300, do: 1050 },
+    rychlost: { od: 1.3, do: 1.45 },
+    dvojhodOdSekundy: NIKDY,
+    sanceNaDvojhod: { od: 0, do: 0 },
+    kazeniOdSekundy: 12,
+    sanceNaZkazenou: { od: 0.1, do: 0.2 },
+    sanceNaZlatou: 0,
+  },
+  {
+    // 2. chod – zvrat: chytá se zelenina, ovoce je teď chyták
+    nazev: "zeleninovySalat",
+    recept: { rajce: 4, mrkev: 3, brokolice: 3, listy: 2 },
+    chytaky: ["jahoda", "banan", "jablko", "citron", "vejce"],
+    delka: 60,
+    interval: { od: 1100, do: 850 },
+    rychlost: { od: 1.45, do: 1.6 },
+    dvojhodOdSekundy: 10,
+    sanceNaDvojhod: { od: 0.2, do: 0.35 },
+    kazeniOdSekundy: 5,
+    sanceNaZkazenou: { od: 0.15, do: 0.25 },
+    sanceNaZlatou: 0,
+  },
+  {
+    // 3. chod – finále: rychle, často dvě naráz a občas zlatá surovina
+    nazev: "smoothie",
+    recept: { banan: 4, jahoda: 4, listy: 3, citron: 1 },
+    chytaky: ["rajce", "mrkev", "brokolice", "vejce", "syr", "jablko"],
+    delka: 60,
+    interval: { od: 850, do: 620 },
+    rychlost: { od: 1.6, do: 1.8 },
+    dvojhodOdSekundy: 0,
+    sanceNaDvojhod: { od: 0.35, do: 0.5 },
+    kazeniOdSekundy: 0,
+    sanceNaZkazenou: { od: 0.2, do: 0.3 },
+    sanceNaZlatou: 0.12,
+  },
+];
+
+/** Všechna čísla, která platí pro celou hru, na jednom místě */
 export const HODNOTY = {
-  delkaKola: 90,               // s
   zivoty: 3,
+  srdickoZaChod: 1,            // za hotový chod se vrátí jedno srdíčko (víc než 3 jich nebude)
 
   bodySpravne: 10,
   bonusKombo: 5,               // navíc za každou správnou od třetí v řadě
   komboOd: 3,
+  bonusZlata: 25,              // navíc za zlatou surovinu
   bodyChyba: -5,
-  bonusZaSekundu: 2,           // za ušetřený čas při dokončení
+  bonusZaSekundu: 2,           // za ušetřený čas při dokončení chodu
 
-  // hody: na začátku jeden za druhým s rozestupem, ke konci rychleji a často dva rychle po sobě
-  interval: { od: 1300, do: 650 },        // ms mezi hody
-  rychlost: { od: 1.3, do: 1.7 },         // jak rychle suroviny letí (1 = základ)
-  dvojhodOdSekundy: 25,
-  sanceNaDvojhod: { od: 0.2, do: 0.45 },  // Tečka hodí dvě suroviny rychle po sobě
-  zpozdeniDruhe: 550,          // ms – druhá vyletí o tolik později, ať se dají chytit obě
+  zpozdeniDruhe: 550,          // ms – druhá ze dvou vyletí o tolik později, ať se dají chytit obě
 
   // Prstem se ťuká rychleji než myší, proto je na mobilu a tabletu všechno svižnější
   naDotyk: { interval: 0.8, rychlost: 1.1 },
   sanceNaPotrebnou: 0.55,      // jinak chyták nebo surovina, které už je dost
 
-  kazeniOdSekundy: 8,
-  sanceNaZkazenou: { od: 0.15, do: 0.35 },
-
   // let (v bodech návrhu 720 × 960 a sekundách): slabší gravitace = suroviny se
-  // ve vzduchu „vznášejí“ skoro dvě sekundy, jako při žonglování
+  // ve vzduchu „vznášejí“ skoro dvě sekundy
   let: {
     // rychlost do strany (px/s): „obe“ = Tečka uprostřed hází vlevo i vpravo,
     // „doprava“ = Tečka v levém rohu (na počítači s miskou) hází jen doprava
@@ -49,8 +112,6 @@ export const HODNOTY = {
     // dvě suroviny po sobě: druhá letí aspoň o tolik px/s jinam do strany, ať nejsou u sebe
     rozestupDvojhodu: 110,
   },
-
-  hvezdy: { triMinCasu: 15 },  // 3 hvězdy = bez chyby a aspoň 15 s v záloze; 2 = max. 1 chyba
 } as const;
 
 /** Druhy chyb – na konci kola se hráči ukáže, které dělal nejčastěji */
@@ -59,9 +120,10 @@ export type DruhChyby = "spadlo" | "uzDost" | "nepatri" | "zkazene";
 /** Co se stalo, když hráč chytil surovinu */
 export type Vysledek = "spravne" | Exclude<DruhChyby, "spadlo">;
 
-/** Jedno kolo hry: co je v misce, body, životy a kombo */
+/** Jedno kolo hry: který je chod, co je v misce, body, životy a kombo */
 export class KoloChnap {
-  readonly recept: Recept;
+  readonly chody: readonly Chod[];
+  private indexChodu = 0;
   private readonly vMisce = new Map<Surovina, number>();
   readonly chybyPodleDruhu: Record<DruhChyby, number> = { spadlo: 0, uzDost: 0, nepatri: 0, zkazene: 0 };
   body = 0;
@@ -69,12 +131,38 @@ export class KoloChnap {
   zivoty: number = HODNOTY.zivoty;
   kombo = 0;
 
-  constructor(recept: Recept) {
-    this.recept = recept;
+  constructor(chody: readonly Chod[] = CHODY) {
+    this.chody = chody;
   }
 
-  /** Hráč chytil surovinu ťuknutím */
-  chyt(surovina: Surovina, zkazena: boolean): Vysledek {
+  get chod(): Chod {
+    return this.chody[this.indexChodu];
+  }
+
+  get recept(): Recept {
+    return this.chod.recept;
+  }
+
+  /** Pořadí chodu od 1 */
+  get cisloChodu(): number {
+    return this.indexChodu + 1;
+  }
+
+  get posledniChod(): boolean {
+    return this.indexChodu === this.chody.length - 1;
+  }
+
+  /** Přejde na další chod: prázdná miska, vrátí se jedno srdíčko */
+  dalsiChod() {
+    if (this.posledniChod) return;
+    this.indexChodu++;
+    this.vMisce.clear();
+    this.kombo = 0;
+    this.zivoty = Math.min(HODNOTY.zivoty, this.zivoty + HODNOTY.srdickoZaChod);
+  }
+
+  /** Hráč chytil surovinu (ťuknutím nebo miskou) */
+  chyt(surovina: Surovina, zkazena: boolean, zlata = false): Vysledek {
     let vysledek: Vysledek;
     if (zkazena) vysledek = "zkazene";
     else if (!(surovina in this.recept)) vysledek = "nepatri";
@@ -84,7 +172,9 @@ export class KoloChnap {
     if (vysledek === "spravne") {
       this.vMisce.set(surovina, (this.vMisce.get(surovina) ?? 0) + 1);
       this.kombo++;
-      this.body += HODNOTY.bodySpravne + (this.kombo >= HODNOTY.komboOd ? HODNOTY.bonusKombo : 0);
+      this.body += HODNOTY.bodySpravne
+        + (this.kombo >= HODNOTY.komboOd ? HODNOTY.bonusKombo : 0)
+        + (zlata ? HODNOTY.bonusZlata : 0);
     } else {
       this.chyba(vysledek);
     }
@@ -132,12 +222,23 @@ export class KoloChnap {
     return Object.keys(this.recept) as Surovina[];
   }
 
+  /** Recept tohoto chodu je hotový */
   get hotovo(): boolean {
     return this.chybejici().length === 0;
   }
 
+  /** Hotové všechny chody */
+  get vsechnoHotovo(): boolean {
+    return this.posledniChod && this.hotovo;
+  }
+
   get prohra(): boolean {
     return this.zivoty === 0;
+  }
+
+  /** Kolik chodů je hotových */
+  get hotoveChody(): number {
+    return this.indexChodu + (this.hotovo ? 1 : 0);
   }
 
   /** Chyba, kterou hráč dělal nejčastěji (null = žádná) – podle ní dostane tip */
@@ -154,47 +255,46 @@ export class KoloChnap {
     this.body += zbyvaSekund * HODNOTY.bonusZaSekundu;
   }
 
-  /** 0 až 3 hvězdy; nedokončený salát = 0 */
-  hvezdy(zbyvaSekund: number): number {
-    if (!this.hotovo) return 0;
-    if (this.chyby === 0 && zbyvaSekund >= HODNOTY.hvezdy.triMinCasu) return 3;
-    if (this.chyby <= 1) return 2;
-    return 1;
+  /** Hvězda za každý hotový chod (0–3) */
+  hvezdy(): number {
+    return Math.min(3, this.hotoveChody);
   }
 }
 
-/** Jak daleko je kolo: 0 = začátek, 1 = konec */
-function postup(uplynuloSekund: number): number {
-  return Math.min(1, Math.max(0, uplynuloSekund / HODNOTY.delkaKola));
+/** Jak daleko je chod: 0 = začátek, 1 = konec */
+function postup(chod: Chod, uplynuloSekund: number): number {
+  return Math.min(1, Math.max(0, uplynuloSekund / chod.delka));
 }
 
-function mezi(rozsah: { od: number; do: number }, kolik: number): number {
+function mezi(rozsah: Rozsah, kolik: number): number {
   return rozsah.od + (rozsah.do - rozsah.od) * kolik;
 }
 
-/** Za kolik ms Tečka hodí znovu – během kola se zkracuje */
-export function intervalHodu(uplynuloSekund: number, prstem = false): number {
-  return mezi(HODNOTY.interval, postup(uplynuloSekund)) * (prstem ? HODNOTY.naDotyk.interval : 1);
+/** Za kolik ms Tečka hodí znovu – během chodu se zkracuje */
+export function intervalHodu(chod: Chod, uplynuloSekund: number, prstem = false): number {
+  return mezi(chod.interval, postup(chod, uplynuloSekund)) * (prstem ? HODNOTY.naDotyk.interval : 1);
 }
 
 /**
  * Jak rychle suroviny letí (1 = základ). Zrychluje s druhou mocninou postupu:
- * v polovině kola je přidaná jen čtvrtina, zbytek přijde ke konci.
+ * v polovině chodu je přidaná jen čtvrtina, zbytek přijde ke konci.
  */
-export function rychlostLetu(uplynuloSekund: number, prstem = false): number {
-  return mezi(HODNOTY.rychlost, postup(uplynuloSekund) ** 2) * (prstem ? HODNOTY.naDotyk.rychlost : 1);
+export function rychlostLetu(chod: Chod, uplynuloSekund: number, prstem = false): number {
+  return mezi(chod.rychlost, postup(chod, uplynuloSekund) ** 2) * (prstem ? HODNOTY.naDotyk.rychlost : 1);
 }
 
 /** Kolik surovin Tečka vyhodí naráz (1, později občas 2) */
-function pocetVHodu(uplynuloSekund: number, nahoda: () => number = Math.random): number {
-  if (uplynuloSekund < HODNOTY.dvojhodOdSekundy) return 1;
-  return nahoda() < mezi(HODNOTY.sanceNaDvojhod, postup(uplynuloSekund)) ? 2 : 1;
+function pocetVHodu(chod: Chod, uplynuloSekund: number, nahoda: () => number): number {
+  if (uplynuloSekund < chod.dvojhodOdSekundy) return 1;
+  return nahoda() < mezi(chod.sanceNaDvojhod, postup(chod, uplynuloSekund)) ? 2 : 1;
 }
 
 /** Jedna vyhozená surovina: co to je a jakou rychlostí vyletí (px/s, záporné vy = nahoru) */
 export interface Hod {
   surovina: Surovina;
   zkazena: boolean;
+  /** Zlatá = potřebná surovina s bonusem navíc */
+  zlata: boolean;
   vx: number;
   vy: number;
   /** Za kolik ms od hodu surovina vyletí (druhá z dvojice o chvilku později) */
@@ -205,23 +305,26 @@ export interface Hod {
 export type SmerHodu = keyof typeof HODNOTY.let.doStrany;
 
 /**
- * Vybere, co Tečka vyhodí, jestli je to zkažené a kam to poletí.
+ * Vybere, co Tečka vyhodí, jestli je to zkažené nebo zlaté a kam to poletí.
  * `nahoda` vrací 0–1 (jako Math.random); v testech ji nahradíme pevnými čísly.
  */
 export function dalsiHod(
   kolo: KoloChnap, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
 ): Hod {
+  const { chod } = kolo;
   const chybejici = kolo.chybejici();
   const potrebna = chybejici.length > 0 && nahoda() < HODNOTY.sanceNaPotrebnou;
-  const z = potrebna ? chybejici : [...CHYTAKY, ...kolo.hotove()];
+  const z = potrebna ? chybejici : [...chod.chytaky, ...kolo.hotove()];
   const surovina = z[Math.floor(nahoda() * z.length)];
 
-  const sance = mezi(HODNOTY.sanceNaZkazenou, postup(uplynuloSekund));
-  const zkazena = uplynuloSekund >= HODNOTY.kazeniOdSekundy && nahoda() < sance;
+  const sance = mezi(chod.sanceNaZkazenou, postup(chod, uplynuloSekund));
+  const zkazena = uplynuloSekund >= chod.kazeniOdSekundy && nahoda() < sance;
+  const zlata = potrebna && !zkazena && chod.sanceNaZlatou > 0 && nahoda() < chod.sanceNaZlatou;
 
   return {
     surovina,
     zkazena,
+    zlata,
     vx: mezi(HODNOTY.let.doStrany[smer], nahoda()),
     vy: -mezi(HODNOTY.let.nahoru, nahoda()),
     zpozdeniMs: 0,
@@ -237,7 +340,7 @@ export function hody(
   kolo: KoloChnap, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
 ): Hod[] {
   const prvni = dalsiHod(kolo, uplynuloSekund, smer, nahoda);
-  if (pocetVHodu(uplynuloSekund, nahoda) === 1) return [prvni];
+  if (pocetVHodu(kolo.chod, uplynuloSekund, nahoda) === 1) return [prvni];
 
   const druhy = dalsiHod(kolo, uplynuloSekund, smer, nahoda);
   const { doStrany, rozestupDvojhodu } = HODNOTY.let;

@@ -81,20 +81,46 @@
     "zpet": "Back",
     "body": "Points: {body}",
     "cas": "{cas} s",
-    "recept": "RECIPE: FRUIT SALAD",
+    "recepty": {
+      "ovocnySalat": "RECIPE: FRUIT SALAD",
+      "zeleninovySalat": "RECIPE: VEGGIE SALAD",
+      "smoothie": "RECIPE: SMOOTHIE"
+    },
     "start": "Catch the fruit for the salad! Let the rest fall.",
     "startMiska": "Catch the fruit in the bowl! Let the rest fall beside it.",
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "DONE!",
+      "nazvy": {
+        "ovocnySalat": "Fruit salad",
+        "zeleninovySalat": "Veggie salad",
+        "smoothie": "Smoothie"
+      },
+      "popisy": {
+        "ovocnySalat": "Catch the fruit, let the vegetables fall.",
+        "zeleninovySalat": "Careful, it's the other way round now! Catch the vegetables and let the fruit fall.",
+        "smoothie": "The finale! Tečka throws fast and often two at once. Golden ingredient = bonus!"
+      },
+      "start": {
+        "ovocnySalat": "Catch the fruit for the salad!",
+        "zeleninovySalat": "Vegetables only now!",
+        "smoothie": "Watch for the golden ones!"
+      },
+      "srdicko": "Course done – you get a heart back!"
+    },
     "spravne": ["Caught it!", "Bravo!", "Yum!", "Keep going!"],
     "citoslovce": ["SNAP!", "HOP!", "GOTCHA!", "ZIP!"],
+    "zlata": "GOLDEN!",
     "dopad": "THUD!",
     "uzDost": "We have enough of that!",
-    "nepatri": "That doesn't go in a fruit salad!",
+    "nepatri": "That doesn't belong here!",
     "zkazene": "Yuck, it's rotten!",
     "spadlo": "Oops, we needed that!",
     "varovaniZkazene": "Watch out, something rotten is flying – let it fall!",
     "kombo": "COMBO ×{kombo}!",
     "zrychluje": "FASTER!",
-    "konecHotovo": "The salad is ready!",
+    "konecHotovo": "All three courses done!",
     "konecCas": "Time's up!",
     "konecZivoty": "Out of hearts!",
     "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
@@ -102,35 +128,35 @@
     "druhyChyb": {
       "spadlo": "{n}×\u00a0hit the floor",
       "zkazene": "{n}×\u00a0rotten",
-      "nepatri": "{n}×\u00a0not for the salad",
+      "nepatri": "{n}×\u00a0not in the recipe",
       "uzDost": "{n}×\u00a0one too many"
     },
     "tipy": {
-      "spadlo": "Tip: keep your eye on the recipe fruit and catch it on the way up.",
-      "spadloMiska": "Tip: move the bowl to where the recipe fruit will land – not when it's already down.",
+      "spadlo": "Tip: keep your eye on the recipe ingredients and catch them on the way up.",
+      "spadloMiska": "Tip: move the bowl to where a recipe ingredient will land – not when it's already down.",
       "zkazene": "Tip: let brown, smelly ingredients fall.",
-      "nepatri": "Tip: check the recipe – vegetables don't go in a fruit salad.",
+      "nepatri": "Tip: check the recipe – each course needs something different.",
       "uzDost": "Tip: when a number in the recipe turns green, you have enough.",
       "cas": "Tip: catch faster – at the end Tečka throws like crazy."
     },
     "navod": {
       "nadpis": "How to snap",
       "kroky": [
-        "Tečka throws ingredients. Tap the recipe fruit before it hits the floor!",
-        "Let rotten ones and anything that doesn't belong fall.",
-        "Later she throws faster, sometimes two at once.",
-        "Every mistake costs a heart. You have three."
+        "Tečka throws ingredients. Tap the recipe ones before they hit the floor!",
+        "Let rotten ones and anything not in the recipe fall.",
+        "Three courses are waiting. Each one is faster and needs something different.",
+        "Every mistake costs a heart. You have three and get one back for each finished course."
       ],
       "krokyMiska": [
-        "Tečka throws ingredients. Catch the recipe fruit in the bowl – move it with the mouse or arrow keys ← →.",
-        "Let rotten ones and anything that doesn't belong fall beside the bowl.",
-        "Later she throws faster, sometimes two at once.",
-        "Every mistake costs a heart. You have three."
+        "Tečka throws ingredients. Catch the recipe ones in the bowl – move it with the mouse or arrow keys ← →.",
+        "Let rotten ones and anything not in the recipe fall beside the bowl.",
+        "Three courses are waiting. Each one is faster and needs something different.",
+        "Every mistake costs a heart. You have three and get one back for each finished course."
       ],
       "zacit": "Let's go!",
       "otevrit": "?"
     },
-    "konecHvezdy": ["Try again, you'll get it next time!", "Good start!", "Great job!", "Snap master!"],
+    "konecHvezdy": ["Try again, you'll get it next time!", "First course done!", "Two courses done – great!", "Snap master!"],
     "znovu": "Again",
     "menu": "Menu"
   }

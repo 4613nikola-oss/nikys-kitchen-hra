@@ -1,37 +1,36 @@
-// Minihra Chňap!: Tečka stojí dole a vyhazuje suroviny do vzduchu. Ovoce z receptu
-// chytáš, než spadne na zem; zkažené a nepatřící necháš spadnout.
+// Minihra Chňap!: Tečka stojí dole a vyhazuje suroviny do vzduchu. Suroviny z receptu
+// chytáš, než spadnou na zem; zkažené a nepatřící necháš spadnout.
+// Kolo má tři chody (ovocný salát → zeleninový salát → smoothie), mezi nimi je přestávka.
 // Na mobilu se na letící surovinu ťuká (letí pak do misky), na počítači se chytá
 // do misky, kterou posouváš myší nebo šipkami – myší se na letící věci kliká špatně.
 // Pravidla a čísla obtížnosti jsou v src/chnap/pravidla.ts, tady je jen to, co je vidět.
 import * as Phaser from "phaser";
 import { NAVRH, PRESAH, STRED, vycentrujKameru } from "../obrazovka";
-import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
+import { BARVY, BARVY_TEXTU } from "../styl";
 import { klicSuroviny, nactiObrazkySurovin, type Surovina } from "../suroviny";
 import { klicTecky, nactiTecku, type Nalada } from "../tecka";
 import { doplnText, nactiJazyk, texty, type Texty } from "../texty/jazyk";
 import { vytvorBublinu } from "../ui/bublina";
 import { ukazBody, ukazCitoslovce, ukazVelkyNapis } from "../ui/efekty";
+import { vytvorKartuReceptu, type KartaReceptu } from "../ui/kartaReceptu";
 import { ukazKonecKola } from "../ui/konecKola";
+import { vytvorListu, type Lista } from "../ui/lista";
 import { navodUzVidel, ukazNavod, type Navod } from "../ui/navod";
 import { vytvorObrazekSuroviny } from "../ui/obrazekSuroviny";
+import { ukazPredelChodu } from "../ui/predelChodu";
 import { chceOmezitPohyb } from "../ui/pristupnost";
-import { vytvorObrazekSrdce, vytvorSrdicka, type Srdicka } from "../ui/srdicka";
-import { vytvorTlacitko } from "../ui/tlacitko";
+import { vytvorObrazekSrdce } from "../ui/srdicka";
 import {
-  HODNOTY, KoloChnap, OVOCNY_SALAT, hody, intervalHodu, posunLet, rychlostLetu,
+  HODNOTY, KoloChnap, hody, intervalHodu, posunLet, rychlostLetu,
   type DruhChyby, type Hod, type Vysledek,
 } from "../chnap/pravidla";
 import { hrajeSePrstem } from "../zarizeni";
 
 // Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
-const OKRAJ = 40;
-const LISTA_Y = 44;
-const BODY_Y = 98;
-const RECEPT = { y: 172, sirka: 640, vyska: 100, rozestup: 150 };
 const PODLAHA_Y = 885;
 const TECKA = { y: 812, velikost: 150, odhodNadHlavou: 50 };
-// Miska: na mobilu stojí vlevo a chycené ovoce do ní přiletí;
-// na počítači ji hráč posouvá myší nebo šipkami a ovoce do ní padá
+// Miska: na mobilu stojí vlevo a chycené suroviny do ní přiletí;
+// na počítači ji hráč posouvá myší nebo šipkami a suroviny do ní padají
 const MISKA = { x: 110, y: 850, sirka: 170, hloubka: 70 };
 const MISKA_V_RUCE = { y: 790, dosah: 95, rychlostKlavesnici: 900 };   // dosah = půl šířky, kam ještě chytí (px)
 const BUBLINA = { y: 735, sirka: 270 };
@@ -44,7 +43,8 @@ const STENY = { vlevo: 50, vpravo: NAVRH.sirka - 50 };   // suroviny se od okraj
 const VELIKOST_SUROVINY = 0.9;
 const DOSAH_TUKNUTI = 75;                               // jak daleko od středu suroviny ještě ťuknutí platí (px)
 const OTACENI = 220;                                    // stupně za sekundu
-const ZRYCHLENI_V_SEKUNDACH = [35, 65];                 // kdy se ukáže nápis „rychleji!“
+const ZRYCHLENI_V_SEKUNDE = 35;                         // kdy se v každém chodu ukáže „rychleji!“
+const PRESTAVKA_PRED_PREDELEM = 900;                    // ms – chvilka na oslavu, než se ukáže další chod
 const DOBA_BUBLINY = 2600;
 const NALADY: readonly Nalada[] = ["ahoj", "radost", "jejda", "slavi"];
 const BARVA_CHYBY = { r: 162, g: 78, b: 51 };           // terakota pro červený záblesk
@@ -57,6 +57,7 @@ interface LeticiSurovina {
   obrazek: Phaser.GameObjects.Container;
   surovina: Surovina;
   zkazena: boolean;
+  zlata: boolean;
   x: number;
   y: number;
   vx: number;
@@ -66,7 +67,8 @@ interface LeticiSurovina {
 export class Chnap extends Phaser.Scene {
   private t!: TextyChnap;
   private kolo!: KoloChnap;
-  private srdicka!: Srdicka;
+  private lista!: Lista;
+  private recept!: KartaReceptu;
   private letici: LeticiSurovina[] = [];
   private cekajiciHody: Hod[] = [];
   private skonceno = false;
@@ -76,20 +78,17 @@ export class Chnap extends Phaser.Scene {
   private ovladani: "tuknuti" | "miska" = "tuknuti";
   private cilMisky = STRED.x;
   private sipky?: Phaser.Types.Input.Keyboard.CursorKeys;
-  /** Hra běží (ne když je otevřený návod) */
+  /** Hra běží (ne když je otevřený návod nebo přestávka mezi chody) */
   private bezi = false;
 
-  // čas
+  // čas – počítá se zvlášť pro každý chod
   private uplynuloMs = 0;
   private zbyvaSekund = 0;
   private doDalsihoHodu = 0;
-  private zrychleniUkazano = new Set<number>();
+  private zrychleniUkazano = false;
   private zkazenaUkazana = false;
 
-  // texty a postavy
-  private textCasu!: Phaser.GameObjects.Text;
-  private textBodu!: Phaser.GameObjects.Text;
-  private textyReceptu = new Map<Surovina, Phaser.GameObjects.Text>();
+  // postavy
   private tecka!: Phaser.GameObjects.Image;
   private miska!: Phaser.GameObjects.Container;
   private bublina?: Phaser.GameObjects.Container;
@@ -107,7 +106,7 @@ export class Chnap extends Phaser.Scene {
 
   create() {
     this.t = texty(nactiJazyk()).chnap;
-    this.kolo = new KoloChnap(OVOCNY_SALAT);
+    this.kolo = new KoloChnap();
     this.letici = [];
     this.cekajiciHody = [];
     this.skonceno = false;
@@ -115,19 +114,19 @@ export class Chnap extends Phaser.Scene {
     this.ovladani = this.prstem ? "tuknuti" : "miska";
     this.cilMisky = STRED.x;
     this.bezi = false;
-    this.uplynuloMs = 0;
-    this.zbyvaSekund = HODNOTY.delkaKola;
-    this.doDalsihoHodu = 600;
-    this.zrychleniUkazano.clear();
     this.zkazenaUkazana = false;
-    this.textyReceptu.clear();
+    this.zacniCasChodu();
 
     vycentrujKameru(this, "nahore");
     this.vytvorPodlahu();
-    this.vytvorListu();
+    this.lista = vytvorListu(this, this.t, HODNOTY.zivoty, {
+      zpet: () => this.scene.start("Uvod"),
+      navod: () => { if (this.bezi) this.otevriNavod(); },
+    });
     this.vytvorRecept();
     this.vytvorMisku();
     this.vytvorTecku();
+    this.obnovListu();
     this.rekni(this.ovladani === "miska" ? this.t.startMiska : this.t.start, "ahoj");
 
     if (this.ovladani === "tuknuti") {
@@ -170,7 +169,7 @@ export class Chnap extends Phaser.Scene {
     const obrazky = [
       () => this.add.image(0, 0, klicSuroviny("jahoda")),
       () => vytvorObrazekSuroviny(this, 0, 0, "banan", true),
-      () => this.add.image(0, 0, klicTecky("slavi", TECKA.velikost)).setScale(0.7),
+      () => this.add.image(0, 0, klicSuroviny("mrkev")),
       () => vytvorObrazekSrdce(this),
     ];
     return { klicUlozeni: KLIC_NAVODU, nadpis, zacit, kroky: kroky.map((text, i) => ({ text, obrazek: obrazky[i] })) };
@@ -186,42 +185,9 @@ export class Chnap extends Phaser.Scene {
     this.add.rectangle(STRED.x, PODLAHA_Y, sirka, 8, BARVY.inkoust);
   }
 
-  /** Horní lišta: zpět, návod, odpočet, srdíčka; pod ní body */
-  private vytvorListu() {
-    const bileTlacitko = { barva: BARVY.bila, barvaHover: BARVY.mata, barvaTextu: BARVY_TEXTU.inkoust, vyska: 50 };
-    vytvorTlacitko(this, 100, LISTA_Y, this.t.zpet, () => this.scene.start("Uvod"), { ...bileTlacitko, sirka: 140 });
-    vytvorTlacitko(this, 216, LISTA_Y, this.t.navod.otevrit, () => { if (this.bezi) this.otevriNavod(); },
-      { ...bileTlacitko, sirka: 56 });
-    this.textCasu = this.add.text(NAVRH.sirka / 2, LISTA_Y, "", {
-      fontFamily: PISMA.komiks, fontSize: "52px", color: BARVY_TEXTU.inkoust,
-    }).setOrigin(0.5);
-    this.srdicka = vytvorSrdicka(this, NAVRH.sirka - OKRAJ, LISTA_Y, HODNOTY.zivoty);
-    this.textBodu = this.add.text(OKRAJ, BODY_Y, "", {
-      fontFamily: PISMA.text, fontStyle: "700", fontSize: "24px", color: BARVY_TEXTU.inkoust,
-    }).setOrigin(0, 0.5);
-    this.obnovListu();
-  }
-
-  /** Karta s receptem: co a kolikrát má přijít do misky */
+  /** Karta s receptem právě hraného chodu */
   private vytvorRecept() {
-    const stred = NAVRH.sirka / 2;
-    const { y, sirka, vyska, rozestup } = RECEPT;
-    this.add.rectangle(stred + 6, y + 6, sirka, vyska, BARVY.inkoust).setRounded(16);
-    this.add.rectangle(stred, y, sirka, vyska, BARVY.bila).setRounded(16).setStrokeStyle(4, BARVY.inkoust);
-    this.add.text(stred, y - 28, this.t.recept, {
-      fontFamily: PISMA.komiks, fontSize: "26px", color: BARVY_TEXTU.zelena, letterSpacing: 1,
-    }).setOrigin(0.5);
-
-    const suroviny = this.kolo.suroviny();
-    suroviny.forEach((surovina, i) => {
-      const x = stred + (i - (suroviny.length - 1) / 2) * rozestup;
-      this.add.image(x - 32, y + 16, klicSuroviny(surovina)).setScale(0.5);
-      const pocet = this.add.text(x + 4, y + 16, "", {
-        fontFamily: PISMA.text, fontStyle: "700", fontSize: "26px", color: BARVY_TEXTU.inkoust,
-      }).setOrigin(0, 0.5);
-      this.textyReceptu.set(surovina, pocet);
-    });
-    this.obnovRecept();
+    this.recept = vytvorKartuReceptu(this, this.t.recepty[this.kolo.chod.nazev], this.kolo.recept);
   }
 
   /** Miska na salát: na mobilu stojí vlevo dole, na počítači ji hráč drží před Tečkou */
@@ -248,22 +214,17 @@ export class Chnap extends Phaser.Scene {
     this.miska.x = Phaser.Math.Linear(this.miska.x, this.cilMisky, Math.min(1, sekund * 20));
   }
 
-  /** Tečka stojí uprostřed na podlaze a hází */
+  /** Tečka stojí na podlaze a hází */
   private vytvorTecku() {
     this.tecka = this.add.image(ROZLOZENI[this.ovladani].teckaX, TECKA.y, klicTecky("ahoj", TECKA.velikost)).setDepth(3);
   }
 
   private obnovListu() {
-    this.textCasu.setText(doplnText(this.t.cas, { cas: this.zbyvaSekund }));
-    this.textCasu.setColor(this.zbyvaSekund <= 10 ? BARVY_TEXTU.terakota : BARVY_TEXTU.inkoust);
-    this.textBodu.setText(doplnText(this.t.body, { body: this.kolo.body }));
+    this.lista.nastav(this.zbyvaSekund, this.kolo.body);
   }
 
   private obnovRecept() {
-    for (const [surovina, text] of this.textyReceptu) {
-      text.setText(`${this.kolo.mame(surovina)}/${this.kolo.recept[surovina] ?? 0}`);
-      text.setColor(this.kolo.zbyva(surovina) === 0 ? BARVY_TEXTU.zelena : BARVY_TEXTU.inkoust);
-    }
+    this.recept.obnov((surovina) => this.kolo.mame(surovina));
   }
 
   // ——— Co se děje každý snímek ———
@@ -281,7 +242,7 @@ export class Chnap extends Phaser.Scene {
 
     this.doDalsihoHodu -= delta;
     if (this.doDalsihoHodu > 0) return;
-    this.doDalsihoHodu = intervalHodu(uplynulo, this.prstem);
+    this.doDalsihoHodu = intervalHodu(this.kolo.chod, uplynulo, this.prstem);
 
     // u misky stojí Tečka v levém rohu, a proto hází jen doprava
     const smer = this.ovladani === "miska" ? "doprava" : "obe";
@@ -297,9 +258,11 @@ export class Chnap extends Phaser.Scene {
       this.tweens.add({ targets: this.tecka, scaleY: 0.88, duration: 90, yoyo: true, ease: "Quad.out" });
     }
     const odhod = { x: this.tecka.x, y: TECKA.y - TECKA.odhodNadHlavou };
-    const obrazek = vytvorObrazekSuroviny(this, odhod.x, odhod.y, hod.surovina, hod.zkazena)
+    const obrazek = vytvorObrazekSuroviny(this, odhod.x, odhod.y, hod.surovina, hod.zkazena, hod.zlata)
       .setScale(VELIKOST_SUROVINY).setDepth(5);
-    this.letici.push({ obrazek, surovina: hod.surovina, zkazena: hod.zkazena, x: odhod.x, y: odhod.y, vx: hod.vx, vy: hod.vy });
+    this.letici.push({
+      obrazek, surovina: hod.surovina, zkazena: hod.zkazena, zlata: hod.zlata, x: odhod.x, y: odhod.y, vx: hod.vx, vy: hod.vy,
+    });
 
     if (hod.zkazena && !this.zkazenaUkazana) {
       this.zkazenaUkazana = true;
@@ -309,7 +272,7 @@ export class Chnap extends Phaser.Scene {
 
   /** Posune všechno, co letí; od stěn se odrazí, do misky spadne, na podlaze dopadne */
   private posunLetici(sekund: number, uplynulo: number) {
-    const cas = sekund * rychlostLetu(uplynulo, this.prstem);
+    const cas = sekund * rychlostLetu(this.kolo.chod, uplynulo, this.prstem);
     for (const polozka of [...this.letici]) {
       const predtimY = polozka.y;
       posunLet(polozka, cas);
@@ -331,21 +294,16 @@ export class Chnap extends Phaser.Scene {
     return prekrocilaOkraj && Math.abs(polozka.x - this.miska.x) <= MISKA_V_RUCE.dosah;
   }
 
-  /** Odpočet celých sekund; posledních 10 s tepe; občas „rychleji!“ */
+  /** Odpočet celých sekund chodu; v polovině „rychleji!“ */
   private hlidejCas(uplynulo: number) {
-    const zbyva = Math.max(0, Math.ceil(HODNOTY.delkaKola - uplynulo));
+    const zbyva = Math.max(0, Math.ceil(this.kolo.chod.delka - uplynulo));
     if (zbyva !== this.zbyvaSekund) {
       this.zbyvaSekund = zbyva;
       this.obnovListu();
-      if (zbyva <= 10 && !chceOmezitPohyb()) {
-        this.tweens.add({ targets: this.textCasu, scale: { from: 1.4, to: 1 }, duration: 300, ease: "Quad.out" });
-      }
     }
-    for (const sekunda of ZRYCHLENI_V_SEKUNDACH) {
-      if (uplynulo >= sekunda && !this.zrychleniUkazano.has(sekunda)) {
-        this.zrychleniUkazano.add(sekunda);
-        ukazVelkyNapis(this, STRED.y, this.t.zrychluje, BARVY_TEXTU.terakota);
-      }
+    if (uplynulo >= ZRYCHLENI_V_SEKUNDE && !this.zrychleniUkazano) {
+      this.zrychleniUkazano = true;
+      ukazVelkyNapis(this, STRED.y, this.t.zrychluje, BARVY_TEXTU.terakota);
     }
     if (zbyva === 0) this.skonci();
   }
@@ -372,11 +330,12 @@ export class Chnap extends Phaser.Scene {
   private chyt(polozka: LeticiSurovina) {
     this.odeber(polozka);
     const bodyPred = this.kolo.body;
-    const vysledek = this.kolo.chyt(polozka.surovina, polozka.zkazena);
+    const vysledek = this.kolo.chyt(polozka.surovina, polozka.zkazena, polozka.zlata);
     const { obrazek } = polozka;
 
     if (vysledek === "spravne") {
-      ukazCitoslovce(this, polozka.x, polozka.y - 60, Phaser.Utils.Array.GetRandom(this.t.citoslovce));
+      const citoslovce = polozka.zlata ? this.t.zlata : Phaser.Utils.Array.GetRandom(this.t.citoslovce);
+      ukazCitoslovce(this, polozka.x, polozka.y - 60, citoslovce);
       this.tweens.add({
         targets: obrazek, x: this.miska.x, y: this.miska.y - 20, scale: 0.4, angle: 0, duration: chceOmezitPohyb() ? 1 : 320, ease: "Quad.in",
         onComplete: () => { obrazek.destroy(); this.zhoupniMisku(); },
@@ -389,7 +348,7 @@ export class Chnap extends Phaser.Scene {
     this.zareaguj(vysledek, this.kolo.body - bodyPred, polozka);
     this.obnovListu();
     this.obnovRecept();
-    if (this.kolo.hotovo) this.skonci();
+    if (this.kolo.hotovo) this.dokonciChod();
   }
 
   /** Surovina dopadla na podlahu; vadí jen ta, kterou recept ještě potřebuje */
@@ -421,7 +380,7 @@ export class Chnap extends Phaser.Scene {
 
   /** Ukáže chybu, kterou už započítala pravidla: srdíčko pukne, záblesk, třesení, Tečka „jejda“ */
   private ukazChybu(hlaska: string, x: number, y: number) {
-    this.srdicka.nastav(this.kolo.zivoty);
+    this.lista.nastavZivoty(this.kolo.zivoty);
     this.obnovListu();
     this.rekni(hlaska, "jejda");
     ukazBody(this, x, y, HODNOTY.bodyChyba);
@@ -437,20 +396,74 @@ export class Chnap extends Phaser.Scene {
     this.tweens.add({ targets: this.miska, angle: { from: -8, to: 0 }, scaleY: { from: 0.9, to: 1 }, duration: 240, ease: "Back.out" });
   }
 
+  // ——— Chody ———
+
+  /** Nový chod začíná: čas od nuly */
+  private zacniCasChodu() {
+    this.uplynuloMs = 0;
+    this.zbyvaSekund = this.kolo.chod.delka;
+    this.doDalsihoHodu = 600;
+    this.zrychleniUkazano = false;
+  }
+
+  /** Recept chodu je hotový: bonus za čas, oslava, přestávka a další chod (nebo konec) */
+  private dokonciChod() {
+    if (this.skonceno || this.kolo.prohra) return;
+    if (this.kolo.vsechnoHotovo) { this.skonci(); return; }
+
+    this.bezi = false;
+    this.uklidLetici();
+    this.kolo.pripoctiBonus(this.zbyvaSekund);
+    this.obnovListu();
+    this.navratNalady?.remove();
+    this.tecka.setTexture(klicTecky("slavi", TECKA.velikost));
+    ukazVelkyNapis(this, STRED.y, this.t.chody.hotovo);
+
+    this.time.delayedCall(PRESTAVKA_PRED_PREDELEM, () => {
+      const zivotyPred = this.kolo.zivoty;
+      this.kolo.dalsiChod();
+      const { nazev } = this.kolo.chod;
+      ukazPredelChodu(this, {
+        nadpis: doplnText(this.t.chody.nadpis, { n: this.kolo.cisloChodu }),
+        nazev: this.t.chody.nazvy[nazev],
+        popis: this.t.chody.popisy[nazev],
+        pokracovat: this.t.chody.pokracovat,
+      }, () => this.zacniDalsiChod(this.kolo.zivoty > zivotyPred));
+    });
+  }
+
+  /** Po přestávce: nový recept, čas od začátku, případně srdíčko zpátky */
+  private zacniDalsiChod(srdickoZpatky: boolean) {
+    this.recept.znic();
+    this.vytvorRecept();
+    this.zacniCasChodu();
+    this.lista.nastavZivoty(this.kolo.zivoty);
+    this.obnovListu();
+    const { nazev } = this.kolo.chod;
+    this.rekni(srdickoZpatky ? this.t.chody.srdicko : this.t.chody.start[nazev], "radost");
+    this.bezi = true;
+  }
+
+  /** Všechno, co letí nebo čeká na hod, zmizí */
+  private uklidLetici() {
+    this.letici.forEach((polozka) => polozka.obrazek.destroy());
+    this.letici = [];
+    this.cekajiciHody = [];
+  }
+
   private skonci() {
     if (this.skonceno) return;
     this.skonceno = true;
-    this.letici.forEach((polozka) => polozka.obrazek.destroy());
-    this.letici = [];
+    this.uklidLetici();
 
-    if (this.kolo.hotovo) this.kolo.pripoctiBonus(this.zbyvaSekund);
-    const hvezdy = this.kolo.hvezdy(this.zbyvaSekund);
+    if (this.kolo.vsechnoHotovo) this.kolo.pripoctiBonus(this.zbyvaSekund);
+    const hvezdy = this.kolo.hvezdy();
     this.obnovListu();
     this.navratNalady?.remove();
     this.tecka.setTexture(klicTecky(hvezdy > 0 ? "slavi" : "jejda", TECKA.velikost));
 
     let nadpis = this.t.konecCas;
-    if (this.kolo.hotovo) nadpis = this.t.konecHotovo;
+    if (this.kolo.vsechnoHotovo) nadpis = this.t.konecHotovo;
     else if (this.kolo.prohra) nadpis = this.t.konecZivoty;
 
     this.time.delayedCall(800, () => ukazKonecKola(this, {
@@ -476,12 +489,12 @@ export class Chnap extends Phaser.Scene {
     return seznam ? doplnText(this.t.konecCoSePokazilo, { seznam }) : "";
   }
 
-  /** Rada podle nejčastější chyby; když nebyla chyba a salát není hotový, došel čas */
+  /** Rada podle nejčastější chyby; když nebyla chyba a hra není dohraná, došel čas */
   private tipNaPriste(): string {
     const chyba = this.kolo.nejcastejsiChyba();
     if (chyba === "spadlo" && this.ovladani === "miska") return this.t.tipy.spadloMiska;
     if (chyba) return this.t.tipy[chyba];
-    return this.kolo.hotovo ? "" : this.t.tipy.cas;
+    return this.kolo.vsechnoHotovo ? "" : this.t.tipy.cas;
   }
 
   // ——— Tečka mluví ———

@@ -81,20 +81,46 @@
     "zpet": "Zpět",
     "body": "Body: {body}",
     "cas": "{cas} s",
-    "recept": "RECEPT: OVOCNÝ SALÁT",
+    "recepty": {
+      "ovocnySalat": "RECEPT: OVOCNÝ SALÁT",
+      "zeleninovySalat": "RECEPT: ZELENINOVÝ SALÁT",
+      "smoothie": "RECEPT: SMOOTHIE"
+    },
     "start": "Chytej ovoce do salátu! Ostatní nech spadnout.",
     "startMiska": "Chytej ovoce do misky! Ostatní nech spadnout vedle.",
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "HOTOVO!",
+      "nazvy": {
+        "ovocnySalat": "Ovocný salát",
+        "zeleninovySalat": "Zeleninový salát",
+        "smoothie": "Smoothie"
+      },
+      "popisy": {
+        "ovocnySalat": "Chytej ovoce, zeleninu nech spadnout.",
+        "zeleninovySalat": "Pozor, teď naopak! Chytej zeleninu a ovoce nech spadnout.",
+        "smoothie": "Finále! Tečka hází rychle a často dvě naráz. Zlatá surovina = bonus!"
+      },
+      "start": {
+        "ovocnySalat": "Chytej ovoce do salátu!",
+        "zeleninovySalat": "Teď jen zeleninu!",
+        "smoothie": "Hlídej si zlaté!"
+      },
+      "srdicko": "Za hotový chod máš srdíčko zpátky!"
+    },
     "spravne": ["Chyceno!", "Bravo!", "Mňam!", "Jen tak dál!"],
     "citoslovce": ["CHŇAP!", "HOP!", "LAPENO!", "ŠUP!"],
+    "zlata": "ZLATÁ!",
     "dopad": "BUCH!",
     "uzDost": "Tohohle už je dost!",
-    "nepatri": "To do salátu nepatří!",
+    "nepatri": "To sem nepatří!",
     "zkazene": "Fuj, zkažené!",
     "spadlo": "Jejda, to jsme potřebovali!",
     "varovaniZkazene": "Pozor, letí něco zkaženého – nech to spadnout!",
     "kombo": "KOMBO ×{kombo}!",
     "zrychluje": "RYCHLEJI!",
-    "konecHotovo": "Salát je hotový!",
+    "konecHotovo": "Všechny tři chody hotové!",
     "konecCas": "Čas vypršel!",
     "konecZivoty": "Došla srdíčka!",
     "konecSouhrn": "Body: {body} · Chyby: {chyby}",
@@ -102,35 +128,35 @@
     "druhyChyb": {
       "spadlo": "{n}×\u00a0spadlo na zem",
       "zkazene": "{n}×\u00a0zkažená",
-      "nepatri": "{n}×\u00a0nepatří do salátu",
+      "nepatri": "{n}×\u00a0nepatří do receptu",
       "uzDost": "{n}×\u00a0surovina navíc"
     },
     "tipy": {
-      "spadlo": "Tip: sleduj ovoce z receptu a chytej ho, dokud letí nahoru.",
-      "spadloMiska": "Tip: běž s miskou tam, kam ovoce z receptu padá – ne až když je dole.",
+      "spadlo": "Tip: sleduj suroviny z receptu a chytej je, dokud letí nahoru.",
+      "spadloMiska": "Tip: běž s miskou tam, kam surovina z receptu padá – ne až když je dole.",
       "zkazene": "Tip: hnědé a smradlavé suroviny nech spadnout.",
-      "nepatri": "Tip: koukni do receptu – zelenina do ovocného salátu nepatří.",
+      "nepatri": "Tip: koukni do receptu – v každém chodu se chytá něco jiného.",
       "uzDost": "Tip: když číslo v receptu zezelená, téhle suroviny už je dost.",
       "cas": "Tip: chytej rychleji – ke konci Tečka hází jako o závod."
     },
     "navod": {
       "nadpis": "Jak se chňape",
       "kroky": [
-        "Tečka vyhazuje suroviny. Ťukni na ovoce z receptu, než spadne na zem!",
-        "Zkažené a to, co do salátu nepatří, nech spadnout.",
-        "Ke konci hází rychleji a občas dvě naráz.",
-        "Každá chyba stojí srdíčko. Máš tři."
+        "Tečka vyhazuje suroviny. Ťukni na ty z receptu, než spadnou na zem!",
+        "Zkažené a to, co do receptu nepatří, nech spadnout.",
+        "Čekají tě tři chody. Každý je rychlejší a chytá se v něm něco jiného.",
+        "Každá chyba stojí srdíčko. Máš tři, za hotový chod jedno dostaneš zpátky."
       ],
       "krokyMiska": [
-        "Tečka vyhazuje suroviny. Chytej ovoce z receptu do misky – posouvej ji myší nebo šipkami ← →.",
-        "Zkažené a to, co do salátu nepatří, nech spadnout vedle misky.",
-        "Ke konci hází rychleji a občas dvě naráz.",
-        "Každá chyba stojí srdíčko. Máš tři."
+        "Tečka vyhazuje suroviny. Chytej ty z receptu do misky – posouvej ji myší nebo šipkami ← →.",
+        "Zkažené a to, co do receptu nepatří, nech spadnout vedle misky.",
+        "Čekají tě tři chody. Každý je rychlejší a chytá se v něm něco jiného.",
+        "Každá chyba stojí srdíčko. Máš tři, za hotový chod jedno dostaneš zpátky."
       ],
       "zacit": "Jdu na to!",
       "otevrit": "?"
     },
-    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Dobrý začátek!", "Skvělá práce!", "Mistr chňapač!"],
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První chod hotový!", "Dva chody hotové – skvělé!", "Mistr chňapač!"],
     "znovu": "Znovu",
     "menu": "Menu"
   }
