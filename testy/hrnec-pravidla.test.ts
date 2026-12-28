@@ -58,6 +58,11 @@ test("šuplíky se během kola otvírají častěji a suroviny vykukují kratš�
   assert.equal(dobaVSupliku(HODNOTY.delkaKola / 2), od + (min - od) * 0.25);
 });
 
+test("prstem je hra rychlejší než myší", () => {
+  assert.equal(dobaVSupliku(0, true), HODNOTY.supliky.doba.od * HODNOTY.naDotyk);
+  assert.ok(intervalSupliku(30, true) < intervalSupliku(30, false));
+});
+
 test("na konci víme, jakou chybu hráč dělal nejčastěji", () => {
   const kolo = new KoloHrnce({ rajce: 2 });
   assert.equal(kolo.nejcastejsiChyba(), null);

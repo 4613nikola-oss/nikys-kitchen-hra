@@ -20,6 +20,7 @@ import { vytvorBublinu } from "../ui/bublina";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 import { vytvorSrdicka, type Srdicka } from "../ui/srdicka";
 import { vytvorTlacitko } from "../ui/tlacitko";
+import { hrajeSePrstem } from "../zarizeni";
 
 // Rozvržení obrazovky (720 × 960)
 const OKRAJ = 40;
@@ -51,6 +52,8 @@ export class Hrnec extends Phaser.Scene {
   private srdicka!: Srdicka;
   private skrinky: Suplik[] = [];
   private skonceno = false;
+  /** Na mobilu a tabletu je hra svižnější (prstem se ťuká rychleji než myší) */
+  private prstem = false;
   /** Hra běží (ne když je otevřený návod) */
   private bezi = false;
 
@@ -87,6 +90,7 @@ export class Hrnec extends Phaser.Scene {
     this.t = texty(nactiJazyk()).hrnec;
     this.kolo = new KoloHrnce(ZELENINOVA_POLEVKA);
     this.skonceno = false;
+    this.prstem = hrajeSePrstem();
     this.bezi = false;
     this.uplynuloMs = 0;
     this.zbyvaSekund = HODNOTY.delkaKola;
@@ -204,13 +208,13 @@ export class Hrnec extends Phaser.Scene {
   private otvirejSkrinky(delta: number, uplynulo: number) {
     this.doDalsiSkrinky -= delta;
     if (this.doDalsiSkrinky > 0) return;
-    this.doDalsiSkrinky = intervalSupliku(uplynulo);
+    this.doDalsiSkrinky = intervalSupliku(uplynulo, this.prstem);
 
     const volne = this.skrinky.filter((s) => !s.obsazeny());
     if (volne.length === 0) return;
     const skrinka = Phaser.Utils.Array.GetRandom(volne);
     const { surovina, zkazena } = dalsiDoSupliku(this.kolo, uplynulo);
-    skrinka.otevri(surovina, zkazena, dobaVSupliku(uplynulo), (obrazek) => this.vhod(obrazek, surovina, zkazena));
+    skrinka.otevri(surovina, zkazena, dobaVSupliku(uplynulo, this.prstem), (obrazek) => this.vhod(obrazek, surovina, zkazena));
 
     if (zkazena && !this.zkazenaUkazana) {
       this.zkazenaUkazana = true;

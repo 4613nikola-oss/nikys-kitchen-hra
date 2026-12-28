@@ -30,6 +30,9 @@ export const HODNOTY = {
     doba: { od: 2400, do: 850 },          // ms, jak dlouho je surovina vidět
     interval: { od: 1100, do: 420 },      // ms, jak často se otevře další šuplík
   },
+  // Prstem se ťuká rychleji než myší, proto je na mobilu a tabletu všechno svižnější:
+  // 0.8 = šuplíky se otvírají o 20 % častěji a suroviny vykukují o 20 % kratší dobu
+  naDotyk: 0.8,
   sanceNaPotrebnou: 0.55,      // jinak chyták nebo surovina, které už je dost
 
   // zkažené suroviny: vykouknou rovnou zkažené (hnědé a smrdí) – nemění se pod prstem
@@ -162,13 +165,17 @@ function mezi(rozsah: { od: number; do: number }, kolik: number): number {
  * Jak dlouho (ms) surovina vykukuje ze šuplíku. Zkracuje se s druhou mocninou postupu:
  * v polovině kola je ubráno jen 25 %, zbytek přijde ke konci – tam je to nejnapínavější.
  */
-export function dobaVSupliku(uplynuloSekund: number): number {
-  return mezi(HODNOTY.supliky.doba, postup(uplynuloSekund) ** 2);
+export function dobaVSupliku(uplynuloSekund: number, prstem = false): number {
+  return mezi(HODNOTY.supliky.doba, postup(uplynuloSekund) ** 2) * zrychleni(prstem);
 }
 
 /** Za kolik ms se otevře další šuplík – během kola se zkracuje */
-export function intervalSupliku(uplynuloSekund: number): number {
-  return mezi(HODNOTY.supliky.interval, postup(uplynuloSekund));
+export function intervalSupliku(uplynuloSekund: number, prstem = false): number {
+  return mezi(HODNOTY.supliky.interval, postup(uplynuloSekund)) * zrychleni(prstem);
+}
+
+function zrychleni(prstem: boolean): number {
+  return prstem ? HODNOTY.naDotyk : 1;
 }
 
 /**
