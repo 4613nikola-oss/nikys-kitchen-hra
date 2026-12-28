@@ -35,7 +35,10 @@ async function spust() {
       document.fonts.load(`40px "${PISMA.komiks}"`, UKAZKA_ZNAKU),
     ]);
   } catch { /* bez internetu hra pojede s náhradním písmem */ }
-  new Phaser.Game(nastaveni);
+  const hra = new Phaser.Game(nastaveni);
+  // Jen při vývoji (npm run dev): hra je dostupná v konzoli prohlížeče jako `hra`,
+  // aby šlo v testech přeskočit na určitou situaci. Do hotové hry se to nedostane.
+  if (import.meta.env.DEV) Object.assign(window, { hra });
 }
 
 spust();

@@ -30,16 +30,49 @@
     "body": "Body: {body}",
     "cas": "{cas} s",
     "recept": "RECEPT: ZELENINOVÁ POLÉVKA",
-    "napoveda": "Přetáhni surovinu do hrnce, nebo na ni ťukni",
-    "start": "Uvař polévku, než dojde čas!",
+    "napoveda": "Chytej suroviny z pásu: přetáhni je do hrnce, nebo na ně ťukni",
+    "start": "Hlídej si srdíčka – za každou chybu jedno přijde!",
     "spravne": ["Mňam!", "Přesně tak!", "Voní to!", "Jen tak dál!"],
+    "citoslovce": ["ŠPLÍCH!", "ŽBLUŇK!", "CÁK!", "ČVACHT!"],
     "uzDost": "Tohohle už je dost!",
     "nepatri": "To do polévky nepatří!",
     "zkazene": "Fuj, zkažené!",
-    "varovaniZkazene": "Pozor, něco se kazí!",
+    "varovaniZkazene": "Pozor, na pásu se něco kazí!",
+    "kombo": "KOMBO ×{kombo}!",
+    "zrychluje": "PÁS ZRYCHLUJE!",
+    "prekypi": "Ťukni na Tečku!",
+    "poklicka": "Uf! Přiklopeno!",
+    "prekypelo": "Ššš… překypělo!",
+    "ted": "Ještě ne, hrnec je v klidu!",
     "konecHotovo": "Polévka je hotová!",
     "konecCas": "Čas vypršel!",
+    "konecZivoty": "Došla srdíčka!",
     "konecSouhrn": "Body: {body} · Chyby: {chyby}",
+    "konecCoSePokazilo": "Co se pokazilo: {seznam}",
+    "druhyChyb": {
+      "zkazene": "{n}×\u00a0zkažená",
+      "nepatri": "{n}×\u00a0nepatří do polévky",
+      "uzDost": "{n}×\u00a0surovina navíc",
+      "prekypelo": "{n}×\u00a0překypělo"
+    },
+    "tipy": {
+      "zkazene": "Tip: co se třese, se kazí. Hnědé a smradlavé nech odjet.",
+      "nepatri": "Tip: koukni do receptu – ovoce do polévky nepatří.",
+      "uzDost": "Tip: když číslo v receptu zezelená, téhle suroviny už je dost.",
+      "prekypelo": "Tip: když vyskočí vykřičník, hned ťukni na Tečku.",
+      "cas": "Tip: chytej rychleji – pás ke konci pořádně zrychlí."
+    },
+    "navod": {
+      "nadpis": "Jak se vaří",
+      "kroky": [
+        "Suroviny z receptu chytej do hrnce: přetáhni je, nebo na ně ťukni.",
+        "Co se třese, se kazí. Hnědé a smradlavé nech odjet!",
+        "Když hrnec kypí, ťukni rychle na Tečku – přiklopí ho.",
+        "Každá chyba stojí srdíčko. Máš tři."
+      ],
+      "zacit": "Jdu vařit!",
+      "otevrit": "?"
+    },
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Dobrý začátek!", "Skvělá práce!", "Mistrovský kuchař!"],
     "znovu": "Znovu",
     "menu": "Menu"

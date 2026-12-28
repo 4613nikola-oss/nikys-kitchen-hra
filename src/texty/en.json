@@ -30,16 +30,49 @@
     "body": "Points: {body}",
     "cas": "{cas} s",
     "recept": "RECIPE: VEGETABLE SOUP",
-    "napoveda": "Drag an ingredient into the pot, or tap it",
-    "start": "Cook the soup before time runs out!",
+    "napoveda": "Catch ingredients from the belt: drag them into the pot, or tap them",
+    "start": "Watch your hearts – every mistake costs one!",
     "spravne": ["Yum!", "Exactly!", "Smells great!", "Keep going!"],
+    "citoslovce": ["SPLASH!", "PLOP!", "SPLOSH!", "GLUG!"],
     "uzDost": "We have enough of that!",
     "nepatri": "That doesn't go in soup!",
     "zkazene": "Yuck, it's rotten!",
-    "varovaniZkazene": "Careful, something is going bad!",
+    "varovaniZkazene": "Careful, something on the belt is going bad!",
+    "kombo": "COMBO ×{kombo}!",
+    "zrychluje": "BELT SPEEDS UP!",
+    "prekypi": "Tap Tečka!",
+    "poklicka": "Phew! Lid on!",
+    "prekypelo": "Hiss… it boiled over!",
+    "ted": "Not yet, the pot is calm!",
     "konecHotovo": "The soup is ready!",
     "konecCas": "Time's up!",
+    "konecZivoty": "Out of hearts!",
     "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "zkazene": "{n}×\u00a0rotten",
+      "nepatri": "{n}×\u00a0not for soup",
+      "uzDost": "{n}×\u00a0one too many",
+      "prekypelo": "{n}×\u00a0boiled over"
+    },
+    "tipy": {
+      "zkazene": "Tip: if it shakes, it's going bad. Let brown, smelly ones ride past.",
+      "nepatri": "Tip: check the recipe – fruit doesn't go in soup.",
+      "uzDost": "Tip: when a number in the recipe turns green, you have enough.",
+      "prekypelo": "Tip: when the exclamation mark pops up, tap Tečka right away.",
+      "cas": "Tip: catch faster – the belt really speeds up at the end."
+    },
+    "navod": {
+      "nadpis": "How to cook",
+      "kroky": [
+        "Catch recipe ingredients into the pot: drag them, or tap them.",
+        "If it shakes, it's going bad. Let brown, smelly ones ride past!",
+        "When the pot boils over, quickly tap Tečka – she'll put the lid on.",
+        "Every mistake costs a heart. You have three."
+      ],
+      "zacit": "Let's cook!",
+      "otevrit": "?"
+    },
     "konecHvezdy": ["Try again, you'll get it next time!", "Good start!", "Great job!", "Master chef!"],
     "znovu": "Again",
     "menu": "Menu"

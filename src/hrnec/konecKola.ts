@@ -1,10 +1,13 @@
-// Okno na konci kola: nadpis, hvězdy, body a tlačítka Znovu / Menu.
+// Okno na konci kola: nadpis, hvězdy, body, co se pokazilo, tip a tlačítka Znovu / Menu.
 import * as Phaser from "phaser";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 import { vytvorTlacitko } from "../ui/tlacitko";
 
-const KARTA = { sirka: 580, vyska: 520, stin: 10 };
+const KARTA = { sirka: 600, vyska: 660, stin: 10 };
+// svislé polohy řádků v okně (od jeho středu)
+const RADKY = { nadpis: -265, hvezdy: -170, hodnoceni: -75, souhrn: -30, coSePokazilo: 20, tip: 90, tlacitka: 250 };
+const SIRKA_TEXTU = 520;
 const HVEZDA = { body: 5, vnitrni: 24, vnejsi: 52, rozestup: 130 };
 const BARVA_PRAZDNE_HVEZDY = 0xe3ded5;
 
@@ -12,6 +15,10 @@ export interface KonecKola {
   nadpis: string;
   hodnoceni: string;
   souhrn: string;
+  /** „Co se pokazilo: 2× zkažená · 1× překypělo“ – prázdné, když nic */
+  coSePokazilo: string;
+  /** Rada na příště – prázdná, když není co radit */
+  tip: string;
   hvezdy: number;           // 0–3
   popisZnovu: string;
   popisMenu: string;
@@ -29,26 +36,35 @@ export function ukazKonecKola(scena: Phaser.Scene, konec: KonecKola) {
   const prvky: Phaser.GameObjects.GameObject[] = [
     scena.add.rectangle(KARTA.stin, KARTA.stin, KARTA.sirka, KARTA.vyska, BARVY.inkoust).setRounded(24),
     scena.add.rectangle(0, 0, KARTA.sirka, KARTA.vyska, BARVY.papir).setRounded(24).setStrokeStyle(5, BARVY.inkoust),
-    scena.add.text(0, -200, konec.nadpis, {
+    scena.add.text(0, RADKY.nadpis, konec.nadpis, {
       fontFamily: PISMA.nadpis, fontStyle: "900", fontSize: "46px", color: BARVY_TEXTU.zelena,
     }).setOrigin(0.5),
-    scena.add.text(0, 10, konec.hodnoceni.toUpperCase(), {
+    scena.add.text(0, RADKY.hodnoceni, konec.hodnoceni.toUpperCase(), {
       fontFamily: PISMA.komiks, fontSize: "34px", color: BARVY_TEXTU.inkoust,
     }).setOrigin(0.5),
-    scena.add.text(0, 60, konec.souhrn, {
+    scena.add.text(0, RADKY.souhrn, konec.souhrn, {
       fontFamily: PISMA.text, fontStyle: "700", fontSize: "24px", color: BARVY_TEXTU.tlumeny,
     }).setOrigin(0.5),
+    scena.add.text(0, RADKY.coSePokazilo, konec.coSePokazilo, {
+      fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.terakota,
+      align: "center", wordWrap: { width: SIRKA_TEXTU },
+    }).setOrigin(0.5, 0),
+    scena.add.text(0, RADKY.tip, konec.tip, {
+      fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.zelena,
+      align: "center", wordWrap: { width: SIRKA_TEXTU }, backgroundColor: konec.tip ? BARVY_TEXTU.bila : undefined,
+      padding: { x: 12, y: 8 },
+    }).setOrigin(0.5, 0),
   ];
 
   const hvezdy = [-1, 0, 1].map((poradi, i) => {
     const plna = i < konec.hvezdy;
-    return scena.add.star(poradi * HVEZDA.rozestup, -100, HVEZDA.body, HVEZDA.vnitrni, HVEZDA.vnejsi,
+    return scena.add.star(poradi * HVEZDA.rozestup, RADKY.hvezdy, HVEZDA.body, HVEZDA.vnitrni, HVEZDA.vnejsi,
       plna ? BARVY.horcice : BARVA_PRAZDNE_HVEZDY).setStrokeStyle(5, BARVY.inkoust);
   });
 
   const okno = scena.add.container(stred.x, stred.y, [...prvky, ...hvezdy]).setDepth(21);
-  vytvorTlacitko(scena, stred.x - 140, stred.y + 170, konec.popisZnovu, konec.poZnovu, { sirka: 220 }).setDepth(22);
-  vytvorTlacitko(scena, stred.x + 140, stred.y + 170, konec.popisMenu, konec.poMenu, {
+  vytvorTlacitko(scena, stred.x - 140, stred.y + RADKY.tlacitka, konec.popisZnovu, konec.poZnovu, { sirka: 220 }).setDepth(22);
+  vytvorTlacitko(scena, stred.x + 140, stred.y + RADKY.tlacitka, konec.popisMenu, konec.poMenu, {
     sirka: 220, barva: BARVY.bila, barvaHover: BARVY.mata, barvaTextu: BARVY_TEXTU.inkoust,
   }).setDepth(22);
 
