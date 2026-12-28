@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  HODNOTY, KoloZonglovani, OVOCNY_SALAT, dalsiHod, intervalHodu, pocetVHodu, posunLet, rychlostLetu,
+  HODNOTY, KoloZonglovani, OVOCNY_SALAT, dalsiHod, hody, intervalHodu, posunLet, rychlostLetu,
 } from "../src/zonglovani/pravidla.ts";
 
 test("chycená surovina z receptu přidá body a ubere z receptu", () => {
@@ -52,9 +52,26 @@ test("během kola Tečka hází častěji a rychleji, později i dvě naráz", (
   assert.ok(intervalHodu(50) < intervalHodu(5));
   assert.equal(rychlostLetu(0), HODNOTY.rychlost.od);
   assert.equal(rychlostLetu(HODNOTY.delkaKola), HODNOTY.rychlost.do);
+  const kolo = new KoloZonglovani(OVOCNY_SALAT);
   const vzdyNula = () => 0;
-  assert.equal(pocetVHodu(HODNOTY.dvojhodOdSekundy - 1, vzdyNula), 1);
-  assert.equal(pocetVHodu(HODNOTY.dvojhodOdSekundy, vzdyNula), 2);
+  assert.equal(hody(kolo, HODNOTY.dvojhodOdSekundy - 1, "obe", vzdyNula).length, 1);
+  assert.equal(hody(kolo, HODNOTY.dvojhodOdSekundy, "obe", vzdyNula).length, 2);
+});
+
+test("dvě suroviny naráz letí od sebe a každá jinak vysoko", () => {
+  const kolo = new KoloZonglovani(OVOCNY_SALAT);
+  const { rozestupDvojhodu } = HODNOTY.let;
+  for (const smer of ["obe", "doprava"] as const) {
+    for (let i = 0; i < 300; i++) {
+      const dvojice = hody(kolo, HODNOTY.delkaKola, smer);
+      if (dvojice.length < 2) continue;
+      const [a, b] = dvojice;
+      // − 1e-9: desetinná čísla počítač zaokrouhluje (150 může vyjít jako 149,9999999)
+      assert.ok(Math.abs(a.vx - b.vx) >= rozestupDvojhodu - 1e-9, `${smer}: moc u sebe (${a.vx} a ${b.vx})`);
+      assert.ok(Math.abs(a.vy - b.vy) > 50, `${smer}: letí stejně vysoko`);
+      if (smer === "doprava") assert.ok(a.vx > 0 && b.vx > 0, "z rohu má všechno letět doprava");
+    }
+  }
 });
 
 test("prstem je hra rychlejší než myší", () => {
@@ -65,8 +82,8 @@ test("prstem je hra rychlejší než myší", () => {
 test("na začátku se nic nekazí, později může", () => {
   const kolo = new KoloZonglovani(OVOCNY_SALAT);
   const vzdyNula = () => 0;
-  assert.equal(dalsiHod(kolo, 0, vzdyNula).zkazena, false);
-  assert.equal(dalsiHod(kolo, HODNOTY.kazeniOdSekundy, vzdyNula).zkazena, true);
+  assert.equal(dalsiHod(kolo, 0, "obe", vzdyNula).zkazena, false);
+  assert.equal(dalsiHod(kolo, HODNOTY.kazeniOdSekundy, "obe", vzdyNula).zkazena, true);
 });
 
 test("vyhozená surovina vyletí nahoru, ale ne přes recept, a spadne zpátky", () => {

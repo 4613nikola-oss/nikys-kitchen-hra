@@ -18,7 +18,7 @@ import { chceOmezitPohyb } from "../ui/pristupnost";
 import { vytvorObrazekSrdce, vytvorSrdicka, type Srdicka } from "../ui/srdicka";
 import { vytvorTlacitko } from "../ui/tlacitko";
 import {
-  HODNOTY, KoloZonglovani, OVOCNY_SALAT, dalsiHod, intervalHodu, pocetVHodu, posunLet, rychlostLetu,
+  HODNOTY, KoloZonglovani, OVOCNY_SALAT, hody, intervalHodu, posunLet, rychlostLetu,
   type DruhChyby, type Vysledek,
 } from "../zonglovani/pravidla";
 import { hrajeSePrstem } from "../zarizeni";
@@ -40,7 +40,6 @@ const ROZLOZENI = {
   tuknuti: { teckaX: STRED.x, bublinaX: 565 },
   miska: { teckaX: 95, bublinaX: 330 },
 } as const;
-const ROZPTYL_Z_ROHU = 70;   // u misky letí všechno doprava: rychlost do strany aspoň tolik px/s
 const STENY = { vlevo: 50, vpravo: NAVRH.sirka - 50 };   // suroviny se od okrajů odrazí
 const VELIKOST_SUROVINY = 0.9;
 const DOSAH_TUKNUTI = 75;                               // jak daleko od středu suroviny ještě ťuknutí platí (px)
@@ -276,13 +275,13 @@ export class Zonglovani extends Phaser.Scene {
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: this.tecka, scaleY: 0.88, duration: 90, yoyo: true, ease: "Quad.out" });
     }
-    for (let i = 0; i < pocetVHodu(uplynulo); i++) {
-      const hod = dalsiHod(this.kolo, uplynulo);
-      const odhod = { x: this.tecka.x, y: TECKA.y - TECKA.odhodNadHlavou };
-      const vx = this.ovladani === "miska" ? Math.abs(hod.vx) + ROZPTYL_Z_ROHU : hod.vx;
+    // u misky stojí Tečka v levém rohu, a proto hází jen doprava
+    const smer = this.ovladani === "miska" ? "doprava" : "obe";
+    const odhod = { x: this.tecka.x, y: TECKA.y - TECKA.odhodNadHlavou };
+    for (const hod of hody(this.kolo, uplynulo, smer)) {
       const obrazek = vytvorObrazekSuroviny(this, odhod.x, odhod.y, hod.surovina, hod.zkazena)
         .setScale(VELIKOST_SUROVINY).setDepth(5);
-      this.letici.push({ obrazek, surovina: hod.surovina, zkazena: hod.zkazena, x: odhod.x, y: odhod.y, vx, vy: hod.vy });
+      this.letici.push({ obrazek, surovina: hod.surovina, zkazena: hod.zkazena, x: odhod.x, y: odhod.y, vx: hod.vx, vy: hod.vy });
 
       if (hod.zkazena && !this.zkazenaUkazana) {
         this.zkazenaUkazana = true;

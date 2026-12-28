@@ -25,8 +25,8 @@ export const HODNOTY = {
   bonusZaSekundu: 2,           // za ušetřený čas při dokončení
 
   // hody: na začátku jeden za druhým s rozestupem, ke konci rychleji a často dva naráz
-  interval: { od: 1800, do: 850 },        // ms mezi hody
-  rychlost: { od: 1, do: 1.3 },           // jak rychle suroviny letí (1 = základ)
+  interval: { od: 1500, do: 720 },        // ms mezi hody
+  rychlost: { od: 1.1, do: 1.45 },        // jak rychle suroviny letí (1 = základ)
   dvojhodOdSekundy: 20,
   sanceNaDvojhod: { od: 0.2, do: 0.45 },  // Tečka vyhodí dvě suroviny naráz
 
@@ -40,9 +40,15 @@ export const HODNOTY = {
   // let (v bodech návrhu 720 × 960 a sekundách): slabší gravitace = suroviny se
   // ve vzduchu „vznášejí“ skoro dvě sekundy, jako při žonglování
   let: {
-    vodorovne: 190,            // nejvyšší rychlost do strany (px/s, náhodně vlevo i vpravo)
+    // rychlost do strany (px/s): „obe“ = Tečka uprostřed hází vlevo i vpravo,
+    // „doprava“ = Tečka v levém rohu (na počítači s miskou) hází jen doprava
+    doStrany: { obe: { od: -190, do: 190 }, doprava: { od: 70, do: 260 } },
     nahoru: { od: 820, do: 920 },         // výskok (px/s)
     gravitace: 1000,           // jak rychle padá zpátky (px/s²)
+    // dvě suroviny naráz: druhá letí aspoň o tolik px/s jinam do strany a o 15 % níž,
+    // takže dopadnou daleko od sebe a v jinou chvíli
+    rozestupDvojhodu: 150,
+    druhaNiz: 0.85,
   },
 
   hvezdy: { triMinCasu: 12 },  // 3 hvězdy = bez chyby a aspoň 12 s v záloze; 2 = max. 1 chyba
@@ -181,7 +187,7 @@ export function rychlostLetu(uplynuloSekund: number, prstem = false): number {
 }
 
 /** Kolik surovin Tečka vyhodí naráz (1, později občas 2) */
-export function pocetVHodu(uplynuloSekund: number, nahoda: () => number = Math.random): number {
+function pocetVHodu(uplynuloSekund: number, nahoda: () => number = Math.random): number {
   if (uplynuloSekund < HODNOTY.dvojhodOdSekundy) return 1;
   return nahoda() < mezi(HODNOTY.sanceNaDvojhod, postup(uplynuloSekund)) ? 2 : 1;
 }
@@ -194,11 +200,16 @@ export interface Hod {
   vy: number;
 }
 
+/** Kam Tečka hází: „obe“ = stojí uprostřed (mobil), „doprava“ = stojí v levém rohu (počítač s miskou) */
+export type SmerHodu = keyof typeof HODNOTY.let.doStrany;
+
 /**
  * Vybere, co Tečka vyhodí, jestli je to zkažené a kam to poletí.
  * `nahoda` vrací 0–1 (jako Math.random); v testech ji nahradíme pevnými čísly.
  */
-export function dalsiHod(kolo: KoloZonglovani, uplynuloSekund: number, nahoda: () => number = Math.random): Hod {
+export function dalsiHod(
+  kolo: KoloZonglovani, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
+): Hod {
   const chybejici = kolo.chybejici();
   const potrebna = chybejici.length > 0 && nahoda() < HODNOTY.sanceNaPotrebnou;
   const z = potrebna ? chybejici : [...CHYTAKY, ...kolo.hotove()];
@@ -207,13 +218,31 @@ export function dalsiHod(kolo: KoloZonglovani, uplynuloSekund: number, nahoda: (
   const sance = mezi(HODNOTY.sanceNaZkazenou, postup(uplynuloSekund));
   const zkazena = uplynuloSekund >= HODNOTY.kazeniOdSekundy && nahoda() < sance;
 
-  const { vodorovne, nahoru } = HODNOTY.let;
   return {
     surovina,
     zkazena,
-    vx: (nahoda() * 2 - 1) * vodorovne,
-    vy: -mezi(nahoru, nahoda()),
+    vx: mezi(HODNOTY.let.doStrany[smer], nahoda()),
+    vy: -mezi(HODNOTY.let.nahoru, nahoda()),
   };
+}
+
+/**
+ * Jeden hod Tečky: jedna surovina, později občas dvě naráz.
+ * Když letí dvě, druhá letí na opačnou stranu rozsahu (aspoň o `rozestupDvojhodu` jinam)
+ * a níž – dopadnou tedy daleko od sebe a v jinou chvíli, ať se dají obě chytit.
+ */
+export function hody(
+  kolo: KoloZonglovani, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
+): Hod[] {
+  const prvni = dalsiHod(kolo, uplynuloSekund, smer, nahoda);
+  if (pocetVHodu(uplynuloSekund, nahoda) === 1) return [prvni];
+
+  const druhy = dalsiHod(kolo, uplynuloSekund, smer, nahoda);
+  const { doStrany, rozestupDvojhodu, druhaNiz } = HODNOTY.let;
+  const stredRozsahu = (doStrany[smer].od + doStrany[smer].do) / 2;
+  druhy.vx = prvni.vx < stredRozsahu ? prvni.vx + rozestupDvojhodu : prvni.vx - rozestupDvojhodu;
+  druhy.vy = prvni.vy * druhaNiz;
+  return [prvni, druhy];
 }
 
 /** Posune letící surovinu o `sekund` (jednoduchá fyzika: rychlost + gravitace) */
