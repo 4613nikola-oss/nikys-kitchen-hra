@@ -3,10 +3,7 @@
 // překypí – pak musíš ťuknout na Tečku, ať ho přiklopí.
 // Pravidla a čísla obtížnosti jsou v src/hrnec/pravidla.ts, tady je jen to, co je vidět.
 import * as Phaser from "phaser";
-import { ukazBody, ukazCitoslovce, ukazVarovani, ukazVelkyNapis } from "../hrnec/efekty";
-import { ukazKonecKola } from "../hrnec/konecKola";
 import { vytvorHrnec, type Hrnec as KresbaHrnce } from "../hrnec/kresbaHrnce";
-import { navodUzVidel, ukazNavod } from "../hrnec/navod";
 import {
   HODNOTY, KoloHrnce, ZELENINOVA_POLEVKA, dalsiDoSupliku, dalsiPrekypeniZa, dobaVSupliku, intervalSupliku,
   type DruhChyby, type Vysledek,
@@ -18,8 +15,12 @@ import { klicSuroviny, nactiObrazkySurovin, type Surovina } from "../suroviny";
 import { klicTecky, nactiTecku, type Nalada } from "../tecka";
 import { doplnText, nactiJazyk, texty, type Texty } from "../texty/jazyk";
 import { vytvorBublinu } from "../ui/bublina";
+import { ukazBody, ukazCitoslovce, ukazVarovani, ukazVelkyNapis } from "../ui/efekty";
+import { ukazKonecKola } from "../ui/konecKola";
+import { navodUzVidel, ukazNavod, type Navod } from "../ui/navod";
+import { vytvorObrazekSuroviny } from "../ui/obrazekSuroviny";
 import { chceOmezitPohyb } from "../ui/pristupnost";
-import { vytvorSrdicka, type Srdicka } from "../ui/srdicka";
+import { vytvorObrazekSrdce, vytvorSrdicka, type Srdicka } from "../ui/srdicka";
 import { vytvorTlacitko } from "../ui/tlacitko";
 import { hrajeSePrstem } from "../zarizeni";
 
@@ -43,6 +44,7 @@ const LINKA = {
 const ZRYCHLENI_V_SEKUNDACH = [30, 55];   // kdy se ukáže nápis „rychleji!“
 const NALADY: readonly Nalada[] = ["ahoj", "radost", "jejda", "slavi", "premysli"];
 const BARVA_CHYBY = { r: 162, g: 78, b: 51 };   // terakota pro červený záblesk
+const KLIC_NAVODU = "hra-hrnec-navod-videno";
 
 type TextyHrnce = Texty["hrnec"];
 
@@ -111,7 +113,7 @@ export class Hrnec extends Phaser.Scene {
     this.rekni(this.t.start, "ahoj");
 
     // návod se sám ukáže jen napoprvé; jinak se hraje hned
-    if (navodUzVidel()) this.bezi = true;
+    if (navodUzVidel(KLIC_NAVODU)) this.bezi = true;
     else this.otevriNavod();
   }
 
@@ -130,7 +132,19 @@ export class Hrnec extends Phaser.Scene {
   private otevriNavod() {
     if (this.skonceno) return;
     this.bezi = false;
-    ukazNavod(this, this.t.navod, TECKA.velikost, () => { this.bezi = true; });
+    ukazNavod(this, this.navod(), () => { this.bezi = true; });
+  }
+
+  /** Kroky návodu z textů, ke každému obrázek */
+  private navod(): Navod {
+    const { nadpis, kroky, zacit } = this.t.navod;
+    const obrazky = [
+      () => this.add.image(0, 0, klicSuroviny("rajce")),
+      () => vytvorObrazekSuroviny(this, 0, 0, "mrkev", true),
+      () => this.add.image(0, 0, klicTecky("jejda", TECKA.velikost)).setScale(0.7),
+      () => vytvorObrazekSrdce(this),
+    ];
+    return { klicUlozeni: KLIC_NAVODU, nadpis, zacit, kroky: kroky.map((text, i) => ({ text, obrazek: obrazky[i] })) };
   }
 
   // ——— Stavba obrazovky ———

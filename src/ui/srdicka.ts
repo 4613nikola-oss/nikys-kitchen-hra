@@ -33,8 +33,15 @@ export function vytvorSrdicka(scena: Phaser.Scene, pravyOkrajX: number, y: numbe
   return { nastav };
 }
 
+/** Velké plné srdce jako obrázek (do návodu) */
+export function vytvorObrazekSrdce(scena: Phaser.Scene): Phaser.GameObjects.Graphics {
+  const g = scena.add.graphics().setScale(1.8);
+  nakresliSrdce(g, true);
+  return g;
+}
+
 /** Nakreslí srdce se středem v bodě 0,0 grafiky (plné, nebo jen obrys) */
-export function nakresliSrdce(g: Phaser.GameObjects.Graphics, plne: boolean) {
+function nakresliSrdce(g: Phaser.GameObjects.Graphics, plne: boolean) {
   // Dvě „bříška“ = kruhy se středy vlevo a vpravo, které se dotýkají uprostřed,
   // a špička dole. Cesta jde jedním tahem: špička → levé bříško přes vršek →
   // pravé bříško přes vršek → zpátky na špičku. Úhly jsou v radiánech, 0 = vpravo, π/2 = dolů.

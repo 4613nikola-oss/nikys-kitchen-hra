@@ -1,30 +1,39 @@
-// Návod k Hrnci: okno se čtyřmi kroky, u každého obrázek.
-// Napoprvé se ukáže samo (pamatuje si to prohlížeč), pak jen přes tlačítko „?“.
+// Návod k minihře: okno s nadpisem a čtyřmi kroky, u každého obrázek.
+// Napoprvé se ukáže samo (pamatuje si to prohlížeč – každá hra pod svým klíčem),
+// pak jen přes tlačítko „?“. Kroky a obrázky dodá každá hra sama.
 import * as Phaser from "phaser";
 import { pridejZtmaveni, viditelnaPlocha } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
-import { klicSuroviny } from "../suroviny";
-import { klicTecky } from "../tecka";
-import type { Texty } from "../texty/jazyk";
-import { chceOmezitPohyb } from "../ui/pristupnost";
-import { nakresliSrdce } from "../ui/srdicka";
-import { vytvorTlacitko } from "../ui/tlacitko";
-import { vytvorObrazekSuroviny } from "./suplik";
+import { chceOmezitPohyb } from "./pristupnost";
+import { vytvorTlacitko } from "./tlacitko";
 
-const KLIC_ULOZENI = "hra-hrnec-navod-videno";
 const KARTA = { sirka: 640, vyska: 760, stin: 10 };
 const KROKY = { prvniY: -200, rozestup: 125, obrazekX: -240, textX: -170, sirkaTextu: 440 };
 
+/** Jeden krok návodu: obrázek vlevo (nakreslí se v bodě 0, 0 – okno ho samo posune) a text vpravo */
+export interface KrokNavodu {
+  obrazek: () => Phaser.GameObjects.Components.Transform & Phaser.GameObjects.GameObject;
+  text: string;
+}
+
+export interface Navod {
+  /** Pod tímhle klíčem si prohlížeč pamatuje, že hráč návod viděl (např. „hra-hrnec-navod-videno“) */
+  klicUlozeni: string;
+  nadpis: string;
+  kroky: KrokNavodu[];
+  zacit: string;
+}
+
 /** Viděl už hráč návod? (v soukromém okně bez úložiště bereme, že ne) */
-export function navodUzVidel(): boolean {
-  try { return localStorage.getItem(KLIC_ULOZENI) === "ano"; } catch { return false; }
+export function navodUzVidel(klicUlozeni: string): boolean {
+  try { return localStorage.getItem(klicUlozeni) === "ano"; } catch { return false; }
 }
 
-function zapamatujSiNavod() {
-  try { localStorage.setItem(KLIC_ULOZENI, "ano"); } catch { /* nevadí, ukáže se příště znovu */ }
+function zapamatujSiNavod(klicUlozeni: string) {
+  try { localStorage.setItem(klicUlozeni, "ano"); } catch { /* nevadí, ukáže se příště znovu */ }
 }
 
-export function ukazNavod(scena: Phaser.Scene, t: Texty["hrnec"]["navod"], velikostTecky: number, poZavreni: () => void) {
+export function ukazNavod(scena: Phaser.Scene, navod: Navod, poZavreni: () => void) {
   // okno je uprostřed toho, co je právě vidět (na vysokém mobilu i níž než návrh hry)
   const plocha = viditelnaPlocha(scena);
   const stred = { x: plocha.centerX, y: plocha.centerY };
@@ -33,23 +42,15 @@ export function ukazNavod(scena: Phaser.Scene, t: Texty["hrnec"]["navod"], velik
   const prvky: Phaser.GameObjects.GameObject[] = [
     scena.add.rectangle(KARTA.stin, KARTA.stin, KARTA.sirka, KARTA.vyska, BARVY.inkoust).setRounded(24),
     scena.add.rectangle(0, 0, KARTA.sirka, KARTA.vyska, BARVY.papir).setRounded(24).setStrokeStyle(5, BARVY.inkoust),
-    scena.add.text(0, -KARTA.vyska / 2 + 60, t.nadpis, {
+    scena.add.text(0, -KARTA.vyska / 2 + 60, navod.nadpis, {
       fontFamily: PISMA.nadpis, fontStyle: "900", fontSize: "48px", color: BARVY_TEXTU.zelena,
     }).setOrigin(0.5),
   ];
 
-  const obrazky = [
-    () => scena.add.image(0, 0, klicSuroviny("rajce")),
-    () => vytvorObrazekSuroviny(scena, 0, 0, "mrkev", true),
-    () => scena.add.image(0, 0, klicTecky("jejda", velikostTecky)).setScale(0.7),
-    () => { const g = scena.add.graphics().setScale(1.8); nakresliSrdce(g, true); return g; },
-  ];
-
-  t.kroky.forEach((text, i) => {
+  navod.kroky.forEach((krok, i) => {
     const y = KROKY.prvniY + i * KROKY.rozestup;
-    const obrazek = obrazky[i]?.();
-    if (obrazek) prvky.push((obrazek as Phaser.GameObjects.Image).setPosition(KROKY.obrazekX, y));
-    prvky.push(scena.add.text(KROKY.textX, y, text, {
+    prvky.push(krok.obrazek().setPosition(KROKY.obrazekX, y));
+    prvky.push(scena.add.text(KROKY.textX, y, krok.text, {
       fontFamily: PISMA.text, fontStyle: "700", fontSize: "24px", color: BARVY_TEXTU.inkoust,
       wordWrap: { width: KROKY.sirkaTextu }, lineSpacing: 4,
     }).setOrigin(0, 0.5));
@@ -60,13 +61,13 @@ export function ukazNavod(scena: Phaser.Scene, t: Texty["hrnec"]["navod"], velik
   const zavri = () => {
     if (zavreno) return;   // tlačítko i Enter – zavřít jen jednou
     zavreno = true;
-    zapamatujSiNavod();
+    zapamatujSiNavod(navod.klicUlozeni);
     ztmaveni.destroy();
     okno.destroy();
     tlacitko.destroy();
     poZavreni();
   };
-  const tlacitko = vytvorTlacitko(scena, stred.x, stred.y + KARTA.vyska / 2 - 80, t.zacit, zavri, { sirka: 300 }).setDepth(32);
+  const tlacitko = vytvorTlacitko(scena, stred.x, stred.y + KARTA.vyska / 2 - 80, navod.zacit, zavri, { sirka: 300 }).setDepth(32);
   scena.input.keyboard?.once("keydown-ENTER", zavri);
 
   if (!chceOmezitPohyb()) {

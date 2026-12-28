@@ -76,5 +76,62 @@
     "konecHvezdy": ["Try again, you'll get it next time!", "Good start!", "Great job!", "Master chef!"],
     "znovu": "Again",
     "menu": "Menu"
+  },
+  "zonglovani": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "recept": "RECIPE: FRUIT SALAD",
+    "start": "Catch the fruit for the salad! Let the rest fall.",
+    "startMiska": "Catch the fruit in the bowl! Let the rest fall beside it.",
+    "spravne": ["Caught it!", "Bravo!", "Yum!", "Keep going!"],
+    "citoslovce": ["SNAP!", "HOP!", "GOTCHA!", "ZIP!"],
+    "dopad": "THUD!",
+    "uzDost": "We have enough of that!",
+    "nepatri": "That doesn't go in a fruit salad!",
+    "zkazene": "Yuck, it's rotten!",
+    "spadlo": "Oops, we needed that!",
+    "varovaniZkazene": "Watch out, something rotten is flying – let it fall!",
+    "kombo": "COMBO ×{kombo}!",
+    "zrychluje": "FASTER!",
+    "konecHotovo": "The salad is ready!",
+    "konecCas": "Time's up!",
+    "konecZivoty": "Out of hearts!",
+    "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "spadlo": "{n}×\u00a0hit the floor",
+      "zkazene": "{n}×\u00a0rotten",
+      "nepatri": "{n}×\u00a0not for the salad",
+      "uzDost": "{n}×\u00a0one too many"
+    },
+    "tipy": {
+      "spadlo": "Tip: keep your eye on the recipe fruit and catch it on the way up.",
+      "spadloMiska": "Tip: move the bowl to where the recipe fruit will land – not when it's already down.",
+      "zkazene": "Tip: let brown, smelly ingredients fall.",
+      "nepatri": "Tip: check the recipe – vegetables don't go in a fruit salad.",
+      "uzDost": "Tip: when a number in the recipe turns green, you have enough.",
+      "cas": "Tip: catch faster – at the end Tečka throws like crazy."
+    },
+    "navod": {
+      "nadpis": "How to juggle",
+      "kroky": [
+        "Tečka throws ingredients. Tap the recipe fruit before it hits the floor!",
+        "Let rotten ones and anything that doesn't belong fall.",
+        "Later she throws faster, sometimes two at once.",
+        "Every mistake costs a heart. You have three."
+      ],
+      "krokyMiska": [
+        "Tečka throws ingredients. Catch the recipe fruit in the bowl – move it with the mouse or arrow keys ← →.",
+        "Let rotten ones and anything that doesn't belong fall beside the bowl.",
+        "Later she throws faster, sometimes two at once.",
+        "Every mistake costs a heart. You have three."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "Good start!", "Great job!", "Master juggler!"],
+    "znovu": "Again",
+    "menu": "Menu"
   }
 }

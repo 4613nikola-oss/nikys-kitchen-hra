@@ -3,6 +3,7 @@ import * as Phaser from "phaser";
 import { NAVRH } from "./obrazovka";
 import { Hrnec } from "./sceny/Hrnec";
 import { Uvod } from "./sceny/Uvod";
+import { Zonglovani } from "./sceny/Zonglovani";
 import { BARVY, PISMA } from "./styl";
 
 // Nastavení hry. Obsah je navržený na 720 × 960 (na výšku, jako mobil). Phaser ho zvětší
@@ -17,7 +18,7 @@ const nastaveni: Phaser.Types.Core.GameConfig = {
     mode: Phaser.Scale.EXPAND,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [Uvod, Hrnec],         // seznam obrazovek; první v seznamu se spustí sama
+  scene: [Uvod, Hrnec, Zonglovani],         // seznam obrazovek; první v seznamu se spustí sama
 };
 
 // Písma z Google Fonts se načítají chvilku. Počkáme na ně, jinak by Phaser

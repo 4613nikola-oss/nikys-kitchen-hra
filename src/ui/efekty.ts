@@ -4,7 +4,7 @@
 import * as Phaser from "phaser";
 import { NAVRH } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
-import { chceOmezitPohyb } from "../ui/pristupnost";
+import { chceOmezitPohyb } from "./pristupnost";
 
 /** Komiksové citoslovce v cípaté „výbuchové“ bublině */
 export function ukazCitoslovce(scena: Phaser.Scene, x: number, y: number, text: string, barva: number = BARVY.horcice) {

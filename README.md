@@ -4,7 +4,7 @@
 
 Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. První minihra je **Hrnec**: ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění a za tři hvězdičky odemkneš tajný recept.
 
-> Stav: **Hrnec je hotový a hratelný** (mobil i počítač, čeština i angličtina). Další minihry se připravují.
+> Stav: **Hrnec je hotový a hratelný** (mobil i počítač, čeština i angličtina). **Žonglování** se dokončuje, další minihry se připravují.
 
 ## Odkazy
 
@@ -55,18 +55,22 @@ src/
   sceny/              obrazovky hry (jedna obrazovka = jeden soubor)
     Uvod.ts           úvodní obrazovka a menu miniher
     Hrnec.ts          minihra Hrnec – co je vidět a na co se kliká
+    Zonglovani.ts     minihra Žonglování – na mobilu ťukání, na počítači miska (myš, šipky)
   hrnec/              části Hrnce
     pravidla.ts       body, životy, kombo, hvězdy a všechna čísla obtížnosti (bez kreslení)
     kresbaHrnce.ts    hrnec s polévkou a párou, zhoupnutí, překypění
-    suplik.ts         skříňka v kuchyňské lince: dvířka, vykukující surovina (i zkažená)
-    efekty.ts         citoslovce (ŠPLÍCH!), velké nápisy, body, varování s vykřičníkem
-    navod.ts          návod – sám jen napoprvé, pak přes „?“
-    konecKola.ts      okno na konci: hvězdy, co se pokazilo, tip
-  ui/                 opakovaně použitelné prvky (jeden prvek = jeden soubor)
+    suplik.ts         skříňka v kuchyňské lince: dvířka, vykukující surovina
+  zonglovani/
+    pravidla.ts       body, životy, hody, let a všechna čísla obtížnosti (bez kreslení)
+  ui/                 opakovaně použitelné prvky (jeden prvek = jeden soubor, sdílí je všechny hry)
     tlacitko.ts       komiksové tlačítko
     bublina.ts        komiksová bublina, ocásek míří na postavu
     kartaHry.ts       karta minihry v menu
     srdicka.ts        životy jako srdíčka
+    efekty.ts         citoslovce (ŠPLÍCH!), velké nápisy, body, varování s vykřičníkem
+    navod.ts          návod – sám jen napoprvé, pak přes „?“ (kroky dodá hra)
+    konecKola.ts      okno na konci: hvězdy, co se pokazilo, tip
+    obrazekSuroviny.ts surovina čerstvá i zkažená (hnědá, nakloněná, smrdí)
     padajiciSuroviny.ts ozdoba pozadí
     pristupnost.ts    „omezit pohyb“ a další nastavení přístupnosti
   texty/              všechny texty hry

@@ -171,9 +171,9 @@ export class Uvod extends Phaser.Scene {
     const zamceno = () => this.ukazHlasku(t.zamceno);
     const karty = [
       { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.scene.start("Hrnec") },
+      { nazev: t.hry.zonglovani, obrazek: klicSuroviny("citron"), odemcena: true, akce: () => this.scene.start("Zonglovani") },
       { nazev: t.hry.kulicka, obrazek: klicSuroviny("jahoda"), odemcena: false, akce: zamceno },
       { nazev: t.hry.trh, obrazek: klicSuroviny("mrkev"), odemcena: false, akce: zamceno },
-      { nazev: t.hry.zonglovani, obrazek: klicSuroviny("citron"), odemcena: false, akce: zamceno },
     ];
     karty.forEach((karta, i) => {
       const x = stred + (i - (karty.length - 1) / 2) * MENU.rozestup;

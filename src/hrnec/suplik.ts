@@ -1,14 +1,12 @@
 // Šuplík (skříňka) v kuchyňské lince: dvířka se otevřou, vykoukne surovina,
 // a když na ni hráč neťukne, schová se a dvířka se zavřou.
-// Zkažená surovina vykoukne rovnou zkažená – hnědá, nakloněná, stoupá z ní smrad
-// (pozná se i bez rozlišování barev).
+// Zkažená surovina vykoukne rovnou zkažená (viz ui/obrazekSuroviny.ts).
 import * as Phaser from "phaser";
 import { BARVY } from "../styl";
-import { klicSuroviny, type Surovina } from "../suroviny";
+import type { Surovina } from "../suroviny";
+import { vytvorObrazekSuroviny } from "../ui/obrazekSuroviny";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 
-export const BARVA_ZKAZENI = 0x8a7a4a;   // zahnědnutí (násobí barvy obrázku)
-const BARVA_SMRADU = 0x5e7769;
 const BARVA_DVIREK = 0xc9a06a;
 const BARVA_VNITRKU = 0x3a332b;
 const OBRYS = 4;
@@ -93,35 +91,4 @@ export function vytvorSuplik(scena: Phaser.Scene, x: number, y: number, sirka: n
   };
 
   return { obsazeny: () => obsazeny, otevri, zavri };
-}
-
-/** Obrázek suroviny; zkažená je hnědá, nakloněná a se smradem (používá i návod) */
-export function vytvorObrazekSuroviny(
-  scena: Phaser.Scene, x: number, y: number, surovina: Surovina, zkazena: boolean,
-): Phaser.GameObjects.Container {
-  const obrazek = scena.add.image(0, 0, klicSuroviny(surovina));
-  const prvek = scena.add.container(x, y, [obrazek]);
-  if (zkazena) {
-    obrazek.setTint(BARVA_ZKAZENI).setAngle(-14);
-    prvek.add(vytvorSmrad(scena));
-  }
-  return prvek;
-}
-
-/** Tři vlnité čárky nad surovinou, které se třesou */
-function vytvorSmrad(scena: Phaser.Scene): Phaser.GameObjects.Graphics {
-  const g = scena.add.graphics().lineStyle(4, BARVA_SMRADU);
-  for (const posunX of [-22, 0, 22]) {
-    g.beginPath();
-    for (let k = 0; k <= 8; k++) {
-      const bodX = posunX + Math.sin(k * 1.2) * 5;
-      const bodY = -44 - k * 3.5;
-      if (k === 0) g.moveTo(bodX, bodY); else g.lineTo(bodX, bodY);
-    }
-    g.strokePath();
-  }
-  if (!chceOmezitPohyb()) {
-    scena.tweens.add({ targets: g, x: { from: -3, to: 3 }, duration: 160, yoyo: true, repeat: -1 });
-  }
-  return g;
 }

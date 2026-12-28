@@ -2,8 +2,8 @@
 import * as Phaser from "phaser";
 import { pridejZtmaveni, viditelnaPlocha } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
-import { chceOmezitPohyb } from "../ui/pristupnost";
-import { vytvorTlacitko } from "../ui/tlacitko";
+import { chceOmezitPohyb } from "./pristupnost";
+import { vytvorTlacitko } from "./tlacitko";
 
 const KARTA = { sirka: 600, vyska: 660, stin: 10 };
 // svislé polohy řádků v okně (od jeho středu)
