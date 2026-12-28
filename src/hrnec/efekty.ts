@@ -2,6 +2,7 @@
 // vyskakující body a varování s vykřičníkem.
 // Citoslovce zároveň nahrazují zvuky pro ty, kdo hrají potichu nebo neslyší.
 import * as Phaser from "phaser";
+import { NAVRH } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 
@@ -23,7 +24,7 @@ export function ukazCitoslovce(scena: Phaser.Scene, x: number, y: number, text: 
 
 /** Velký nápis přes obrazovku (KOMBO ×3!, PÁS ZRYCHLUJE!) */
 export function ukazVelkyNapis(scena: Phaser.Scene, y: number, text: string, barvaTextu: string = BARVY_TEXTU.zelena) {
-  const napis = scena.add.text(scena.scale.width / 2, y, text, {
+  const napis = scena.add.text(NAVRH.sirka / 2, y, text, {
     fontFamily: PISMA.komiks, fontSize: "64px", color: barvaTextu, stroke: BARVY_TEXTU.bila, strokeThickness: 10,
   }).setOrigin(0.5).setDepth(7).setAngle(-4);
 

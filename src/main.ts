@@ -1,19 +1,20 @@
 // Vstup do hry: nastavení Phaseru a spuštění první obrazovky.
 import * as Phaser from "phaser";
+import { NAVRH } from "./obrazovka";
 import { Hrnec } from "./sceny/Hrnec";
 import { Uvod } from "./sceny/Uvod";
 import { BARVY, PISMA } from "./styl";
 
-// Nastavení hry. Hra má pevnou velikost 720 × 960 (na výšku, jako mobil)
-// a Phaser ji zvětší nebo zmenší tak, aby se vešla do okna (FIT).
+// Nastavení hry. Obsah je navržený na 720 × 960 (na výšku, jako mobil). Phaser ho zvětší
+// nebo zmenší, aby se celý vešel do okna, a zbytek okna vyplní okolím (EXPAND), viz obrazovka.ts.
 const nastaveni: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,            // WebGL, a když nejde, tak Canvas
   parent: "hra",                // do <div id="hra"> v index.html
-  width: 720,
-  height: 960,
+  width: NAVRH.sirka,
+  height: NAVRH.vyska,
   backgroundColor: BARVY.papir,
   scale: {
-    mode: Phaser.Scale.FIT,
+    mode: Phaser.Scale.EXPAND,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   scene: [Uvod, Hrnec],         // seznam obrazovek; první v seznamu se spustí sama

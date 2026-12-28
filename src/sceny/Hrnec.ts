@@ -12,6 +12,7 @@ import {
   type DruhChyby, type Vysledek,
 } from "../hrnec/pravidla";
 import { vytvorSuplik, type Suplik } from "../hrnec/suplik";
+import { NAVRH, PRESAH, STRED, vycentrujKameru } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { klicSuroviny, nactiObrazkySurovin, type Surovina } from "../suroviny";
 import { klicTecky, nactiTecku, type Nalada } from "../tecka";
@@ -22,7 +23,7 @@ import { vytvorSrdicka, type Srdicka } from "../ui/srdicka";
 import { vytvorTlacitko } from "../ui/tlacitko";
 import { hrajeSePrstem } from "../zarizeni";
 
-// Rozvržení obrazovky (720 × 960)
+// Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
 const OKRAJ = 40;
 const LISTA_Y = 44;
 const BODY_Y = 98;
@@ -101,6 +102,7 @@ export class Hrnec extends Phaser.Scene {
     this.kypi = false;
     this.textyReceptu.clear();
 
+    vycentrujKameru(this, "nahore");
     this.vytvorListu();
     this.vytvorRecept();
     this.hrnec = vytvorHrnec(this, HRNEC.x, HRNEC.y);
@@ -139,10 +141,10 @@ export class Hrnec extends Phaser.Scene {
     vytvorTlacitko(this, 100, LISTA_Y, this.t.zpet, () => this.scene.start("Uvod"), { ...bileTlacitko, sirka: 140 });
     vytvorTlacitko(this, 216, LISTA_Y, this.t.navod.otevrit, () => { if (this.bezi) this.otevriNavod(); },
       { ...bileTlacitko, sirka: 56 });
-    this.textCasu = this.add.text(this.scale.width / 2, LISTA_Y, "", {
+    this.textCasu = this.add.text(NAVRH.sirka / 2, LISTA_Y, "", {
       fontFamily: PISMA.komiks, fontSize: "52px", color: BARVY_TEXTU.inkoust,
     }).setOrigin(0.5);
-    this.srdicka = vytvorSrdicka(this, this.scale.width - OKRAJ, LISTA_Y, HODNOTY.zivoty);
+    this.srdicka = vytvorSrdicka(this, NAVRH.sirka - OKRAJ, LISTA_Y, HODNOTY.zivoty);
     this.textBodu = this.add.text(OKRAJ, BODY_Y, "", {
       fontFamily: PISMA.text, fontStyle: "700", fontSize: "24px", color: BARVY_TEXTU.inkoust,
     }).setOrigin(0, 0.5);
@@ -151,7 +153,7 @@ export class Hrnec extends Phaser.Scene {
 
   /** Karta s receptem: co a kolikrát má do hrnce přijít */
   private vytvorRecept() {
-    const stred = this.scale.width / 2;
+    const stred = NAVRH.sirka / 2;
     const { y, sirka, vyska, rozestup } = RECEPT;
     this.add.rectangle(stred + 6, y + 6, sirka, vyska, BARVY.inkoust).setRounded(16);
     this.add.rectangle(stred, y, sirka, vyska, BARVY.bila).setRounded(16).setStrokeStyle(4, BARVY.inkoust);
@@ -177,14 +179,15 @@ export class Hrnec extends Phaser.Scene {
     this.tecka.setInteractive({ useHandCursor: true }).on("pointerdown", () => this.tuknutiNaTecku());
   }
 
-  /** Kuchyňská linka: pracovní deska a pod ní 2 × 3 skříňky */
+  /** Kuchyňská linka: pracovní deska a pod ní 2 × 3 skříňky.
+   *  Linka sahá přes okraje návrhu, takže na širokém i vysokém okně vede až k jeho okrajům. */
   private vytvorLinku() {
-    const W = this.scale.width;
     const { deskaY, sloupce, radky, skrinka } = LINKA;
-    const vyskaLinky = this.scale.height - deskaY;
-    this.add.rectangle(W / 2, deskaY + vyskaLinky / 2, W - 40, vyskaLinky, 0xe6c08f).setStrokeStyle(4, BARVY.inkoust);
-    this.add.rectangle(W / 2 + 4, deskaY + 4, W - 20, 26, BARVY.inkoust).setRounded(6);
-    this.add.rectangle(W / 2, deskaY, W - 20, 26, BARVY.zelena).setRounded(6).setStrokeStyle(4, BARVY.inkoust);
+    const sirka = NAVRH.sirka + 2 * PRESAH;
+    const vyskaLinky = NAVRH.vyska - deskaY + PRESAH;
+    this.add.rectangle(STRED.x, deskaY + vyskaLinky / 2, sirka, vyskaLinky, BARVY.drevo).setStrokeStyle(4, BARVY.inkoust);
+    this.add.rectangle(STRED.x, deskaY + 4, sirka, 26, BARVY.inkoust);
+    this.add.rectangle(STRED.x, deskaY, sirka, 26, BARVY.zelena).setStrokeStyle(4, BARVY.inkoust);
 
     this.skrinky = radky.flatMap((y) => sloupce.map((x) => vytvorSuplik(this, x, y, skrinka.sirka, skrinka.vyska)));
   }

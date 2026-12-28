@@ -11,6 +11,7 @@ export const BARVY = {
   horcice: 0xe9b949,    // komiksová žlutá
   ruzova: 0xf3d0c8,     // komiksová růžová
   mata: 0xd3e3c9,       // komiksová mátová
+  drevo: 0xe6c08f,      // kuchyňská linka
   bila: 0xffffff,
 } as const;
 

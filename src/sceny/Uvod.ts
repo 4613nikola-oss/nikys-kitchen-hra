@@ -1,6 +1,7 @@
 // Úvodní obrazovka: titulní strana novin, Tečka v komiksovém okénku (dá se na ni ťukat),
 // tlačítko Hrát a „menu dne“ s minihrami. V pozadí padají suroviny.
 import * as Phaser from "phaser";
+import { NAVRH, vycentrujKameru } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { klicSuroviny, nactiObrazkySurovin } from "../suroviny";
 import { klicTecky, nactiTecku } from "../tecka";
@@ -11,7 +12,7 @@ import { spustPadajiciSuroviny } from "../ui/padajiciSuroviny";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 import { vytvorTlacitko } from "../ui/tlacitko";
 
-// Rozvržení obrazovky (hra má 720 × 960, viz main.ts)
+// Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
 const OKRAJ = 40;
 const HLAVICKA = { horniLinka: 60, dolniLinka: 98, nazevY: 180, podtitulY: 250 };
 const OKENKO = { stredY: 470, sirka: 600, vyska: 330, stin: 10 };
@@ -51,6 +52,7 @@ export class Uvod extends Phaser.Scene {
     const t = texty(this.jazyk).uvod;
     this.pocetTuknuti = 0;
 
+    vycentrujKameru(this);
     spustPadajiciSuroviny(this);   // první = úplně vzadu
     this.vytvorHlavicku(t.hlavicka, t.nazev, t.podtitul);
     this.vytvorOkenkoSTeckou(t);
@@ -58,14 +60,14 @@ export class Uvod extends Phaser.Scene {
     this.vytvorMenu(t);
 
     // přepínač jazyka v pravém horním rohu, nad novinovou hlavičkou
-    vytvorTlacitko(this, this.scale.width - OKRAJ - 36, 28, t.prepnoutJazyk, () => this.prepniJazyk(), {
+    vytvorTlacitko(this, NAVRH.sirka - OKRAJ - 36, 28, t.prepnoutJazyk, () => this.prepniJazyk(), {
       sirka: 72, vyska: 40, barva: BARVY.bila, barvaHover: BARVY.mata, barvaTextu: BARVY_TEXTU.inkoust,
     });
   }
 
   /** Hlavička jako noviny: linka, řádek s textem, linka, velký titulek a podtitul */
   private vytvorHlavicku(radek: string, nazev: string, podtitul: string) {
-    const W = this.scale.width;
+    const W = NAVRH.sirka;
     const { horniLinka, dolniLinka, nazevY, podtitulY } = HLAVICKA;
     this.add.graphics().lineStyle(3, BARVY.inkoust)
       .lineBetween(OKRAJ, horniLinka, W - OKRAJ, horniLinka)
@@ -83,7 +85,7 @@ export class Uvod extends Phaser.Scene {
 
   /** Žluté komiksové okénko, v něm Tečka (dá se na ni ťuknout) a bublina nad ní */
   private vytvorOkenkoSTeckou(t: Texty["uvod"]) {
-    const stred = this.scale.width / 2;
+    const stred = NAVRH.sirka / 2;
     const { stredY, sirka, vyska, stin } = OKENKO;
     this.add.rectangle(stred + stin, stredY + stin, sirka, vyska, BARVY.inkoust);
     this.add.rectangle(stred, stredY, sirka, vyska, BARVY.horcice).setStrokeStyle(5, BARVY.inkoust);
@@ -147,7 +149,7 @@ export class Uvod extends Phaser.Scene {
   /** Velké tlačítko Hrát, které jemně „dýchá“, aby se na něj chtělo kliknout */
   private vytvorTlacitkoHrat(t: Texty["uvod"]) {
     const hrat = () => this.scene.start("Hrnec");
-    const tlacitko = vytvorTlacitko(this, this.scale.width / 2, TLACITKO_HRAT_Y, t.hrat, hrat);
+    const tlacitko = vytvorTlacitko(this, NAVRH.sirka / 2, TLACITKO_HRAT_Y, t.hrat, hrat);
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: tlacitko, scale: 1.06, duration: 700, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     }
@@ -156,7 +158,7 @@ export class Uvod extends Phaser.Scene {
 
   /** „Dnes v menu“: nadpis mezi linkami a tři karty miniher */
   private vytvorMenu(t: Texty["uvod"]) {
-    const W = this.scale.width;
+    const W = NAVRH.sirka;
     const stred = W / 2;
     const nadpis = this.add.text(stred, MENU.nadpisY, t.menu, {
       fontFamily: PISMA.nadpis, fontStyle: "900", fontSize: "26px", color: BARVY_TEXTU.inkoust, letterSpacing: 3,
@@ -189,7 +191,7 @@ export class Uvod extends Phaser.Scene {
 
   /** Krátká hláška dole (jako „toast“ v appce), po 2,5 s zmizí */
   private ukazHlasku(text: string) {
-    const hlaska = this.add.text(this.scale.width / 2, TLACITKO_HRAT_Y + 50, text, {
+    const hlaska = this.add.text(NAVRH.sirka / 2, TLACITKO_HRAT_Y + 50, text, {
       fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.bila,
       backgroundColor: BARVY_TEXTU.tmavePozadi, padding: { x: 18, y: 10 },
     }).setOrigin(0.5).setDepth(10);

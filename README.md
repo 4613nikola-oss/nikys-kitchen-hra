@@ -1,8 +1,22 @@
 # Tečka vaří – hra Niky's Kitchen
 
-Minihry s maskotem Tečkou pro web [Niky's Kitchen](https://4613nikola-oss.github.io/nikys-kitchen-web/) a appku [Jídlo od A–Z](https://4613nikola-oss.github.io/jidlo-od-a-z/). První minihra je **Hrnec**: přetahuješ suroviny do hrnce, hlídáš pasti a za tři hvězdičky odemkneš tajný recept.
+### 🎮 [Hrát hru → 4613nikola-oss.github.io/nikys-kitchen-hra](https://4613nikola-oss.github.io/nikys-kitchen-hra/)
 
-> Stav: **krok 1 – kostra projektu a úvodní obrazovka.** Hratelný Hrnec přijde v kroku 2.
+Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. První minihra je **Hrnec**: ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění a za tři hvězdičky odemkneš tajný recept.
+
+> Stav: **Hrnec je hotový a hratelný** (mobil i počítač, čeština i angličtina). Další minihry se připravují.
+
+## Odkazy
+
+| | Živá verze | Kód |
+|---|---|---|
+| 🎮 Hra Tečka vaří | [nikys-kitchen-hra](https://4613nikola-oss.github.io/nikys-kitchen-hra/) | [repozitář hry](https://github.com/4613nikola-oss/nikys-kitchen-hra) |
+| 🌐 Web Niky's Kitchen | [nikys-kitchen-web](https://4613nikola-oss.github.io/nikys-kitchen-web/cs/) | [repozitář webu](https://github.com/4613nikola-oss/nikys-kitchen-web) |
+| 📱 Appka Jídlo od A–Z | [jidlo-od-a-z](https://4613nikola-oss.github.io/jidlo-od-a-z/) | [repozitář appky](https://github.com/4613nikola-oss/jidlo-od-a-z) |
+| 🗂️ Starý web (HTML) | – | [repozitář starého webu](https://github.com/4613nikola-oss/nikys-kitchen) |
+| 📒 Podklady a plán projektu | – | [nikys-kitchen-projekt](https://github.com/4613nikola-oss/nikys-kitchen-projekt) |
+
+Hra se zveřejní sama: po každém nahrání do větve `main` ji GitHub zkontroluje, otestuje, sestaví a nahraje na web (viz [nasazeni.yml](.github/workflows/nasazeni.yml) a záložka [Actions](https://github.com/4613nikola-oss/nikys-kitchen-hra/actions)).
 
 ## Technologie
 
@@ -33,7 +47,8 @@ Změny v kódu se v prohlížeči projeví samy, bez obnovení stránky.
 ```
 index.html            stránka s plátnem hry a písmy z Google Fonts
 src/
-  main.ts             vstup: nastavení Phaseru (velikost 720 × 960, přizpůsobení oknu), seznam obrazovek
+  main.ts             vstup: nastavení Phaseru, seznam obrazovek
+  obrazovka.ts        návrh 720 × 960 a přizpůsobení oknu (hra vyplní celé okno, nic se neořízne)
   styl.ts             barvy a písma – jediné místo, kde se mění vzhled
   suroviny.ts         seznam surovin a načtení jejich obrázků
   tecka.ts            obrázky Tečky podle nálady (ahoj, radost, jejda…)
@@ -70,12 +85,16 @@ public/obrazky/       obrázky: tecka/ (Tečka z webu), suroviny/ (kresby z appk
 
 ## Přístupnost
 
+- hra se přizpůsobí každému oknu – mobil na výšku i na šířku, tablet, široký monitor,
 - kontrast textu aspoň 4,5 : 1 (stejné barvy jako web),
 - „omezit pohyb“ v systému vypne animace,
 - ovládání i klávesnicí (Enter spustí hru),
 - čeština i angličtina, jazyk se pamatuje.
 
-Připravujeme: zvuky jako komiksové bubliny (hra jde hrát i bez zvuku), vypnutí zvuku, automatická pauza při odchodu ze hry a výuka v prvním kole.
+- krátký návod napoprvé, pak kdykoli přes „?“,
+- citoslovce jako komiksové bubliny (hra jde hrát i bez zvuku).
+
+Připravujeme: zvuky s tlačítkem pro vypnutí a automatickou pauzu při odchodu ze hry.
 
 ## Větve
 

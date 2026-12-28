@@ -1,6 +1,7 @@
 // Návod k Hrnci: okno se čtyřmi kroky, u každého obrázek.
 // Napoprvé se ukáže samo (pamatuje si to prohlížeč), pak jen přes tlačítko „?“.
 import * as Phaser from "phaser";
+import { pridejZtmaveni, viditelnaPlocha } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { klicSuroviny } from "../suroviny";
 import { klicTecky } from "../tecka";
@@ -24,8 +25,10 @@ function zapamatujSiNavod() {
 }
 
 export function ukazNavod(scena: Phaser.Scene, t: Texty["hrnec"]["navod"], velikostTecky: number, poZavreni: () => void) {
-  const { width: W, height: H } = scena.scale;
-  const ztmaveni = scena.add.rectangle(W / 2, H / 2, W, H, BARVY.inkoust, 0.6).setInteractive().setDepth(30);
+  // okno je uprostřed toho, co je právě vidět (na vysokém mobilu i níž než návrh hry)
+  const plocha = viditelnaPlocha(scena);
+  const stred = { x: plocha.centerX, y: plocha.centerY };
+  const ztmaveni = pridejZtmaveni(scena, BARVY.inkoust, 0.6).setInteractive().setDepth(30);
 
   const prvky: Phaser.GameObjects.GameObject[] = [
     scena.add.rectangle(KARTA.stin, KARTA.stin, KARTA.sirka, KARTA.vyska, BARVY.inkoust).setRounded(24),
@@ -52,7 +55,7 @@ export function ukazNavod(scena: Phaser.Scene, t: Texty["hrnec"]["navod"], velik
     }).setOrigin(0, 0.5));
   });
 
-  const okno = scena.add.container(W / 2, H / 2, prvky).setDepth(31);
+  const okno = scena.add.container(stred.x, stred.y, prvky).setDepth(31);
   let zavreno = false;
   const zavri = () => {
     if (zavreno) return;   // tlačítko i Enter – zavřít jen jednou
@@ -63,7 +66,7 @@ export function ukazNavod(scena: Phaser.Scene, t: Texty["hrnec"]["navod"], velik
     tlacitko.destroy();
     poZavreni();
   };
-  const tlacitko = vytvorTlacitko(scena, W / 2, H / 2 + KARTA.vyska / 2 - 80, t.zacit, zavri, { sirka: 300 }).setDepth(32);
+  const tlacitko = vytvorTlacitko(scena, stred.x, stred.y + KARTA.vyska / 2 - 80, t.zacit, zavri, { sirka: 300 }).setDepth(32);
   scena.input.keyboard?.once("keydown-ENTER", zavri);
 
   if (!chceOmezitPohyb()) {

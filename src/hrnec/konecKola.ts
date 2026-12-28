@@ -1,5 +1,6 @@
 // Okno na konci kola: nadpis, hvězdy, body, co se pokazilo, tip a tlačítka Znovu / Menu.
 import * as Phaser from "phaser";
+import { pridejZtmaveni, viditelnaPlocha } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 import { vytvorTlacitko } from "../ui/tlacitko";
@@ -27,11 +28,11 @@ export interface KonecKola {
 }
 
 export function ukazKonecKola(scena: Phaser.Scene, konec: KonecKola) {
-  const { width: W, height: H } = scena.scale;
-  const stred = { x: W / 2, y: H / 2 };
-
+  // okno je uprostřed toho, co je právě vidět (na vysokém mobilu i níž než návrh hry)
+  const plocha = viditelnaPlocha(scena);
+  const stred = { x: plocha.centerX, y: plocha.centerY };
   // ztmavení hry pod oknem; je „klikací“, aby šlo kliknout jen na tlačítka v okně
-  scena.add.rectangle(stred.x, stred.y, W, H, BARVY.inkoust, 0.55).setInteractive().setDepth(20);
+  pridejZtmaveni(scena, BARVY.inkoust, 0.55).setInteractive().setDepth(20);
 
   const prvky: Phaser.GameObjects.GameObject[] = [
     scena.add.rectangle(KARTA.stin, KARTA.stin, KARTA.sirka, KARTA.vyska, BARVY.inkoust).setRounded(24),
