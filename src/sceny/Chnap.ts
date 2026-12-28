@@ -1,8 +1,8 @@
-// Minihra Žonglování: Tečka stojí dole a vyhazuje suroviny do vzduchu. Ovoce z receptu
+// Minihra Chňap!: Tečka stojí dole a vyhazuje suroviny do vzduchu. Ovoce z receptu
 // chytáš, než spadne na zem; zkažené a nepatřící necháš spadnout.
 // Na mobilu se na letící surovinu ťuká (letí pak do misky), na počítači se chytá
 // do misky, kterou posouváš myší nebo šipkami – myší se na letící věci kliká špatně.
-// Pravidla a čísla obtížnosti jsou v src/zonglovani/pravidla.ts, tady je jen to, co je vidět.
+// Pravidla a čísla obtížnosti jsou v src/chnap/pravidla.ts, tady je jen to, co je vidět.
 import * as Phaser from "phaser";
 import { NAVRH, PRESAH, STRED, vycentrujKameru } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
@@ -18,9 +18,9 @@ import { chceOmezitPohyb } from "../ui/pristupnost";
 import { vytvorObrazekSrdce, vytvorSrdicka, type Srdicka } from "../ui/srdicka";
 import { vytvorTlacitko } from "../ui/tlacitko";
 import {
-  HODNOTY, KoloZonglovani, OVOCNY_SALAT, hody, intervalHodu, posunLet, rychlostLetu,
+  HODNOTY, KoloChnap, OVOCNY_SALAT, hody, intervalHodu, posunLet, rychlostLetu,
   type DruhChyby, type Vysledek,
-} from "../zonglovani/pravidla";
+} from "../chnap/pravidla";
 import { hrajeSePrstem } from "../zarizeni";
 
 // Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
@@ -48,9 +48,9 @@ const ZRYCHLENI_V_SEKUNDACH = [25, 45];                 // kdy se ukáže nápis
 const DOBA_BUBLINY = 2600;
 const NALADY: readonly Nalada[] = ["ahoj", "radost", "jejda", "slavi"];
 const BARVA_CHYBY = { r: 162, g: 78, b: 51 };           // terakota pro červený záblesk
-const KLIC_NAVODU = "hra-zonglovani-navod-videno";
+const KLIC_NAVODU = "hra-chnap-navod-videno";
 
-type TextyZonglovani = Texty["zonglovani"];
+type TextyChnap = Texty["chnap"];
 
 /** Surovina, která právě letí vzduchem */
 interface LeticiSurovina {
@@ -63,9 +63,9 @@ interface LeticiSurovina {
   vy: number;
 }
 
-export class Zonglovani extends Phaser.Scene {
-  private t!: TextyZonglovani;
-  private kolo!: KoloZonglovani;
+export class Chnap extends Phaser.Scene {
+  private t!: TextyChnap;
+  private kolo!: KoloChnap;
   private srdicka!: Srdicka;
   private letici: LeticiSurovina[] = [];
   private skonceno = false;
@@ -96,7 +96,7 @@ export class Zonglovani extends Phaser.Scene {
   private navratNalady?: Phaser.Time.TimerEvent;
 
   constructor() {
-    super("Zonglovani");
+    super("Chnap");
   }
 
   preload() {
@@ -105,8 +105,8 @@ export class Zonglovani extends Phaser.Scene {
   }
 
   create() {
-    this.t = texty(nactiJazyk()).zonglovani;
-    this.kolo = new KoloZonglovani(OVOCNY_SALAT);
+    this.t = texty(nactiJazyk()).chnap;
+    this.kolo = new KoloChnap(OVOCNY_SALAT);
     this.letici = [];
     this.skonceno = false;
     this.prstem = hrajeSePrstem();

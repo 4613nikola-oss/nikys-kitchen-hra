@@ -2,9 +2,9 @@
 
 ### 🎮 [Hrát hru → 4613nikola-oss.github.io/nikys-kitchen-hra](https://4613nikola-oss.github.io/nikys-kitchen-hra/)
 
-Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. První minihra je **Hrnec**: ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění a za tři hvězdičky odemkneš tajný recept.
+Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, připravují se **Mňam!** a **Cink!**. V první, **Žbluňk!**, ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění a za tři hvězdičky odemkneš tajný recept.
 
-> Stav: **Hrnec je hotový a hratelný** (mobil i počítač, čeština i angličtina). **Žonglování** se dokončuje, další minihry se připravují.
+> Stav: **Žbluňk! je hotový a hratelný** (mobil i počítač, čeština i angličtina). **Chňap!** (chytání ovoce na salát) se dokončuje, další minihry se připravují.
 
 ## Odkazy
 
@@ -55,12 +55,12 @@ src/
   sceny/              obrazovky hry (jedna obrazovka = jeden soubor)
     Uvod.ts           úvodní obrazovka a menu miniher
     Hrnec.ts          minihra Hrnec – co je vidět a na co se kliká
-    Zonglovani.ts     minihra Žonglování – na mobilu ťukání, na počítači miska (myš, šipky)
+    Chnap.ts          minihra Chňap! – na mobilu ťukání, na počítači miska (myš, šipky)
   hrnec/              části Hrnce
     pravidla.ts       body, životy, kombo, hvězdy a všechna čísla obtížnosti (bez kreslení)
     kresbaHrnce.ts    hrnec s polévkou a párou, zhoupnutí, překypění
     suplik.ts         skříňka v kuchyňské lince: dvířka, vykukující surovina
-  zonglovani/
+  chnap/              části minihry Chňap!
     pravidla.ts       body, životy, hody, let a všechna čísla obtížnosti (bez kreslení)
   ui/                 opakovaně použitelné prvky (jeden prvek = jeden soubor, sdílí je všechny hry)
     tlacitko.ts       komiksové tlačítko

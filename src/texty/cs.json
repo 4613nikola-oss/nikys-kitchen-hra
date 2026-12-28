@@ -7,7 +7,7 @@
       "Ahoj! Pomůžeš mi uvařit tajný recept?",
       "Hihi, to lechtá!",
       "Jsem Tečka. Umím se proměnit v cokoli!",
-      "Psst… v Hrnci čeká tajný recept.",
+      "Psst… v hrnci čeká tajný recept.",
       "Začněme vařit! Mňam, to bude dobrota!",
       "Ještě jednou a začnu se kutálet!"
     ],
@@ -17,10 +17,10 @@
     "prepnoutJazyk": "EN",
     "menu": "DNES V MENU",
     "hry": {
-      "hrnec": "Hrnec",
-      "kulicka": "Žravá kulička",
-      "trh": "Trh",
-      "zonglovani": "Žonglování"
+      "hrnec": "Žbluňk!",
+      "kulicka": "Mňam!",
+      "trh": "Cink!",
+      "chnap": "Chňap!"
     },
     "stitekHraj": "HRAJ!",
     "stitekBrzy": "BRZY",
@@ -77,7 +77,7 @@
     "znovu": "Znovu",
     "menu": "Menu"
   },
-  "zonglovani": {
+  "chnap": {
     "zpet": "Zpět",
     "body": "Body: {body}",
     "cas": "{cas} s",
@@ -114,7 +114,7 @@
       "cas": "Tip: chytej rychleji – ke konci Tečka hází jako o závod."
     },
     "navod": {
-      "nadpis": "Jak se žongluje",
+      "nadpis": "Jak se chňape",
       "kroky": [
         "Tečka vyhazuje suroviny. Ťukni na ovoce z receptu, než spadne na zem!",
         "Zkažené a to, co do salátu nepatří, nech spadnout.",
@@ -130,7 +130,7 @@
       "zacit": "Jdu na to!",
       "otevrit": "?"
     },
-    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Dobrý začátek!", "Skvělá práce!", "Mistr žonglér!"],
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Dobrý začátek!", "Skvělá práce!", "Mistr chňapač!"],
     "znovu": "Znovu",
     "menu": "Menu"
   }

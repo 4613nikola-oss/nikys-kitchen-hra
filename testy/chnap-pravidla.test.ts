@@ -1,19 +1,19 @@
-// Testy pravidel Žonglování. Spuštění: docker compose run --rm --no-deps hra npm test
+// Testy pravidel minihry Chňap!. Spuštění: docker compose run --rm --no-deps hra npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  HODNOTY, KoloZonglovani, OVOCNY_SALAT, dalsiHod, hody, intervalHodu, posunLet, rychlostLetu,
-} from "../src/zonglovani/pravidla.ts";
+  HODNOTY, KoloChnap, OVOCNY_SALAT, dalsiHod, hody, intervalHodu, posunLet, rychlostLetu,
+} from "../src/chnap/pravidla.ts";
 
 test("chycená surovina z receptu přidá body a ubere z receptu", () => {
-  const kolo = new KoloZonglovani(OVOCNY_SALAT);
+  const kolo = new KoloChnap(OVOCNY_SALAT);
   assert.equal(kolo.chyt("jahoda", false), "spravne");
   assert.equal(kolo.body, HODNOTY.bodySpravne);
   assert.equal(kolo.zbyva("jahoda"), 3);
 });
 
 test("chytit zkaženou, nepatřící nebo surovinu navíc je chyba", () => {
-  const kolo = new KoloZonglovani({ jahoda: 1 });
+  const kolo = new KoloChnap({ jahoda: 1 });
   assert.equal(kolo.chyt("jahoda", true), "zkazene");
   assert.equal(kolo.chyt("mrkev", false), "nepatri");
   kolo.chyt("jahoda", false);
@@ -23,7 +23,7 @@ test("chytit zkaženou, nepatřící nebo surovinu navíc je chyba", () => {
 });
 
 test("na zem smí spadnout jen to, co recept nepotřebuje", () => {
-  const kolo = new KoloZonglovani({ jahoda: 1 });
+  const kolo = new KoloChnap({ jahoda: 1 });
   assert.equal(kolo.spadla("mrkev", false), false);   // nepatří – v pořádku
   assert.equal(kolo.spadla("jahoda", true), false);   // zkažená – v pořádku
   assert.equal(kolo.spadla("jahoda", false), true);   // potřebná – chyba
@@ -33,7 +33,7 @@ test("na zem smí spadnout jen to, co recept nepotřebuje", () => {
 });
 
 test("od třetí chycené v řadě je bonus za kombo, chyba kombo ukončí", () => {
-  const kolo = new KoloZonglovani({ jahoda: 5 });
+  const kolo = new KoloChnap({ jahoda: 5 });
   for (let i = 0; i < 3; i++) kolo.chyt("jahoda", false);
   assert.equal(kolo.body, 3 * HODNOTY.bodySpravne + HODNOTY.bonusKombo);
   kolo.spadla("jahoda", false);
@@ -41,7 +41,7 @@ test("od třetí chycené v řadě je bonus za kombo, chyba kombo ukončí", () 
 });
 
 test("hvězdy: bez chyby a s časem 3, jedna chyba 2, nedokončeno 0", () => {
-  const kolo = new KoloZonglovani({ jahoda: 1 });
+  const kolo = new KoloChnap({ jahoda: 1 });
   assert.equal(kolo.hvezdy(40), 0);
   kolo.chyt("jahoda", false);
   assert.equal(kolo.hvezdy(30), 3);
@@ -52,14 +52,14 @@ test("během kola Tečka hází častěji a rychleji, později i dvě naráz", (
   assert.ok(intervalHodu(50) < intervalHodu(5));
   assert.equal(rychlostLetu(0), HODNOTY.rychlost.od);
   assert.equal(rychlostLetu(HODNOTY.delkaKola), HODNOTY.rychlost.do);
-  const kolo = new KoloZonglovani(OVOCNY_SALAT);
+  const kolo = new KoloChnap(OVOCNY_SALAT);
   const vzdyNula = () => 0;
   assert.equal(hody(kolo, HODNOTY.dvojhodOdSekundy - 1, "obe", vzdyNula).length, 1);
   assert.equal(hody(kolo, HODNOTY.dvojhodOdSekundy, "obe", vzdyNula).length, 2);
 });
 
 test("dvě suroviny naráz letí od sebe a každá jinak vysoko", () => {
-  const kolo = new KoloZonglovani(OVOCNY_SALAT);
+  const kolo = new KoloChnap(OVOCNY_SALAT);
   const { rozestupDvojhodu } = HODNOTY.let;
   for (const smer of ["obe", "doprava"] as const) {
     for (let i = 0; i < 300; i++) {
@@ -80,7 +80,7 @@ test("prstem je hra rychlejší než myší", () => {
 });
 
 test("na začátku se nic nekazí, později může", () => {
-  const kolo = new KoloZonglovani(OVOCNY_SALAT);
+  const kolo = new KoloChnap(OVOCNY_SALAT);
   const vzdyNula = () => 0;
   assert.equal(dalsiHod(kolo, 0, "obe", vzdyNula).zkazena, false);
   assert.equal(dalsiHod(kolo, HODNOTY.kazeniOdSekundy, "obe", vzdyNula).zkazena, true);
@@ -100,7 +100,7 @@ test("vyhozená surovina vyletí nahoru, ale ne přes recept, a spadne zpátky",
 test("simulace: hráč, který chytá všechno naslepo, prohraje", () => {
   let vyhry = 0;
   for (let hra = 0; hra < 200; hra++) {
-    const kolo = new KoloZonglovani(OVOCNY_SALAT);
+    const kolo = new KoloChnap(OVOCNY_SALAT);
     for (let s = 0; s < HODNOTY.delkaKola && !kolo.prohra && !kolo.hotovo; s++) {
       const { surovina, zkazena } = dalsiHod(kolo, s);
       kolo.chyt(surovina, zkazena);
@@ -111,7 +111,7 @@ test("simulace: hráč, který chytá všechno naslepo, prohraje", () => {
 });
 
 test("simulace: hráč, který nechytá nic, prohraje (potřebné suroviny spadnou)", () => {
-  const kolo = new KoloZonglovani(OVOCNY_SALAT);
+  const kolo = new KoloChnap(OVOCNY_SALAT);
   for (let s = 0; s < HODNOTY.delkaKola && !kolo.prohra; s++) {
     const { surovina, zkazena } = dalsiHod(kolo, s);
     kolo.spadla(surovina, zkazena);

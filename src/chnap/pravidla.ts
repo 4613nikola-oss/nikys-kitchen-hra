@@ -1,6 +1,6 @@
-// Pravidla minihry Žonglování: Tečka vyhazuje suroviny do vzduchu a hráč chytá
+// Pravidla minihry Chňap!: Tečka vyhazuje suroviny do vzduchu a hráč chytá
 // ťuknutím ty z receptu, než spadnou na zem. Zkažené a nepatřící nechá spadnout.
-// Je tu jen logika, žádné kreslení – proto se dá otestovat (testy/zonglovani-pravidla.test.ts)
+// Je tu jen logika, žádné kreslení – proto se dá otestovat (testy/chnap-pravidla.test.ts)
 // a ladit obtížnost na jednom místě.
 import type { Surovina } from "../suroviny";
 
@@ -61,7 +61,7 @@ export type DruhChyby = "spadlo" | "uzDost" | "nepatri" | "zkazene";
 export type Vysledek = "spravne" | Exclude<DruhChyby, "spadlo">;
 
 /** Jedno kolo hry: co je v misce, body, životy a kombo */
-export class KoloZonglovani {
+export class KoloChnap {
   readonly recept: Recept;
   private readonly vMisce = new Map<Surovina, number>();
   readonly chybyPodleDruhu: Record<DruhChyby, number> = { spadlo: 0, uzDost: 0, nepatri: 0, zkazene: 0 };
@@ -208,7 +208,7 @@ export type SmerHodu = keyof typeof HODNOTY.let.doStrany;
  * `nahoda` vrací 0–1 (jako Math.random); v testech ji nahradíme pevnými čísly.
  */
 export function dalsiHod(
-  kolo: KoloZonglovani, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
+  kolo: KoloChnap, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
 ): Hod {
   const chybejici = kolo.chybejici();
   const potrebna = chybejici.length > 0 && nahoda() < HODNOTY.sanceNaPotrebnou;
@@ -232,7 +232,7 @@ export function dalsiHod(
  * a níž – dopadnou tedy daleko od sebe a v jinou chvíli, ať se dají obě chytit.
  */
 export function hody(
-  kolo: KoloZonglovani, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
+  kolo: KoloChnap, uplynuloSekund: number, smer: SmerHodu = "obe", nahoda: () => number = Math.random,
 ): Hod[] {
   const prvni = dalsiHod(kolo, uplynuloSekund, smer, nahoda);
   if (pocetVHodu(uplynuloSekund, nahoda) === 1) return [prvni];
