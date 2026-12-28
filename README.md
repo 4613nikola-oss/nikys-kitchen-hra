@@ -41,14 +41,17 @@ src/
     Uvod.ts           úvodní obrazovka a menu miniher
     Hrnec.ts          minihra Hrnec – co je vidět a na co se kliká
   hrnec/              části Hrnce
-    pravidla.ts       body, chyby, hvězdy a všechna čísla obtížnosti (bez kreslení)
-    kresbaHrnce.ts    hrnec s polévkou a párou
-    polozkaNaPolici.ts surovina na polici (i zkažená)
-    konecKola.ts      okno s hvězdami na konci
+    pravidla.ts       body, životy, kombo, hvězdy a všechna čísla obtížnosti (bez kreslení)
+    kresbaHrnce.ts    hrnec s polévkou a párou, zhoupnutí, překypění
+    polozkaNaPasu.ts  surovina na pásu (třesení a zkažení)
+    efekty.ts         citoslovce (ŠPLÍCH!), velké nápisy, body, varování s vykřičníkem
+    navod.ts          návod – sám jen napoprvé, pak přes „?“
+    konecKola.ts      okno na konci: hvězdy, co se pokazilo, tip
   ui/                 opakovaně použitelné prvky (jeden prvek = jeden soubor)
     tlacitko.ts       komiksové tlačítko
     bublina.ts        komiksová bublina, ocásek míří na postavu
     kartaHry.ts       karta minihry v menu
+    srdicka.ts        životy jako srdíčka
     padajiciSuroviny.ts ozdoba pozadí
     pristupnost.ts    „omezit pohyb“ a další nastavení přístupnosti
   texty/              všechny texty hry
