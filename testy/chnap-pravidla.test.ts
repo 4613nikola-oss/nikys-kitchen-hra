@@ -9,7 +9,7 @@ test("chycená surovina z receptu přidá body a ubere z receptu", () => {
   const kolo = new KoloChnap(OVOCNY_SALAT);
   assert.equal(kolo.chyt("jahoda", false), "spravne");
   assert.equal(kolo.body, HODNOTY.bodySpravne);
-  assert.equal(kolo.zbyva("jahoda"), 3);
+  assert.equal(kolo.zbyva("jahoda"), (OVOCNY_SALAT.jahoda ?? 0) - 1);
 });
 
 test("chytit zkaženou, nepatřící nebo surovinu navíc je chyba", () => {
@@ -58,7 +58,7 @@ test("během kola Tečka hází častěji a rychleji, později i dvě naráz", (
   assert.equal(hody(kolo, HODNOTY.dvojhodOdSekundy, "obe", vzdyNula).length, 2);
 });
 
-test("dvě suroviny naráz letí od sebe a každá jinak vysoko", () => {
+test("dvě suroviny po sobě: druhá vyletí později a jinam", () => {
   const kolo = new KoloChnap(OVOCNY_SALAT);
   const { rozestupDvojhodu } = HODNOTY.let;
   for (const smer of ["obe", "doprava"] as const) {
@@ -68,7 +68,8 @@ test("dvě suroviny naráz letí od sebe a každá jinak vysoko", () => {
       const [a, b] = dvojice;
       // − 1e-9: desetinná čísla počítač zaokrouhluje (150 může vyjít jako 149,9999999)
       assert.ok(Math.abs(a.vx - b.vx) >= rozestupDvojhodu - 1e-9, `${smer}: moc u sebe (${a.vx} a ${b.vx})`);
-      assert.ok(Math.abs(a.vy - b.vy) > 50, `${smer}: letí stejně vysoko`);
+      assert.equal(a.zpozdeniMs, 0);
+      assert.equal(b.zpozdeniMs, HODNOTY.zpozdeniDruhe, `${smer}: druhá musí vyletět později`);
       if (smer === "doprava") assert.ok(a.vx > 0 && b.vx > 0, "z rohu má všechno letět doprava");
     }
   }

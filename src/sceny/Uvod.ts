@@ -2,6 +2,7 @@
 // tlačítko Hrát a „menu dne“ s minihrami. V pozadí padají suroviny.
 import * as Phaser from "phaser";
 import { NAVRH, vycentrujKameru } from "../obrazovka";
+import { klicIkony, nactiIkony } from "../ikony";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { klicSuroviny, nactiObrazkySurovin } from "../suroviny";
 import { klicTecky, nactiTecku } from "../tecka";
@@ -29,6 +30,7 @@ const TECKA_RADOST = klicTecky("radost", TECKA.velikost);
 const TECKA_SLAVI = klicTecky("slavi", TECKA.velikost);
 const VELIKOST_NA_KARTE = 96;
 const TECKA_VARI = klicTecky("vari", VELIKOST_NA_KARTE);
+const MINCE = klicIkony("mince", VELIKOST_NA_KARTE);
 
 export class Uvod extends Phaser.Scene {
   private jazyk: Jazyk = nactiJazyk();
@@ -45,6 +47,7 @@ export class Uvod extends Phaser.Scene {
     nactiTecku(this, ["ahoj", "radost", "slavi"], TECKA.velikost);
     nactiTecku(this, ["vari"], VELIKOST_NA_KARTE);
     nactiObrazkySurovin(this, 96);
+    nactiIkony(this, ["mince"], VELIKOST_NA_KARTE);
   }
 
   /** Postaví obrazovku (spustí se po načtení a znovu po přepnutí jazyka) */
@@ -173,7 +176,7 @@ export class Uvod extends Phaser.Scene {
       { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.scene.start("Hrnec") },
       { nazev: t.hry.chnap, obrazek: klicSuroviny("citron"), odemcena: true, akce: () => this.scene.start("Chnap") },
       { nazev: t.hry.kulicka, obrazek: klicSuroviny("jahoda"), odemcena: false, akce: zamceno },
-      { nazev: t.hry.trh, obrazek: klicSuroviny("mrkev"), odemcena: false, akce: zamceno },
+      { nazev: t.hry.trh, obrazek: MINCE, odemcena: false, akce: zamceno },
     ];
     karty.forEach((karta, i) => {
       const x = stred + (i - (karty.length - 1) / 2) * MENU.rozestup;

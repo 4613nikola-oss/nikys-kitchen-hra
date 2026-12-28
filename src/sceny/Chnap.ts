@@ -19,7 +19,7 @@ import { vytvorObrazekSrdce, vytvorSrdicka, type Srdicka } from "../ui/srdicka";
 import { vytvorTlacitko } from "../ui/tlacitko";
 import {
   HODNOTY, KoloChnap, OVOCNY_SALAT, hody, intervalHodu, posunLet, rychlostLetu,
-  type DruhChyby, type Vysledek,
+  type DruhChyby, type Hod, type Vysledek,
 } from "../chnap/pravidla";
 import { hrajeSePrstem } from "../zarizeni";
 
@@ -44,7 +44,7 @@ const STENY = { vlevo: 50, vpravo: NAVRH.sirka - 50 };   // suroviny se od okraj
 const VELIKOST_SUROVINY = 0.9;
 const DOSAH_TUKNUTI = 75;                               // jak daleko od středu suroviny ještě ťuknutí platí (px)
 const OTACENI = 220;                                    // stupně za sekundu
-const ZRYCHLENI_V_SEKUNDACH = [25, 45];                 // kdy se ukáže nápis „rychleji!“
+const ZRYCHLENI_V_SEKUNDACH = [35, 65];                 // kdy se ukáže nápis „rychleji!“
 const DOBA_BUBLINY = 2600;
 const NALADY: readonly Nalada[] = ["ahoj", "radost", "jejda", "slavi"];
 const BARVA_CHYBY = { r: 162, g: 78, b: 51 };           // terakota pro červený záblesk
@@ -68,6 +68,7 @@ export class Chnap extends Phaser.Scene {
   private kolo!: KoloChnap;
   private srdicka!: Srdicka;
   private letici: LeticiSurovina[] = [];
+  private cekajiciHody: Hod[] = [];
   private skonceno = false;
   /** Na mobilu a tabletu je hra svižnější (prstem se ťuká rychleji než myší) */
   private prstem = false;
@@ -108,6 +109,7 @@ export class Chnap extends Phaser.Scene {
     this.t = texty(nactiJazyk()).chnap;
     this.kolo = new KoloChnap(OVOCNY_SALAT);
     this.letici = [];
+    this.cekajiciHody = [];
     this.skonceno = false;
     this.prstem = hrajeSePrstem();
     this.ovladani = this.prstem ? "tuknuti" : "miska";
@@ -266,27 +268,42 @@ export class Chnap extends Phaser.Scene {
 
   // ——— Co se děje každý snímek ———
 
-  /** Co chvíli Tečka vyhodí jednu nebo dvě suroviny; ke konci častěji */
+  /** Co chvíli Tečka hodí jednu nebo dvě suroviny (druhou o chvilku později); ke konci častěji */
   private hazej(delta: number, uplynulo: number) {
+    // hody, které čekají na vyhození (druhá surovina z dvojice)
+    for (const cekajici of [...this.cekajiciHody]) {
+      cekajici.zpozdeniMs -= delta;
+      if (cekajici.zpozdeniMs <= 0) {
+        this.cekajiciHody = this.cekajiciHody.filter((h) => h !== cekajici);
+        this.vyhod(cekajici);
+      }
+    }
+
     this.doDalsihoHodu -= delta;
     if (this.doDalsihoHodu > 0) return;
     this.doDalsihoHodu = intervalHodu(uplynulo, this.prstem);
 
+    // u misky stojí Tečka v levém rohu, a proto hází jen doprava
+    const smer = this.ovladani === "miska" ? "doprava" : "obe";
+    for (const hod of hody(this.kolo, uplynulo, smer)) {
+      if (hod.zpozdeniMs > 0) this.cekajiciHody.push(hod);
+      else this.vyhod(hod);
+    }
+  }
+
+  /** Tečka vyhodí jednu surovinu */
+  private vyhod(hod: Hod) {
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: this.tecka, scaleY: 0.88, duration: 90, yoyo: true, ease: "Quad.out" });
     }
-    // u misky stojí Tečka v levém rohu, a proto hází jen doprava
-    const smer = this.ovladani === "miska" ? "doprava" : "obe";
     const odhod = { x: this.tecka.x, y: TECKA.y - TECKA.odhodNadHlavou };
-    for (const hod of hody(this.kolo, uplynulo, smer)) {
-      const obrazek = vytvorObrazekSuroviny(this, odhod.x, odhod.y, hod.surovina, hod.zkazena)
-        .setScale(VELIKOST_SUROVINY).setDepth(5);
-      this.letici.push({ obrazek, surovina: hod.surovina, zkazena: hod.zkazena, x: odhod.x, y: odhod.y, vx: hod.vx, vy: hod.vy });
+    const obrazek = vytvorObrazekSuroviny(this, odhod.x, odhod.y, hod.surovina, hod.zkazena)
+      .setScale(VELIKOST_SUROVINY).setDepth(5);
+    this.letici.push({ obrazek, surovina: hod.surovina, zkazena: hod.zkazena, x: odhod.x, y: odhod.y, vx: hod.vx, vy: hod.vy });
 
-      if (hod.zkazena && !this.zkazenaUkazana) {
-        this.zkazenaUkazana = true;
-        this.rekni(this.t.varovaniZkazene, "jejda");
-      }
+    if (hod.zkazena && !this.zkazenaUkazana) {
+      this.zkazenaUkazana = true;
+      this.rekni(this.t.varovaniZkazene, "jejda");
     }
   }
 
