@@ -1,34 +1,33 @@
-// Minihra Hrnec: ze skříněk kuchyňské linky vykukují suroviny a ty ťukáš na ty z receptu,
-// než se schovají. Hlídáš srdíčka (chyby), zkažené suroviny a hrnec, který občas
-// překypí – pak musíš ťuknout na Tečku, ať ho přiklopí.
+// Minihra Žbluňk! (v kódu Hrnec): ze skříněk kuchyňské linky vykukují suroviny a ty ťukáš
+// na ty z receptu, než se schovají. Hlídáš srdíčka (chyby), zkažené suroviny a hrnec, který
+// občas překypí – pak musíš ťuknout na Tečku, ať ho přiklopí.
+// Kolo má tři chody (polévka → omeleta s tajným receptem → pizza na rychlost), mezi nimi je přestávka.
 // Pravidla a čísla obtížnosti jsou v src/hrnec/pravidla.ts, tady je jen to, co je vidět.
 import * as Phaser from "phaser";
 import { vytvorHrnec, type Hrnec as KresbaHrnce } from "../hrnec/kresbaHrnce";
 import {
-  HODNOTY, KoloHrnce, ZELENINOVA_POLEVKA, dalsiDoSupliku, dalsiPrekypeniZa, dobaVSupliku, intervalSupliku,
-  type DruhChyby, type Vysledek,
+  HODNOTY, KoloHrnce, dalsiDoSupliku, dalsiPrekypeniZa, dobaVSupliku, intervalSupliku,
+  type DruhChyby, type ObsahSupliku, type Vysledek,
 } from "../hrnec/pravidla";
 import { vytvorSuplik, type Suplik } from "../hrnec/suplik";
 import { NAVRH, PRESAH, STRED, vycentrujKameru } from "../obrazovka";
-import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
-import { klicSuroviny, nactiObrazkySurovin, type Surovina } from "../suroviny";
+import { BARVY, BARVY_TEXTU } from "../styl";
+import { klicSuroviny, nactiObrazkySurovin } from "../suroviny";
 import { klicTecky, nactiTecku, type Nalada } from "../tecka";
 import { doplnText, nactiJazyk, texty, type Texty } from "../texty/jazyk";
 import { vytvorBublinu } from "../ui/bublina";
 import { ukazBody, ukazCitoslovce, ukazVarovani, ukazVelkyNapis } from "../ui/efekty";
+import { vytvorKartuReceptu, type KartaReceptu } from "../ui/kartaReceptu";
 import { ukazKonecKola } from "../ui/konecKola";
+import { vytvorListu, type Lista } from "../ui/lista";
 import { navodUzVidel, ukazNavod, type Navod } from "../ui/navod";
 import { vytvorObrazekSuroviny } from "../ui/obrazekSuroviny";
+import { ukazPredelChodu } from "../ui/predelChodu";
 import { chceOmezitPohyb } from "../ui/pristupnost";
-import { vytvorObrazekSrdce, vytvorSrdicka, type Srdicka } from "../ui/srdicka";
-import { vytvorTlacitko } from "../ui/tlacitko";
+import { vytvorObrazekSrdce } from "../ui/srdicka";
 import { hrajeSePrstem } from "../zarizeni";
 
 // Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
-const OKRAJ = 40;
-const LISTA_Y = 44;
-const BODY_Y = 98;
-const RECEPT = { y: 172, sirka: 640, vyska: 100, rozestup: 150 };
 const HRNEC = { x: 320, y: 455 };
 const TECKA = { x: 600, y: 330, velikost: 150 };
 const POKLICKA = { x: HRNEC.x, y: 315 };   // kam Tečka skočí, když přiklápí hrnec
@@ -41,7 +40,8 @@ const LINKA = {
   radky: [698, 858],
   skrinka: { sirka: 196, vyska: 142 },
 };
-const ZRYCHLENI_V_SEKUNDACH = [30, 55];   // kdy se ukáže nápis „rychleji!“
+const ZRYCHLENI_V_SEKUNDE = 25;            // kdy se v každém chodu ukáže „rychleji!“
+const PRESTAVKA_PRED_PREDELEM = 900;       // ms – chvilka na oslavu, než se ukáže další chod
 const NALADY: readonly Nalada[] = ["ahoj", "radost", "jejda", "slavi", "premysli"];
 const BARVA_CHYBY = { r: 162, g: 78, b: 51 };   // terakota pro červený záblesk
 const KLIC_NAVODU = "hra-hrnec-navod-videno";
@@ -52,20 +52,23 @@ export class Hrnec extends Phaser.Scene {
   private t!: TextyHrnce;
   private kolo!: KoloHrnce;
   private hrnec!: KresbaHrnce;
-  private srdicka!: Srdicka;
+  private lista!: Lista;
+  private recept!: KartaReceptu;
   private skrinky: Suplik[] = [];
   private skonceno = false;
   /** Na mobilu a tabletu je hra svižnější (prstem se ťuká rychleji než myší) */
   private prstem = false;
-  /** Hra běží (ne když je otevřený návod) */
+  /** Hra běží (ne když je otevřený návod nebo přestávka mezi chody) */
   private bezi = false;
 
-  // čas
+  // čas – počítá se zvlášť pro každý chod
   private uplynuloMs = 0;
   private zbyvaSekund = 0;
   private doDalsiSkrinky = 0;
-  private zrychleniUkazano = new Set<number>();
+  private zrychleniUkazano = false;
   private zkazenaUkazana = false;
+  /** Za kolik ms se tajný recept schová (0 = už je schovaný, nebo se neschovává) */
+  private doSkrytiReceptu = 0;
 
   // překypění
   private doPrekypeni = 0;
@@ -73,10 +76,6 @@ export class Hrnec extends Phaser.Scene {
   private zbyvaNaPoklicku = 0;
   private schovejVarovani?: () => void;
 
-  // texty a postavy
-  private textCasu!: Phaser.GameObjects.Text;
-  private textBodu!: Phaser.GameObjects.Text;
-  private textyReceptu = new Map<Surovina, Phaser.GameObjects.Text>();
   private tecka!: Phaser.GameObjects.Image;
   private bublina?: Phaser.GameObjects.Container;
 
@@ -91,25 +90,23 @@ export class Hrnec extends Phaser.Scene {
 
   create() {
     this.t = texty(nactiJazyk()).hrnec;
-    this.kolo = new KoloHrnce(ZELENINOVA_POLEVKA);
+    this.kolo = new KoloHrnce();
     this.skonceno = false;
     this.prstem = hrajeSePrstem();
     this.bezi = false;
-    this.uplynuloMs = 0;
-    this.zbyvaSekund = HODNOTY.delkaKola;
-    this.doDalsiSkrinky = 0;
-    this.zrychleniUkazano.clear();
     this.zkazenaUkazana = false;
-    this.doPrekypeni = HODNOTY.prvniPrekypeni * 1000;
-    this.kypi = false;
-    this.textyReceptu.clear();
+    this.zacniCasChodu();
 
     vycentrujKameru(this, "nahore");
-    this.vytvorListu();
+    this.lista = vytvorListu(this, this.t, HODNOTY.zivoty, {
+      zpet: () => this.scene.start("Uvod"),
+      navod: () => { if (this.bezi) this.otevriNavod(); },
+    });
     this.vytvorRecept();
     this.hrnec = vytvorHrnec(this, HRNEC.x, HRNEC.y);
     this.vytvorTecku();
     this.vytvorLinku();
+    this.obnovListu();
     this.rekni(this.t.start, "ahoj");
 
     // návod se sám ukáže jen napoprvé; jinak se hraje hned
@@ -125,6 +122,7 @@ export class Hrnec extends Phaser.Scene {
 
     this.otvirejSkrinky(delta, uplynulo);
     this.hlidejPrekypeni(delta);
+    this.hlidejTajnyRecept(delta);
     this.hlidejCas(uplynulo);
   }
 
@@ -149,42 +147,9 @@ export class Hrnec extends Phaser.Scene {
 
   // ——— Stavba obrazovky ———
 
-  /** Horní lišta: zpět, návod, odpočet, srdíčka; pod ní body */
-  private vytvorListu() {
-    const bileTlacitko = { barva: BARVY.bila, barvaHover: BARVY.mata, barvaTextu: BARVY_TEXTU.inkoust, vyska: 50 };
-    vytvorTlacitko(this, 100, LISTA_Y, this.t.zpet, () => this.scene.start("Uvod"), { ...bileTlacitko, sirka: 140 });
-    vytvorTlacitko(this, 216, LISTA_Y, this.t.navod.otevrit, () => { if (this.bezi) this.otevriNavod(); },
-      { ...bileTlacitko, sirka: 56 });
-    this.textCasu = this.add.text(NAVRH.sirka / 2, LISTA_Y, "", {
-      fontFamily: PISMA.komiks, fontSize: "52px", color: BARVY_TEXTU.inkoust,
-    }).setOrigin(0.5);
-    this.srdicka = vytvorSrdicka(this, NAVRH.sirka - OKRAJ, LISTA_Y, HODNOTY.zivoty);
-    this.textBodu = this.add.text(OKRAJ, BODY_Y, "", {
-      fontFamily: PISMA.text, fontStyle: "700", fontSize: "24px", color: BARVY_TEXTU.inkoust,
-    }).setOrigin(0, 0.5);
-    this.obnovListu();
-  }
-
-  /** Karta s receptem: co a kolikrát má do hrnce přijít */
+  /** Karta s receptem právě vařeného chodu */
   private vytvorRecept() {
-    const stred = NAVRH.sirka / 2;
-    const { y, sirka, vyska, rozestup } = RECEPT;
-    this.add.rectangle(stred + 6, y + 6, sirka, vyska, BARVY.inkoust).setRounded(16);
-    this.add.rectangle(stred, y, sirka, vyska, BARVY.bila).setRounded(16).setStrokeStyle(4, BARVY.inkoust);
-    this.add.text(stred, y - 28, this.t.recept, {
-      fontFamily: PISMA.komiks, fontSize: "26px", color: BARVY_TEXTU.zelena, letterSpacing: 1,
-    }).setOrigin(0.5);
-
-    const suroviny = this.kolo.suroviny();
-    suroviny.forEach((surovina, i) => {
-      const x = stred + (i - (suroviny.length - 1) / 2) * rozestup;
-      this.add.image(x - 32, y + 16, klicSuroviny(surovina)).setScale(0.5);
-      const pocet = this.add.text(x + 4, y + 16, "", {
-        fontFamily: PISMA.text, fontStyle: "700", fontSize: "26px", color: BARVY_TEXTU.inkoust,
-      }).setOrigin(0, 0.5);
-      this.textyReceptu.set(surovina, pocet);
-    });
-    this.obnovRecept();
+    this.recept = vytvorKartuReceptu(this, this.t.recepty[this.kolo.chod.nazev], this.kolo.recept);
   }
 
   /** Tečka sedí u hrnce; ťuknutím ho přiklopí, když kypí */
@@ -207,16 +172,11 @@ export class Hrnec extends Phaser.Scene {
   }
 
   private obnovListu() {
-    this.textCasu.setText(doplnText(this.t.cas, { cas: this.zbyvaSekund }));
-    this.textCasu.setColor(this.zbyvaSekund <= 10 ? BARVY_TEXTU.terakota : BARVY_TEXTU.inkoust);
-    this.textBodu.setText(doplnText(this.t.body, { body: this.kolo.body }));
+    this.lista.nastav(this.zbyvaSekund, this.kolo.body);
   }
 
   private obnovRecept() {
-    for (const [surovina, text] of this.textyReceptu) {
-      text.setText(`${this.kolo.mame(surovina)}/${this.kolo.recept[surovina] ?? 0}`);
-      text.setColor(this.kolo.zbyva(surovina) === 0 ? BARVY_TEXTU.zelena : BARVY_TEXTU.inkoust);
-    }
+    this.recept.obnov((surovina) => this.kolo.mame(surovina));
   }
 
   // ——— Co se děje každý snímek ———
@@ -225,15 +185,16 @@ export class Hrnec extends Phaser.Scene {
   private otvirejSkrinky(delta: number, uplynulo: number) {
     this.doDalsiSkrinky -= delta;
     if (this.doDalsiSkrinky > 0) return;
-    this.doDalsiSkrinky = intervalSupliku(uplynulo, this.prstem);
+    const { chod } = this.kolo;
+    this.doDalsiSkrinky = intervalSupliku(chod, uplynulo, this.prstem);
 
     const volne = this.skrinky.filter((s) => !s.obsazeny());
     if (volne.length === 0) return;
     const skrinka = Phaser.Utils.Array.GetRandom(volne);
-    const { surovina, zkazena } = dalsiDoSupliku(this.kolo, uplynulo);
-    skrinka.otevri(surovina, zkazena, dobaVSupliku(uplynulo, this.prstem), (obrazek) => this.vhod(obrazek, surovina, zkazena));
+    const obsah = dalsiDoSupliku(this.kolo, uplynulo);
+    skrinka.otevri(obsah, dobaVSupliku(chod, uplynulo, this.prstem), (obrazek) => this.vhod(obrazek, obsah));
 
-    if (zkazena && !this.zkazenaUkazana) {
+    if (obsah.zkazena && !this.zkazenaUkazana) {
       this.zkazenaUkazana = true;
       this.rekni(this.t.varovaniZkazene, "jejda");
     }
@@ -249,21 +210,23 @@ export class Hrnec extends Phaser.Scene {
     if (this.zbyvaNaPoklicku <= 0) this.prekypelo();
   }
 
-  /** Odpočet celých sekund; posledních 10 s tepe; občas „rychleji!“ */
+  /** Tajný recept je vidět jen chvilku na začátku chodu (počítá se jen čas, kdy hra běží) */
+  private hlidejTajnyRecept(delta: number) {
+    if (this.doSkrytiReceptu <= 0) return;
+    this.doSkrytiReceptu -= delta;
+    if (this.doSkrytiReceptu <= 0) this.recept.skryj(this.t.skrytyRecept);
+  }
+
+  /** Odpočet celých sekund chodu; v polovině „rychleji!“ */
   private hlidejCas(uplynulo: number) {
-    const zbyva = Math.max(0, Math.ceil(HODNOTY.delkaKola - uplynulo));
+    const zbyva = Math.max(0, Math.ceil(this.kolo.chod.delka - uplynulo));
     if (zbyva !== this.zbyvaSekund) {
       this.zbyvaSekund = zbyva;
       this.obnovListu();
-      if (zbyva <= 10 && !chceOmezitPohyb()) {
-        this.tweens.add({ targets: this.textCasu, scale: { from: 1.4, to: 1 }, duration: 300, ease: "Quad.out" });
-      }
     }
-    for (const sekunda of ZRYCHLENI_V_SEKUNDACH) {
-      if (uplynulo >= sekunda && !this.zrychleniUkazano.has(sekunda)) {
-        this.zrychleniUkazano.add(sekunda);
-        ukazVelkyNapis(this, LINKA.deskaY, this.t.zrychluje, BARVY_TEXTU.terakota);
-      }
+    if (uplynulo >= ZRYCHLENI_V_SEKUNDE && !this.zrychleniUkazano) {
+      this.zrychleniUkazano = true;
+      ukazVelkyNapis(this, LINKA.deskaY, this.t.zrychluje, BARVY_TEXTU.terakota);
     }
     if (zbyva === 0) this.skonci();
   }
@@ -282,7 +245,7 @@ export class Hrnec extends Phaser.Scene {
     this.kypi = false;
     this.hrnec.prestanKypet();
     this.schovejVarovani?.();
-    this.doPrekypeni = dalsiPrekypeniZa() * 1000;
+    this.doPrekypeni = dalsiPrekypeniZa(this.kolo.chod) * 1000;
   }
 
   private tuknutiNaTecku() {
@@ -319,12 +282,15 @@ export class Hrnec extends Phaser.Scene {
   // ——— Hra ———
 
   /** Hráč ťukl na surovinu ve skříňce: letí do hrnce a pravidla řeknou, jestli to bylo dobře */
-  private vhod(obrazek: Phaser.GameObjects.Container, surovina: Surovina, zkazena: boolean) {
-    if (this.skonceno) { obrazek.destroy(); return; }
+  private vhod(obrazek: Phaser.GameObjects.Container, obsah: ObsahSupliku) {
+    if (this.skonceno || !this.bezi) { obrazek.destroy(); return; }
 
     const bodyPred = this.kolo.body;
-    const vysledek = this.kolo.vhod(surovina, zkazena);
+    const vysledek = this.kolo.vhod(obsah.surovina, obsah.zkazena, obsah.zlata);
     const { hladina } = this.hrnec;
+    const citoslovce = obsah.zlata && vysledek === "spravne"
+      ? this.t.zlata
+      : Phaser.Utils.Array.GetRandom(this.t.citoslovce);
     this.tweens.add({
       targets: obrazek, x: hladina.x, y: hladina.y, scale: 0.4, duration: chceOmezitPohyb() ? 1 : 280, ease: "Quad.in",
       onComplete: () => {
@@ -332,15 +298,14 @@ export class Hrnec extends Phaser.Scene {
         this.hrnec.zhoupni(BARVY.horcice);
         // citoslovce vyskočí vlevo nebo vpravo u hrnce, ať nezakryje bublinu Tečky
         const strana = Phaser.Math.RND.sign();
-        ukazCitoslovce(this, hladina.x + strana * Phaser.Math.Between(120, 160), hladina.y + 20,
-          Phaser.Utils.Array.GetRandom(this.t.citoslovce));
+        ukazCitoslovce(this, hladina.x + strana * Phaser.Math.Between(120, 160), hladina.y + 20, citoslovce);
       },
     });
 
     this.zareaguj(vysledek, this.kolo.body - bodyPred);
     this.obnovListu();
     this.obnovRecept();
-    if (this.kolo.hotovo) this.skonci();
+    if (this.kolo.hotovo) this.dokonciChod();
   }
 
   private zareaguj(vysledek: Vysledek, body: number) {
@@ -357,7 +322,7 @@ export class Hrnec extends Phaser.Scene {
 
   /** Ukáže chybu, kterou už započítala pravidla: srdíčko pukne, záblesk, třesení, Tečka „jejda“ */
   private ukazChybu(hlaska: string) {
-    this.srdicka.nastav(this.kolo.zivoty);
+    this.lista.nastavZivoty(this.kolo.zivoty);
     this.obnovListu();
     this.rekni(hlaska, "jejda");
     ukazBody(this, HRNEC.x, this.hrnec.hladina.y - 40, HODNOTY.bodyChyba);
@@ -368,20 +333,76 @@ export class Hrnec extends Phaser.Scene {
     if (this.kolo.prohra) this.skonci();
   }
 
+  // ——— Chody ———
+
+  /** Nový chod začíná: čas od nuly, hrnec v klidu, tajný recept je chvilku vidět */
+  private zacniCasChodu() {
+    const { chod } = this.kolo;
+    this.uplynuloMs = 0;
+    this.zbyvaSekund = chod.delka;
+    this.doDalsiSkrinky = 0;
+    this.zrychleniUkazano = false;
+    this.kypi = false;
+    this.doPrekypeni = chod.prvniPrekypeni * 1000;
+    this.doSkrytiReceptu = chod.receptSkryty ? HODNOTY.ukazatSkrytyReceptMs : 0;
+  }
+
+  /** Zastaví skříňky a hrnec (přestávka nebo konec) */
+  private zastavKuchyn() {
+    if (this.kypi) { this.hrnec.prestanKypet(); this.schovejVarovani?.(); this.kypi = false; }
+    this.skrinky.forEach((skrinka) => skrinka.zavri());
+  }
+
+  /** Chod je uvařený: bonus za čas, oslava, přestávka a další chod (nebo konec) */
+  private dokonciChod() {
+    if (this.skonceno || this.kolo.prohra) return;
+    if (this.kolo.vsechnoHotovo) { this.skonci(); return; }
+
+    this.bezi = false;
+    this.zastavKuchyn();
+    this.kolo.pripoctiBonus(this.zbyvaSekund);
+    this.obnovListu();
+    this.tecka.setTexture(klicTecky("slavi", TECKA.velikost));
+    ukazVelkyNapis(this, LINKA.deskaY, this.t.chody.hotovo);
+
+    this.time.delayedCall(PRESTAVKA_PRED_PREDELEM, () => {
+      const zivotyPred = this.kolo.zivoty;
+      this.kolo.dalsiChod();
+      const { nazev } = this.kolo.chod;
+      ukazPredelChodu(this, {
+        nadpis: doplnText(this.t.chody.nadpis, { n: this.kolo.cisloChodu }),
+        nazev: this.t.chody.nazvy[nazev],
+        popis: this.t.chody.popisy[nazev],
+        pokracovat: this.t.chody.pokracovat,
+      }, () => this.zacniDalsiChod(this.kolo.zivoty > zivotyPred));
+    });
+  }
+
+  /** Po přestávce: nový recept, čas od začátku, případně srdíčko zpátky */
+  private zacniDalsiChod(srdickoZpatky: boolean) {
+    this.recept.znic();
+    this.vytvorRecept();
+    this.zacniCasChodu();
+    this.lista.nastavZivoty(this.kolo.zivoty);
+    this.obnovListu();
+    const { nazev } = this.kolo.chod;
+    this.rekni(srdickoZpatky ? this.t.chody.srdicko : this.t.chody.start[nazev], "radost");
+    this.bezi = true;
+  }
+
   private skonci() {
     if (this.skonceno) return;
     this.skonceno = true;
-    if (this.kypi) { this.hrnec.prestanKypet(); this.schovejVarovani?.(); }
-    this.skrinky.forEach((skrinka) => skrinka.zavri());
+    this.zastavKuchyn();
     this.tecka.disableInteractive();
 
-    if (this.kolo.hotovo) this.kolo.pripoctiBonus(this.zbyvaSekund);
-    const hvezdy = this.kolo.hvezdy(this.zbyvaSekund);
+    if (this.kolo.vsechnoHotovo) this.kolo.pripoctiBonus(this.zbyvaSekund);
+    const hvezdy = this.kolo.hvezdy();
     this.obnovListu();
     this.tecka.setTexture(klicTecky(hvezdy > 0 ? "slavi" : "jejda", TECKA.velikost));
 
     let nadpis = this.t.konecCas;
-    if (this.kolo.hotovo) nadpis = this.t.konecHotovo;
+    if (this.kolo.vsechnoHotovo) nadpis = this.t.konecHotovo;
     else if (this.kolo.prohra) nadpis = this.t.konecZivoty;
 
     this.time.delayedCall(800, () => ukazKonecKola(this, {
@@ -407,11 +428,11 @@ export class Hrnec extends Phaser.Scene {
     return seznam ? doplnText(this.t.konecCoSePokazilo, { seznam }) : "";
   }
 
-  /** Rada podle nejčastější chyby; když nebyla chyba a nedovařilo se, došel čas */
+  /** Rada podle nejčastější chyby; když nebyla chyba a hra není dohraná, došel čas */
   private tipNaPriste(): string {
     const chyba = this.kolo.nejcastejsiChyba();
     if (chyba) return this.t.tipy[chyba];
-    return this.kolo.hotovo ? "" : this.t.tipy.cas;
+    return this.kolo.vsechnoHotovo ? "" : this.t.tipy.cas;
   }
 
   // ——— Tečka mluví ———

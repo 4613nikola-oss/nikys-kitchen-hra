@@ -1,9 +1,9 @@
 // Šuplík (skříňka) v kuchyňské lince: dvířka se otevřou, vykoukne surovina,
 // a když na ni hráč neťukne, schová se a dvířka se zavřou.
-// Zkažená surovina vykoukne rovnou zkažená (viz ui/obrazekSuroviny.ts).
+// Zkažená surovina vykoukne rovnou zkažená, zlatá se třpytí (viz ui/obrazekSuroviny.ts).
 import * as Phaser from "phaser";
 import { BARVY } from "../styl";
-import type { Surovina } from "../suroviny";
+import type { ObsahSupliku } from "./pravidla";
 import { vytvorObrazekSuroviny } from "../ui/obrazekSuroviny";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 
@@ -20,7 +20,7 @@ export interface Suplik {
    * Otevře šuplík a ukáže surovinu na `dobaMs`. Když na ni hráč ťukne, zavolá `poTuknuti`
    * s obrázkem suroviny (šuplík ho pustí – scéna ho pošle do hrnce a pak zničí).
    */
-  otevri: (surovina: Surovina, zkazena: boolean, dobaMs: number, poTuknuti: (obrazek: Phaser.GameObjects.Container) => void) => void;
+  otevri: (co: ObsahSupliku, dobaMs: number, poTuknuti: (obrazek: Phaser.GameObjects.Container) => void) => void;
   /** Zavře šuplík hned (konec hry) */
   zavri: () => void;
 }
@@ -61,9 +61,9 @@ export function vytvorSuplik(scena: Phaser.Scene, x: number, y: number, sirka: n
 
   const zavriDvirka = () => nastavDvirka(false, () => { obsazeny = false; });
 
-  const otevri: Suplik["otevri"] = (surovina, zkazena, dobaMs, poTuknuti) => {
+  const otevri: Suplik["otevri"] = (co, dobaMs, poTuknuti) => {
     obsazeny = true;
-    obsah = vytvorObrazekSuroviny(scena, x, y + 12, surovina, zkazena).setDepth(1);
+    obsah = vytvorObrazekSuroviny(scena, x, y + 12, co.surovina, co.zkazena, co.zlata).setDepth(1);
     nastavDvirka(true);
     if (!klid) scena.tweens.add({ targets: obsah, y: y - 4, scale: { from: 0.4, to: 1 }, duration: 160, ease: "Back.out" });
 

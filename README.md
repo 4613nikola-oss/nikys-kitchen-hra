@@ -2,9 +2,14 @@
 
 ### 🎮 [Hrát hru → 4613nikola-oss.github.io/nikys-kitchen-hra](https://4613nikola-oss.github.io/nikys-kitchen-hra/)
 
-Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, připravují se **Mňam!** a **Cink!**. V první, **Žbluňk!**, ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění a za tři hvězdičky odemkneš tajný recept.
+Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, připravují se **Mňam!**, **Aha!** (pexeso) a **Cink!**.
 
-> Stav: **Žbluňk! je hotový a hratelný** (mobil i počítač, čeština i angličtina). **Chňap!** (chytání ovoce na salát) se dokončuje, další minihry se připravují.
+- **Žbluňk!** – ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění. Tři chody: polévka, omeleta s tajným receptem (ukáže se jen na začátku) a pizza na rychlost.
+- **Chňap!** – Tečka vyhazuje suroviny a ty je chytáš (na mobilu ťukáním, na počítači miskou). Tři chody: ovocný salát, zeleninový salát (pravidla naopak) a smoothie se zlatými surovinami.
+
+Za každý hotový chod je hvězda a srdíčko zpátky.
+
+> Stav: **Žbluňk! a Chňap! jsou hratelné** (mobil i počítač, čeština i angličtina). Mňam! (Tečka-housenka) má hotová pravidla, další minihry se připravují.
 
 ## Odkazy
 
@@ -57,11 +62,14 @@ src/
     Hrnec.ts          minihra Hrnec – co je vidět a na co se kliká
     Chnap.ts          minihra Chňap! – na mobilu ťukání, na počítači miska (myš, šipky)
   hrnec/              části Hrnce
-    pravidla.ts       body, životy, kombo, hvězdy a všechna čísla obtížnosti (bez kreslení)
+    pravidla.ts       chody, body, životy, kombo, hvězdy a všechna čísla obtížnosti (bez kreslení)
     kresbaHrnce.ts    hrnec s polévkou a párou, zhoupnutí, překypění
     suplik.ts         skříňka v kuchyňské lince: dvířka, vykukující surovina
   chnap/              části minihry Chňap!
-    pravidla.ts       body, životy, hody, let a všechna čísla obtížnosti (bez kreslení)
+    pravidla.ts       chody, body, životy, hody, let a všechna čísla obtížnosti (bez kreslení)
+  housenka/           části minihry Mňam! (Tečka-housenka)
+    pravidla.ts       pohyb po ubrusu, jídlo, kousnutí do ocasu (bez kreslení)
+  ikony.ts            ikony mimo suroviny (mince na kartě Cink!)
   ui/                 opakovaně použitelné prvky (jeden prvek = jeden soubor, sdílí je všechny hry)
     tlacitko.ts       komiksové tlačítko
     bublina.ts        komiksová bublina, ocásek míří na postavu
@@ -69,8 +77,11 @@ src/
     srdicka.ts        životy jako srdíčka
     efekty.ts         citoslovce (ŠPLÍCH!), velké nápisy, body, varování s vykřičníkem
     navod.ts          návod – sám jen napoprvé, pak přes „?“ (kroky dodá hra)
+    lista.ts          horní lišta minihry: Zpět, ?, odpočet, srdíčka, body
+    kartaReceptu.ts   karta s receptem (umí se i schovat – tajný recept)
+    predelChodu.ts    přestávka mezi chody („2. CHOD“)
     konecKola.ts      okno na konci: hvězdy, co se pokazilo, tip
-    obrazekSuroviny.ts surovina čerstvá i zkažená (hnědá, nakloněná, smrdí)
+    obrazekSuroviny.ts surovina čerstvá, zkažená (hnědá, nakloněná, smrdí) nebo zlatá
     padajiciSuroviny.ts ozdoba pozadí
     pristupnost.ts    „omezit pohyb“ a další nastavení přístupnosti
   texty/              všechny texty hry

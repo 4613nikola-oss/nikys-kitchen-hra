@@ -30,12 +30,39 @@
     "zpet": "Back",
     "body": "Points: {body}",
     "cas": "{cas} s",
-    "recept": "RECIPE: VEGETABLE SOUP",
+    "recepty": {
+      "polevka": "RECIPE: VEGETABLE SOUP",
+      "omeleta": "RECIPE: OMELETTE",
+      "pizza": "RECIPE: VEGGIE PIZZA"
+    },
+    "skrytyRecept": "PSST! REMEMBER THE RECIPE",
     "start": "Watch your hearts – every mistake costs one!",
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "COOKED!",
+      "nazvy": {
+        "polevka": "Vegetable soup",
+        "omeleta": "Omelette",
+        "pizza": "Veggie pizza"
+      },
+      "popisy": {
+        "polevka": "Tap the recipe ingredients.",
+        "omeleta": "Careful, secret recipe! You'll only see it at the start – then you have to remember it.",
+        "pizza": "The finale! The cupboards fly open and the pot boils over more often. Golden ingredient = bonus!"
+      },
+      "start": {
+        "polevka": "Watch your hearts!",
+        "omeleta": "Quick, remember the recipe!",
+        "pizza": "Watch for the golden ones!"
+      },
+      "srdicko": "Course done – you get a heart back!"
+    },
     "spravne": ["Yum!", "Exactly!", "Smells great!", "Keep going!"],
     "citoslovce": ["SPLASH!", "PLOP!", "SPLOSH!", "GLUG!"],
+    "zlata": "GOLDEN!",
     "uzDost": "We have enough of that!",
-    "nepatri": "That doesn't go in soup!",
+    "nepatri": "That doesn't belong here!",
     "zkazene": "Yuck, it's rotten!",
     "varovaniZkazene": "Yuck! Something in the cupboard stinks – leave it!",
     "kombo": "COMBO ×{kombo}!",
@@ -44,20 +71,20 @@
     "poklicka": "Phew! Lid on!",
     "prekypelo": "Hiss… it boiled over!",
     "ted": "Not yet, the pot is calm!",
-    "konecHotovo": "The soup is ready!",
+    "konecHotovo": "All cooked!",
     "konecCas": "Time's up!",
     "konecZivoty": "Out of hearts!",
     "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
     "konecCoSePokazilo": "What went wrong: {seznam}",
     "druhyChyb": {
       "zkazene": "{n}×\u00a0rotten",
-      "nepatri": "{n}×\u00a0not for soup",
+      "nepatri": "{n}×\u00a0not in the recipe",
       "uzDost": "{n}×\u00a0one too many",
       "prekypelo": "{n}×\u00a0boiled over"
     },
     "tipy": {
       "zkazene": "Tip: leave brown, smelly ingredients in the cupboard.",
-      "nepatri": "Tip: check the recipe – fruit doesn't go in soup.",
+      "nepatri": "Tip: check the recipe – fruit doesn't go in savoury dishes.",
       "uzDost": "Tip: when a number in the recipe turns green, you have enough.",
       "prekypelo": "Tip: when the exclamation mark pops up, tap Tečka right away.",
       "cas": "Tip: tap faster – at the end the cupboards shut in a flash."
@@ -68,12 +95,12 @@
         "Ingredients peek out of the cupboards. Tap the recipe ones before they hide!",
         "Brown and smelly means rotten – leave those alone.",
         "When the pot boils over, quickly tap Tečka – she'll put the lid on.",
-        "Every mistake costs a heart. You have three."
+        "You'll cook three courses. Every mistake costs a heart, each finished course gives one back."
       ],
       "zacit": "Let's cook!",
       "otevrit": "?"
     },
-    "konecHvezdy": ["Try again, you'll get it next time!", "Good start!", "Great job!", "Master chef!"],
+    "konecHvezdy": ["Try again, you'll get it next time!", "First course cooked!", "Two courses cooked – great!", "Master chef!"],
     "znovu": "Again",
     "menu": "Menu"
   },
@@ -120,7 +147,7 @@
     "varovaniZkazene": "Watch out, something rotten is flying – let it fall!",
     "kombo": "COMBO ×{kombo}!",
     "zrychluje": "FASTER!",
-    "konecHotovo": "All three courses done!",
+    "konecHotovo": "All done!",
     "konecCas": "Time's up!",
     "konecZivoty": "Out of hearts!",
     "konecSouhrn": "Points: {body} · Mistakes: {chyby}",

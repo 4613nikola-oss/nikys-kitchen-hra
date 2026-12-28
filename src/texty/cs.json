@@ -30,12 +30,39 @@
     "zpet": "Zpět",
     "body": "Body: {body}",
     "cas": "{cas} s",
-    "recept": "RECEPT: ZELENINOVÁ POLÉVKA",
+    "recepty": {
+      "polevka": "RECEPT: ZELENINOVÁ POLÉVKA",
+      "omeleta": "RECEPT: OMELETA",
+      "pizza": "RECEPT: ZELENINOVÁ PIZZA"
+    },
+    "skrytyRecept": "PSST! RECEPT SI PAMATUJ",
     "start": "Hlídej si srdíčka – za každou chybu jedno přijde!",
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "UVAŘENO!",
+      "nazvy": {
+        "polevka": "Zeleninová polévka",
+        "omeleta": "Omeleta",
+        "pizza": "Zeleninová pizza"
+      },
+      "popisy": {
+        "polevka": "Ťukej na suroviny z receptu.",
+        "omeleta": "Pozor, tajný recept! Uvidíš ho jen na začátku – pak si ho musíš pamatovat.",
+        "pizza": "Finále! Skříňky jedou jako o závod a hrnec kypí častěji. Zlatá surovina = bonus!"
+      },
+      "start": {
+        "polevka": "Hlídej si srdíčka!",
+        "omeleta": "Rychle si zapamatuj recept!",
+        "pizza": "Hlídej si zlaté!"
+      },
+      "srdicko": "Za hotový chod máš srdíčko zpátky!"
+    },
     "spravne": ["Mňam!", "Přesně tak!", "Voní to!", "Jen tak dál!"],
     "citoslovce": ["ŠPLÍCH!", "ŽBLUŇK!", "CÁK!", "ČVACHT!"],
+    "zlata": "ZLATÁ!",
     "uzDost": "Tohohle už je dost!",
-    "nepatri": "To do polévky nepatří!",
+    "nepatri": "To sem nepatří!",
     "zkazene": "Fuj, zkažené!",
     "varovaniZkazene": "Fuj! Něco ve skříňce smrdí – to nechej být!",
     "kombo": "KOMBO ×{kombo}!",
@@ -44,20 +71,20 @@
     "poklicka": "Uf! Přiklopeno!",
     "prekypelo": "Ššš… překypělo!",
     "ted": "Ještě ne, hrnec je v klidu!",
-    "konecHotovo": "Polévka je hotová!",
+    "konecHotovo": "Všechno uvařeno!",
     "konecCas": "Čas vypršel!",
     "konecZivoty": "Došla srdíčka!",
     "konecSouhrn": "Body: {body} · Chyby: {chyby}",
     "konecCoSePokazilo": "Co se pokazilo: {seznam}",
     "druhyChyb": {
       "zkazene": "{n}×\u00a0zkažená",
-      "nepatri": "{n}×\u00a0nepatří do polévky",
+      "nepatri": "{n}×\u00a0nepatří do receptu",
       "uzDost": "{n}×\u00a0surovina navíc",
       "prekypelo": "{n}×\u00a0překypělo"
     },
     "tipy": {
       "zkazene": "Tip: hnědé a smradlavé suroviny nech ve skříňce.",
-      "nepatri": "Tip: koukni do receptu – ovoce do polévky nepatří.",
+      "nepatri": "Tip: koukni do receptu – ovoce do slaných jídel nepatří.",
       "uzDost": "Tip: když číslo v receptu zezelená, téhle suroviny už je dost.",
       "prekypelo": "Tip: když vyskočí vykřičník, hned ťukni na Tečku.",
       "cas": "Tip: ťukej rychleji – ke konci se skříňky zavírají bleskově."
@@ -68,12 +95,12 @@
         "Ze skříněk vykukují suroviny. Ťukni na ty z receptu, než se schovají!",
         "Hnědé a smradlavé jsou zkažené – ty nech být.",
         "Když hrnec kypí, ťukni rychle na Tečku – přiklopí ho.",
-        "Každá chyba stojí srdíčko. Máš tři."
+        "Uvaříš tři chody. Každá chyba stojí srdíčko, za hotový chod jedno dostaneš zpátky."
       ],
       "zacit": "Jdu vařit!",
       "otevrit": "?"
     },
-    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Dobrý začátek!", "Skvělá práce!", "Mistrovský kuchař!"],
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První chod uvařený!", "Dva chody uvařené – skvělé!", "Mistrovský kuchař!"],
     "znovu": "Znovu",
     "menu": "Menu"
   },
@@ -120,7 +147,7 @@
     "varovaniZkazene": "Pozor, letí něco zkaženého – nech to spadnout!",
     "kombo": "KOMBO ×{kombo}!",
     "zrychluje": "RYCHLEJI!",
-    "konecHotovo": "Všechny tři chody hotové!",
+    "konecHotovo": "Všechno hotovo!",
     "konecCas": "Čas vypršel!",
     "konecZivoty": "Došla srdíčka!",
     "konecSouhrn": "Body: {body} · Chyby: {chyby}",

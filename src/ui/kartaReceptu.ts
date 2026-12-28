@@ -11,6 +11,11 @@ const KARTA = { y: 172, sirka: 640, vyska: 100, rozestup: 150, stin: 6 };
 export interface KartaReceptu {
   /** Přepíše čísla podle toho, kolik čeho už je */
   obnov: (mame: (surovina: Surovina) => number) => void;
+  /**
+   * Schová čísla (místo nich „?“) a vymění nadpis – hráč si recept musí pamatovat.
+   * Hotová surovina se ukáže dál, ať hráč ví, že jí je dost.
+   */
+  skryj: (nadpis: string) => void;
   /** Karta zmizí (třeba když přijde další chod) */
   znic: () => void;
 }
@@ -20,14 +25,17 @@ export function vytvorKartuReceptu(
 ): KartaReceptu {
   const stred = NAVRH.sirka / 2;
   const { y, sirka, vyska, rozestup, stin } = KARTA;
+  const textNadpisu = scena.add.text(0, -28, nadpis, {
+    fontFamily: PISMA.komiks, fontSize: "26px", color: BARVY_TEXTU.zelena, letterSpacing: 1,
+  }).setOrigin(0.5);
   // vše je v jedné „krabičce“ (container), aby šla karta najednou ukázat a schovat
   const karta = scena.add.container(stred, y, [
     scena.add.rectangle(stin, stin, sirka, vyska, BARVY.inkoust).setRounded(16),
     scena.add.rectangle(0, 0, sirka, vyska, BARVY.bila).setRounded(16).setStrokeStyle(4, BARVY.inkoust),
-    scena.add.text(0, -28, nadpis, {
-      fontFamily: PISMA.komiks, fontSize: "26px", color: BARVY_TEXTU.zelena, letterSpacing: 1,
-    }).setOrigin(0.5),
+    textNadpisu,
   ]);
+  let skryto = false;
+  let posledniMame: (surovina: Surovina) => number = () => 0;
 
   const suroviny = Object.keys(recept) as Surovina[];
   const texty = suroviny.map((surovina, i) => {
@@ -44,13 +52,23 @@ export function vytvorKartuReceptu(
   }
 
   const obnov = (mame: (surovina: Surovina) => number) => {
+    posledniMame = mame;
     suroviny.forEach((surovina, i) => {
       const potreba = recept[surovina] ?? 0;
       const ma = mame(surovina);
-      texty[i].setText(`${ma}/${potreba}`);
-      texty[i].setColor(ma >= potreba ? BARVY_TEXTU.zelena : BARVY_TEXTU.inkoust);
+      const hotova = ma >= potreba;
+      texty[i].setText(skryto && !hotova ? "?" : `${ma}/${potreba}`);
+      texty[i].setColor(hotova ? BARVY_TEXTU.zelena : BARVY_TEXTU.inkoust);
     });
   };
+  const skryj = (nadpisSkryteho: string) => {
+    skryto = true;
+    textNadpisu.setText(nadpisSkryteho).setColor(BARVY_TEXTU.terakota);
+    obnov(posledniMame);
+    if (!chceOmezitPohyb()) {
+      scena.tweens.add({ targets: karta, scaleY: { from: 0.6, to: 1 }, duration: 260, ease: "Back.out" });
+    }
+  };
   obnov(() => 0);
-  return { obnov, znic: () => karta.destroy() };
+  return { obnov, skryj, znic: () => karta.destroy() };
 }
