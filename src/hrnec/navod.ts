@@ -8,7 +8,7 @@ import type { Texty } from "../texty/jazyk";
 import { chceOmezitPohyb } from "../ui/pristupnost";
 import { nakresliSrdce } from "../ui/srdicka";
 import { vytvorTlacitko } from "../ui/tlacitko";
-import { BARVA_ZKAZENI, vytvorSmrad } from "./polozkaNaPasu";
+import { vytvorObrazekSuroviny } from "./suplik";
 
 const KLIC_ULOZENI = "hra-hrnec-navod-videno";
 const KARTA = { sirka: 640, vyska: 760, stin: 10 };
@@ -37,10 +37,7 @@ export function ukazNavod(scena: Phaser.Scene, t: Texty["hrnec"]["navod"], velik
 
   const obrazky = [
     () => scena.add.image(0, 0, klicSuroviny("rajce")),
-    () => {
-      const zkazena = scena.add.image(0, 0, klicSuroviny("mrkev")).setTint(BARVA_ZKAZENI).setAngle(-14);
-      return scena.add.container(0, 10, [zkazena, vytvorSmrad(scena)]);
-    },
+    () => vytvorObrazekSuroviny(scena, 0, 0, "mrkev", true),
     () => scena.add.image(0, 0, klicTecky("jejda", velikostTecky)).setScale(0.7),
     () => { const g = scena.add.graphics().setScale(1.8); nakresliSrdce(g, true); return g; },
   ];

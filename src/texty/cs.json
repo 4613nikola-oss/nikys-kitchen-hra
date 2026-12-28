@@ -19,7 +19,8 @@
     "hry": {
       "hrnec": "Hrnec",
       "kulicka": "Žravá kulička",
-      "trh": "Trh"
+      "trh": "Trh",
+      "zonglovani": "Žonglování"
     },
     "stitekHraj": "HRAJ!",
     "stitekBrzy": "BRZY",
@@ -30,16 +31,15 @@
     "body": "Body: {body}",
     "cas": "{cas} s",
     "recept": "RECEPT: ZELENINOVÁ POLÉVKA",
-    "napoveda": "Chytej suroviny z pásu: přetáhni je do hrnce, nebo na ně ťukni",
     "start": "Hlídej si srdíčka – za každou chybu jedno přijde!",
     "spravne": ["Mňam!", "Přesně tak!", "Voní to!", "Jen tak dál!"],
     "citoslovce": ["ŠPLÍCH!", "ŽBLUŇK!", "CÁK!", "ČVACHT!"],
     "uzDost": "Tohohle už je dost!",
     "nepatri": "To do polévky nepatří!",
     "zkazene": "Fuj, zkažené!",
-    "varovaniZkazene": "Pozor, na pásu se něco kazí!",
+    "varovaniZkazene": "Fuj! Něco ve skříňce smrdí – to nechej být!",
     "kombo": "KOMBO ×{kombo}!",
-    "zrychluje": "PÁS ZRYCHLUJE!",
+    "zrychluje": "RYCHLEJI!",
     "prekypi": "Ťukni na Tečku!",
     "poklicka": "Uf! Přiklopeno!",
     "prekypelo": "Ššš… překypělo!",
@@ -56,17 +56,17 @@
       "prekypelo": "{n}×\u00a0překypělo"
     },
     "tipy": {
-      "zkazene": "Tip: co se třese, se kazí. Hnědé a smradlavé nech odjet.",
+      "zkazene": "Tip: hnědé a smradlavé suroviny nech ve skříňce.",
       "nepatri": "Tip: koukni do receptu – ovoce do polévky nepatří.",
       "uzDost": "Tip: když číslo v receptu zezelená, téhle suroviny už je dost.",
       "prekypelo": "Tip: když vyskočí vykřičník, hned ťukni na Tečku.",
-      "cas": "Tip: chytej rychleji – pás ke konci pořádně zrychlí."
+      "cas": "Tip: ťukej rychleji – ke konci se skříňky zavírají bleskově."
     },
     "navod": {
       "nadpis": "Jak se vaří",
       "kroky": [
-        "Suroviny z receptu chytej do hrnce: přetáhni je, nebo na ně ťukni.",
-        "Co se třese, se kazí. Hnědé a smradlavé nech odjet!",
+        "Ze skříněk vykukují suroviny. Ťukni na ty z receptu, než se schovají!",
+        "Hnědé a smradlavé jsou zkažené – ty nech být.",
         "Když hrnec kypí, ťukni rychle na Tečku – přiklopí ho.",
         "Každá chyba stojí srdíčko. Máš tři."
       ],

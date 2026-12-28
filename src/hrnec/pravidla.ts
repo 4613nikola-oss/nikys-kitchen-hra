@@ -9,7 +9,7 @@ export type Recept = Partial<Record<Surovina, number>>;
 /** První recept: zeleninová polévka (12 surovin) */
 export const ZELENINOVA_POLEVKA: Recept = { rajce: 4, mrkev: 3, brokolice: 3, listy: 2 };
 
-/** Suroviny, které do polévky nepatří (jezdí po pásu jako chyták) */
+/** Suroviny, které do polévky nepatří (vykukují ze šuplíků jako chyták) */
 export const CHYTAKY: readonly Surovina[] = ["jahoda", "banan", "jablko", "citron"];
 
 /** Všechna čísla, která ovlivňují obtížnost, na jednom místě */
@@ -24,18 +24,17 @@ export const HODNOTY = {
   bodyPoklicka: 15,            // za včas zachráněný hrnec
   bonusZaSekundu: 2,           // za ušetřený čas při dovaření
 
-  // pás: na začátku pomalý, ke konci rychlý (plynule podle uplynulého času)
-  pas: {
-    rychlost: { od: 90, do: 300 },        // px za sekundu; zrychluje hlavně ke konci (viz rychlostPasu)
-    interval: { od: 1300, do: 600 },      // ms mezi surovinami
+  // šuplíky: na začátku se otvírají pomalu a surovina vykukuje dlouho,
+  // ke konci rychle a krátce (zrychluje hlavně ke konci, viz dobaVSupliku)
+  supliky: {
+    doba: { od: 2400, do: 850 },          // ms, jak dlouho je surovina vidět
+    interval: { od: 1100, do: 420 },      // ms, jak často se otevře další šuplík
   },
   sanceNaPotrebnou: 0.55,      // jinak chyták nebo surovina, které už je dost
 
-  // kažení: surovina přijede čerstvá a cestou zhnědne
+  // zkažené suroviny: vykouknou rovnou zkažené (hnědé a smrdí) – nemění se pod prstem
   kazeniOdSekundy: 8,
-  sanceNaKazeni: 0.3,
-  zkaziSeZa: { od: 1800, do: 4000 },      // ms od vyjetí na pás
-  varovaniPredZkazenim: 1000,             // ms předem se surovina třese, aby to hráč stihl vidět
+  sanceNaZkazenou: { od: 0.15, do: 0.35 },
 
   // překypění: Tečka musí skočit na hrnec jako poklička
   prvniPrekypeni: 18,          // s
@@ -160,35 +159,36 @@ function mezi(rozsah: { od: number; do: number }, kolik: number): number {
 }
 
 /**
- * Rychlost pásu v px/s. Roste s druhou mocninou postupu: v polovině kola
- * je přidáno jen 25 % zrychlení, zbytek přijde ke konci – tam je to nejnapínavější.
+ * Jak dlouho (ms) surovina vykukuje ze šuplíku. Zkracuje se s druhou mocninou postupu:
+ * v polovině kola je ubráno jen 25 %, zbytek přijde ke konci – tam je to nejnapínavější.
  */
-export function rychlostPasu(uplynuloSekund: number): number {
-  return mezi(HODNOTY.pas.rychlost, postup(uplynuloSekund) ** 2);
+export function dobaVSupliku(uplynuloSekund: number): number {
+  return mezi(HODNOTY.supliky.doba, postup(uplynuloSekund) ** 2);
 }
 
-/** Za kolik ms vyjede další surovina – během kola se zkracuje */
-export function intervalPasu(uplynuloSekund: number): number {
-  return mezi(HODNOTY.pas.interval, postup(uplynuloSekund));
+/** Za kolik ms se otevře další šuplík – během kola se zkracuje */
+export function intervalSupliku(uplynuloSekund: number): number {
+  return mezi(HODNOTY.supliky.interval, postup(uplynuloSekund));
 }
 
 /**
- * Vybere, co vyjede na pás, a jestli se to cestou zkazí (za kolik ms, nebo null = nezkazí).
+ * Vybere, co vykoukne ze šuplíku, a jestli je to zkažené.
+ * Zkažená bývá i surovina z receptu – musíš se podívat pořádně.
  * `nahoda` vrací 0–1 (jako Math.random); v testech ji nahradíme pevnými čísly.
  */
-export function dalsiNaPas(
+export function dalsiDoSupliku(
   kolo: KoloHrnce,
   uplynuloSekund: number,
   nahoda: () => number = Math.random,
-): { surovina: Surovina; zkaziSeZa: number | null } {
+): { surovina: Surovina; zkazena: boolean } {
   const chybejici = kolo.chybejici();
   const potrebna = chybejici.length > 0 && nahoda() < HODNOTY.sanceNaPotrebnou;
   const z = potrebna ? chybejici : [...CHYTAKY, ...kolo.hotove()];
   const surovina = z[Math.floor(nahoda() * z.length)];
 
-  const muzeSeZkazit = uplynuloSekund >= HODNOTY.kazeniOdSekundy && nahoda() < HODNOTY.sanceNaKazeni;
-  const zkaziSeZa = muzeSeZkazit ? mezi(HODNOTY.zkaziSeZa, nahoda()) : null;
-  return { surovina, zkaziSeZa };
+  const sance = mezi(HODNOTY.sanceNaZkazenou, postup(uplynuloSekund));
+  const zkazena = uplynuloSekund >= HODNOTY.kazeniOdSekundy && nahoda() < sance;
+  return { surovina, zkazena };
 }
 
 /** Za kolik sekund od teď hrnec znovu překypí */

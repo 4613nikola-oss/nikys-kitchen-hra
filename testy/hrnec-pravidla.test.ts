@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  HODNOTY, KoloHrnce, ZELENINOVA_POLEVKA, dalsiNaPas, intervalPasu, rychlostPasu,
+  HODNOTY, KoloHrnce, ZELENINOVA_POLEVKA, dalsiDoSupliku, dobaVSupliku, intervalSupliku,
 } from "../src/hrnec/pravidla.ts";
 
 test("správná surovina přidá body a ubere z receptu", () => {
@@ -49,13 +49,13 @@ test("hvězdy: bez chyby a s časem 3, jedna chyba 2, nedovařeno 0", () => {
   assert.equal(kolo.hvezdy(30), 1);
 });
 
-test("pás během kola zrychluje a suroviny jezdí častěji", () => {
-  assert.equal(rychlostPasu(0), HODNOTY.pas.rychlost.od);
-  assert.equal(rychlostPasu(HODNOTY.delkaKola), HODNOTY.pas.rychlost.do);
-  assert.ok(intervalPasu(60) < intervalPasu(10));
-  // v polovině kola je přidaná jen čtvrtina zrychlení – zbytek přijde ke konci
-  const { od, do: max } = HODNOTY.pas.rychlost;
-  assert.equal(rychlostPasu(HODNOTY.delkaKola / 2), od + (max - od) * 0.25);
+test("šuplíky se během kola otvírají častěji a suroviny vykukují kratší dobu", () => {
+  assert.equal(dobaVSupliku(0), HODNOTY.supliky.doba.od);
+  assert.equal(dobaVSupliku(HODNOTY.delkaKola), HODNOTY.supliky.doba.do);
+  assert.ok(intervalSupliku(60) < intervalSupliku(10));
+  // v polovině kola je ubraná jen čtvrtina – zbytek přijde ke konci
+  const { od, do: min } = HODNOTY.supliky.doba;
+  assert.equal(dobaVSupliku(HODNOTY.delkaKola / 2), od + (min - od) * 0.25);
 });
 
 test("na konci víme, jakou chybu hráč dělal nejčastěji", () => {
@@ -71,8 +71,8 @@ test("na konci víme, jakou chybu hráč dělal nejčastěji", () => {
 test("na začátku se nic nekazí, později může", () => {
   const kolo = new KoloHrnce(ZELENINOVA_POLEVKA);
   const vzdyNula = () => 0;   // „nejnešťastnější“ náhoda
-  assert.equal(dalsiNaPas(kolo, 0, vzdyNula).zkaziSeZa, null);
-  assert.equal(dalsiNaPas(kolo, HODNOTY.kazeniOdSekundy, vzdyNula).zkaziSeZa, HODNOTY.zkaziSeZa.od);
+  assert.equal(dalsiDoSupliku(kolo, 0, vzdyNula).zkazena, false);
+  assert.equal(dalsiDoSupliku(kolo, HODNOTY.kazeniOdSekundy, vzdyNula).zkazena, true);
 });
 
 test("simulace: hráč, který ťuká naslepo, prohraje", () => {
@@ -81,8 +81,8 @@ test("simulace: hráč, který ťuká naslepo, prohraje", () => {
   for (let hra = 0; hra < 200; hra++) {
     const kolo = new KoloHrnce(ZELENINOVA_POLEVKA);
     for (let s = 0; s < 60 && !kolo.prohra && !kolo.hotovo; s++) {
-      const { surovina, zkaziSeZa } = dalsiNaPas(kolo, s);
-      kolo.vhod(surovina, zkaziSeZa !== null && zkaziSeZa < 2000);
+      const { surovina, zkazena } = dalsiDoSupliku(kolo, s);
+      kolo.vhod(surovina, zkazena);
     }
     if (kolo.hotovo && !kolo.prohra) vyhry++;
   }

@@ -4,7 +4,7 @@ import * as Phaser from "phaser";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { chceOmezitPohyb } from "./pristupnost";
 
-const SIRKA = 200;
+const SIRKA = 156;
 const VYSKA = 130;
 const STIN = 6;
 

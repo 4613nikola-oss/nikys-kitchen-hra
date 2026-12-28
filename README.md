@@ -43,7 +43,7 @@ src/
   hrnec/              části Hrnce
     pravidla.ts       body, životy, kombo, hvězdy a všechna čísla obtížnosti (bez kreslení)
     kresbaHrnce.ts    hrnec s polévkou a párou, zhoupnutí, překypění
-    polozkaNaPasu.ts  surovina na pásu (třesení a zkažení)
+    suplik.ts         skříňka v kuchyňské lince: dvířka, vykukující surovina (i zkažená)
     efekty.ts         citoslovce (ŠPLÍCH!), velké nápisy, body, varování s vykřičníkem
     navod.ts          návod – sám jen napoprvé, pak přes „?“
     konecKola.ts      okno na konci: hvězdy, co se pokazilo, tip

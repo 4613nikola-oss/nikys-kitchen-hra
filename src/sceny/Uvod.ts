@@ -20,7 +20,7 @@ const TECKA = { velikost: 220, posunX: 60, posunY: 60, odStreduKHlave: 112 };
 const BUBLINA = { posunX: -40, posunY: -105, sirka: 460 };
 const TUKNI_NA_ME = { posunX: -150, posunY: 95 };
 const TLACITKO_HRAT_Y = 700;
-const MENU = { nadpisY: 792, kartyY: 880, rozestup: 220 };
+const MENU = { nadpisY: 792, kartyY: 880, rozestup: 164 };
 
 // Obrázky Tečky: velká v okénku (v klidu, když se raduje, když slaví) a malá na kartě Hrnce
 const TECKA_KLID = klicTecky("ahoj", TECKA.velikost);
@@ -171,9 +171,10 @@ export class Uvod extends Phaser.Scene {
       { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.scene.start("Hrnec") },
       { nazev: t.hry.kulicka, obrazek: klicSuroviny("jahoda"), odemcena: false, akce: zamceno },
       { nazev: t.hry.trh, obrazek: klicSuroviny("mrkev"), odemcena: false, akce: zamceno },
+      { nazev: t.hry.zonglovani, obrazek: klicSuroviny("citron"), odemcena: false, akce: zamceno },
     ];
     karty.forEach((karta, i) => {
-      const x = stred + (i - 1) * MENU.rozestup;
+      const x = stred + (i - (karty.length - 1) / 2) * MENU.rozestup;
       const stitek = karta.odemcena ? t.stitekHraj : t.stitekBrzy;
       vytvorKartuHry(this, x, MENU.kartyY, { ...karta, stitek }, karta.akce);
     });
