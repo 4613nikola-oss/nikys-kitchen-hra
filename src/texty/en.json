@@ -18,7 +18,7 @@
     "menu": "TODAY'S MENU",
     "hry": {
       "hrnec": "Plop!",
-      "kulicka": "Yum!",
+      "housenka": "Yum!",
       "trh": "Ka-ching!",
       "chnap": "Snap!"
     },
@@ -184,6 +184,91 @@
       "otevrit": "?"
     },
     "konecHvezdy": ["Try again, you'll get it next time!", "First course done!", "Two courses done – great!", "Snap master!"],
+    "znovu": "Again",
+    "menu": "Menu"
+  },
+  "housenka": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "recepty": {
+      "ovocneSmoothie": "RECIPE: FRUIT SMOOTHIE",
+      "salat": "RECIPE: SALAD",
+      "zeleneSmoothie": "RECIPE: GREEN SMOOTHIE"
+    },
+    "start": "Swipe and Tečka starts rolling!",
+    "startKlavesy": "Press an arrow key and Tečka starts rolling!",
+    "napovedy": {
+      "ovocneSmoothie": "Eat the recipe ingredients – and don't bite your tail!",
+      "salat": "Watch out for the salt shakers – don't bump into them!",
+      "zeleneSmoothie": "Quick! And golden ingredients give a bonus!"
+    },
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "YUM, DONE!",
+      "nazvy": {
+        "ovocneSmoothie": "Fruit smoothie",
+        "salat": "Salad",
+        "zeleneSmoothie": "Green smoothie"
+      },
+      "popisy": {
+        "ovocneSmoothie": "Eat the recipe fruit.",
+        "salat": "Salt shakers stand on the tablecloth. Bump into one and Tečka sneezes and loses a heart!",
+        "zeleneSmoothie": "The finale! Tečka rolls faster and sometimes a golden ingredient appears = bonus!"
+      },
+      "srdicko": "Course done – you get a heart back!"
+    },
+    "citoslovce": ["YUM!", "CRUNCH!", "CHOMP!", "NOM!"],
+    "zlata": "GOLDEN!",
+    "au": "OUCH!",
+    "hepci": "ACHOO!",
+    "slanka": "Achoo! Don't bump into the salt!",
+    "uzDost": "We have enough of that!",
+    "nepatri": "That doesn't belong here!",
+    "zkazene": "Yuck, it's rotten!",
+    "kousnuti": "Ouch! You bit your tail!",
+    "varovaniZkazene": "Careful, brown and smelly means rotten – go around it!",
+    "kombo": "COMBO ×{kombo}!",
+    "zrychluje": "FASTER!",
+    "konecHotovo": "All eaten up!",
+    "konecCas": "Time's up!",
+    "konecZivoty": "Out of hearts!",
+    "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "kousnuti": "{n}×\u00a0bit the tail",
+      "slanka": "{n}×\u00a0salt shaker",
+      "zkazene": "{n}×\u00a0rotten",
+      "nepatri": "{n}×\u00a0not in the recipe",
+      "uzDost": "{n}×\u00a0one too many"
+    },
+    "tipy": {
+      "kousnuti": "Tip: turn in wide curves – and leaving one edge brings you back on the other side.",
+      "slanka": "Tip: go around the salt shakers and turn one square earlier.",
+      "zkazene": "Tip: go around brown, smelly ingredients.",
+      "nepatri": "Tip: check the recipe – each course needs something different.",
+      "uzDost": "Tip: when a number in the recipe turns green, you have enough.",
+      "cas": "Tip: head straight for the food – blinking food disappears soon."
+    },
+    "navod": {
+      "nadpis": "How to Yum!",
+      "kroky": [
+        "Swipe up, down or sideways and Tečka rolls that way. Eat the recipe ingredients!",
+        "Go around rotten ones and anything not in the recipe.",
+        "Eaten ingredients follow Tečka like a little train. Don't bite your tail!",
+        "Three courses are waiting. Every mistake costs a heart, each finished course gives one back."
+      ],
+      "krokyKlavesy": [
+        "Steer Tečka with the arrow keys (or W A S D, or drag the mouse). Eat the recipe ingredients!",
+        "Go around rotten ones and anything not in the recipe.",
+        "Eaten ingredients follow Tečka like a little train. Don't bite your tail!",
+        "Three courses are waiting. Every mistake costs a heart, each finished course gives one back."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "First course eaten!", "Two courses eaten – great!", "Snack master!"],
     "znovu": "Again",
     "menu": "Menu"
   }

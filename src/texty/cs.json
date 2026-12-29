@@ -18,7 +18,7 @@
     "menu": "DNES V MENU",
     "hry": {
       "hrnec": "Žbluňk!",
-      "kulicka": "Mňam!",
+      "housenka": "Mňam!",
       "trh": "Cink!",
       "chnap": "Chňap!"
     },
@@ -184,6 +184,91 @@
       "otevrit": "?"
     },
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První chod hotový!", "Dva chody hotové – skvělé!", "Mistr chňapač!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
+  },
+  "housenka": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "recepty": {
+      "ovocneSmoothie": "RECEPT: OVOCNÉ SMOOTHIE",
+      "salat": "RECEPT: SALÁT",
+      "zeleneSmoothie": "RECEPT: ZELENÉ SMOOTHIE"
+    },
+    "start": "Táhni prstem a Tečka se rozjede!",
+    "startKlavesy": "Zmáčkni šipku a Tečka se rozjede!",
+    "napovedy": {
+      "ovocneSmoothie": "Sněz suroviny z receptu – a nekousni se do ocasu!",
+      "salat": "Pozor na slánky – do těch nenaraz!",
+      "zeleneSmoothie": "Rychle! A zlaté suroviny dávají bonus!"
+    },
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "MŇAM, HOTOVO!",
+      "nazvy": {
+        "ovocneSmoothie": "Ovocné smoothie",
+        "salat": "Salát",
+        "zeleneSmoothie": "Zelené smoothie"
+      },
+      "popisy": {
+        "ovocneSmoothie": "Sněz ovoce z receptu.",
+        "salat": "Na ubruse stojí slánky. Když do nějaké vrazíš, Tečka kýchne a přijde o srdíčko!",
+        "zeleneSmoothie": "Finále! Tečka jede rychleji a občas se objeví zlatá surovina = bonus!"
+      },
+      "srdicko": "Za hotový chod máš srdíčko zpátky!"
+    },
+    "citoslovce": ["MŇAM!", "CHROUP!", "HAM!", "ŇAM!"],
+    "zlata": "ZLATÁ!",
+    "au": "AU!",
+    "hepci": "HEPČÍ!",
+    "slanka": "Hepčí! Do slánky se nenaráží!",
+    "uzDost": "Tohohle už je dost!",
+    "nepatri": "To sem nepatří!",
+    "zkazene": "Fuj, zkažené!",
+    "kousnuti": "Au! Kousla ses do ocasu!",
+    "varovaniZkazene": "Pozor, hnědé a smradlavé je zkažené – objeď to!",
+    "kombo": "KOMBO ×{kombo}!",
+    "zrychluje": "RYCHLEJI!",
+    "konecHotovo": "Všechno snědeno!",
+    "konecCas": "Čas vypršel!",
+    "konecZivoty": "Došla srdíčka!",
+    "konecSouhrn": "Body: {body} · Chyby: {chyby}",
+    "konecCoSePokazilo": "Co se pokazilo: {seznam}",
+    "druhyChyb": {
+      "kousnuti": "{n}×\u00a0kousnutí do ocasu",
+      "slanka": "{n}×\u00a0slánka",
+      "zkazene": "{n}×\u00a0zkažená",
+      "nepatri": "{n}×\u00a0nepatří do receptu",
+      "uzDost": "{n}×\u00a0surovina navíc"
+    },
+    "tipy": {
+      "kousnuti": "Tip: zatáčej velkým obloukem – a z okraje ubrusu vyjedeš na druhé straně.",
+      "slanka": "Tip: slánky objížděj a zatáčej o políčko dřív.",
+      "zkazene": "Tip: hnědé a smradlavé suroviny objeď.",
+      "nepatri": "Tip: koukni do receptu – v každém chodu se jí něco jiného.",
+      "uzDost": "Tip: když číslo v receptu zezelená, téhle suroviny už je dost.",
+      "cas": "Tip: jeď rovnou k jídlu – blikající brzy zmizí."
+    },
+    "navod": {
+      "nadpis": "Jak na Mňam!",
+      "kroky": [
+        "Táhni prstem nahoru, dolů nebo do strany a Tečka pojede tam. Sněz suroviny z receptu!",
+        "Zkažené a to, co do receptu nepatří, objeď.",
+        "Snězené suroviny jedou za Tečkou jako vláček. Nekousni se do ocasu!",
+        "Čekají tě tři chody. Každá chyba stojí srdíčko, za hotový chod jedno dostaneš zpátky."
+      ],
+      "krokyKlavesy": [
+        "Řiď Tečku šipkami (nebo W A S D, nebo tahem myši). Sněz suroviny z receptu!",
+        "Zkažené a to, co do receptu nepatří, objeď.",
+        "Snězené suroviny jedou za Tečkou jako vláček. Nekousni se do ocasu!",
+        "Čekají tě tři chody. Každá chyba stojí srdíčko, za hotový chod jedno dostaneš zpátky."
+      ],
+      "zacit": "Jdu na to!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První chod snědený!", "Dva chody snědené – skvělé!", "Mistr mlsoun!"],
     "znovu": "Znovu",
     "menu": "Menu"
   }

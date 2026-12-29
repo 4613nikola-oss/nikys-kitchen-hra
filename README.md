@@ -2,14 +2,15 @@
 
 ### 🎮 [Hrát hru → 4613nikola-oss.github.io/nikys-kitchen-hra](https://4613nikola-oss.github.io/nikys-kitchen-hra/)
 
-Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, připravují se **Mňam!**, **Aha!** (pexeso) a **Cink!**.
+Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, **Mňam!**, připravují se **Aha!** (pexeso) a **Cink!**.
 
 - **Žbluňk!** – ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění. Tři chody: polévka, omeleta s tajným receptem (ukáže se jen na začátku) a pizza na rychlost.
 - **Chňap!** – Tečka vyhazuje suroviny a ty je chytáš (na mobilu ťukáním, na počítači miskou). Tři chody: ovocný salát, zeleninový salát (pravidla naopak) a smoothie se zlatými surovinami.
+- **Mňam!** – kutálíš Tečku po ubrusu (na mobilu tahem prstu, na počítači šipkami nebo WASD), sbíráš suroviny a táhne se za ní vláček. Nesmíš se kousnout do ocasu ani narazit do slánky. Tři chody: ovocné smoothie, salát se slánkami a zelené smoothie na rychlost.
 
 Za každý hotový chod je hvězda a srdíčko zpátky.
 
-> Stav: **Žbluňk! a Chňap! jsou hratelné** (mobil i počítač, čeština i angličtina). Mňam! (Tečka-housenka) má hotová pravidla, další minihry se připravují.
+> Stav: **Žbluňk!, Chňap! a Mňam! jsou hratelné** (mobil i počítač, čeština i angličtina), další minihry se připravují.
 
 ## Odkazy
 

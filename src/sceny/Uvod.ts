@@ -175,7 +175,7 @@ export class Uvod extends Phaser.Scene {
     const karty = [
       { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.scene.start("Hrnec") },
       { nazev: t.hry.chnap, obrazek: klicSuroviny("citron"), odemcena: true, akce: () => this.scene.start("Chnap") },
-      { nazev: t.hry.kulicka, obrazek: klicSuroviny("jahoda"), odemcena: false, akce: zamceno },
+      { nazev: t.hry.housenka, obrazek: klicSuroviny("jahoda"), odemcena: true, akce: () => this.scene.start("Housenka") },
       { nazev: t.hry.trh, obrazek: MINCE, odemcena: false, akce: zamceno },
     ];
     karty.forEach((karta, i) => {
