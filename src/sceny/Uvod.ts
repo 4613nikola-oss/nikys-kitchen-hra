@@ -2,9 +2,9 @@
 // tlačítko Hrát a „menu dne“ s minihrami. V pozadí padají suroviny.
 import * as Phaser from "phaser";
 import { NAVRH, vycentrujKameru, viditelnaPlocha } from "../obrazovka";
-import { klicIkony, nactiIkony } from "../ikony";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
-import { klicSuroviny, nactiObrazkySurovin } from "../suroviny";
+import { nactiObrazkySurovin } from "../suroviny";
+import { klicPromeny, nactiPromeny } from "../promeny";
 import { klicTecky, nactiTecku } from "../tecka";
 import { nactiJazyk, texty, ulozJazyk, type Jazyk, type Texty } from "../texty/jazyk";
 import { vytvorBublinu } from "../ui/bublina";
@@ -31,13 +31,12 @@ const POD_HRAT = 50;     // „Tahle hra se ještě vaří“ – kousek pod tla
 // obrazovky, ať není všechno nalepené. Na širokém monitoru místo nezbývá a mezery zůstanou malé.
 const NAVIC = { nejvic: 160, pocetMezer: 4 };
 
-// Obrázky Tečky: velká v okénku (v klidu, když se raduje, když slaví) a malá na kartě Hrnce
+// Obrázky Tečky: velká v okénku (v klidu, když se raduje, když slaví) a malá na kartách miniher
 const TECKA_KLID = klicTecky("ahoj", TECKA.velikost);
 const TECKA_RADOST = klicTecky("radost", TECKA.velikost);
 const TECKA_SLAVI = klicTecky("slavi", TECKA.velikost);
 const VELIKOST_NA_KARTE = 96;
-const TECKA_VARI = klicTecky("vari", VELIKOST_NA_KARTE);
-const MINCE = klicIkony("mince", VELIKOST_NA_KARTE);
+const TECKA_NA_KARTE = klicTecky("ahoj", VELIKOST_NA_KARTE);
 
 export class Uvod extends Phaser.Scene {
   private jazyk: Jazyk = nactiJazyk();
@@ -54,9 +53,9 @@ export class Uvod extends Phaser.Scene {
   /** Načte obrázky dřív, než se obrazovka ukáže */
   preload() {
     nactiTecku(this, ["ahoj", "radost", "slavi"], TECKA.velikost);
-    nactiTecku(this, ["vari"], VELIKOST_NA_KARTE);
+    nactiTecku(this, ["ahoj"], VELIKOST_NA_KARTE);
+    nactiPromeny(this, VELIKOST_NA_KARTE);
     nactiObrazkySurovin(this, 96);
-    nactiIkony(this, ["mince"], VELIKOST_NA_KARTE);
   }
 
   /** Postaví obrazovku (spustí se po načtení a znovu po přepnutí jazyka) */
@@ -187,22 +186,25 @@ export class Uvod extends Phaser.Scene {
 
     const zamceno = () => this.ukazHlasku(t.zamceno);
     const karty = [
-      { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.scene.start("Hrnec") },
-      { nazev: t.hry.chnap, obrazek: klicSuroviny("citron"), odemcena: true, akce: () => this.scene.start("Chnap") },
-      { nazev: t.hry.housenka, obrazek: klicSuroviny("jahoda"), odemcena: true, akce: () => this.scene.start("Housenka") },
-      { nazev: t.hry.aha, obrazek: klicSuroviny("mrkev"), odemcena: true, akce: () => this.scene.start("Aha") },
-      { nazev: t.hry.trh, obrazek: MINCE, odemcena: false, akce: zamceno },
-      { nazev: t.hry.krup, obrazek: klicSuroviny("brokolice"), odemcena: false, akce: zamceno },
-      { nazev: t.hry.fakt, obrazek: klicSuroviny("vejce"), odemcena: false, akce: zamceno },
-      { nazev: t.hry.sust, obrazek: klicSuroviny("listy"), odemcena: false, akce: zamceno },
-      { nazev: t.hry.halo, obrazek: klicSuroviny("syr"), odemcena: false, akce: zamceno },
-    ];
+      { nazev: t.hry.hrnec, promena: "hrnec", odemcena: true, akce: () => this.scene.start("Hrnec") },
+      { nazev: t.hry.chnap, promena: "miska", odemcena: true, akce: () => this.scene.start("Chnap") },
+      { nazev: t.hry.housenka, promena: "housenka", odemcena: true, akce: () => this.scene.start("Housenka") },
+      { nazev: t.hry.aha, promena: "zarovka", odemcena: true, akce: () => this.scene.start("Aha") },
+      { nazev: t.hry.trh, promena: "mince", odemcena: false, akce: zamceno },
+      { nazev: t.hry.krup, promena: "talir", odemcena: false, akce: zamceno },
+      { nazev: t.hry.fakt, promena: "lupa", odemcena: false, akce: zamceno },
+      { nazev: t.hry.sust, promena: "kvetinac", odemcena: false, akce: zamceno },
+      { nazev: t.hry.halo, promena: "zvonek", odemcena: false, akce: zamceno },
+    ] as const;
     karty.forEach((karta, i) => {
       const sloupec = i % MENU.sloupce;
       const x = stred + (sloupec - (MENU.sloupce - 1) / 2) * MENU.rozestupX;
       const y = MENU.prvniRadaY + 4 * this.navic + Math.floor(i / MENU.sloupce) * MENU.rozestupY;
       const stitek = karta.odemcena ? t.stitekHraj : t.stitekBrzy;
-      vytvorKartuHry(this, x, y, { ...karta, stitek }, karta.akce);
+      vytvorKartuHry(this, x, y, {
+        nazev: karta.nazev, odemcena: karta.odemcena, stitek, poradi: i,
+        promena: klicPromeny(karta.promena, VELIKOST_NA_KARTE), tecka: TECKA_NA_KARTE,
+      }, karta.akce);
     });
   }
 
