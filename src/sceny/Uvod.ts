@@ -1,7 +1,7 @@
 // Úvodní obrazovka: titulní strana novin, Tečka v komiksovém okénku (dá se na ni ťukat),
 // tlačítko Hrát a „menu dne“ s minihrami. V pozadí padají suroviny.
 import * as Phaser from "phaser";
-import { NAVRH, vycentrujKameru } from "../obrazovka";
+import { NAVRH, vycentrujKameru, viditelnaPlocha } from "../obrazovka";
 import { klicIkony, nactiIkony } from "../ikony";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { klicSuroviny, nactiObrazkySurovin } from "../suroviny";
@@ -15,14 +15,21 @@ import { vytvorTlacitko } from "../ui/tlacitko";
 
 // Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
 const OKRAJ = 40;
-const HLAVICKA = { horniLinka: 60, dolniLinka: 98, nazevY: 180, podtitulY: 250 };
-const OKENKO = { stredY: 470, sirka: 600, vyska: 330, stin: 10 };
+const HLAVICKA = { horniLinka: 22, dolniLinka: 60, nazevY: 130, podtitulY: 192 };
+const OKENKO = { stredY: 346, sirka: 600, vyska: 250, stin: 10 };
 // Polohy v okénku se počítají od jeho středu
-const TECKA = { velikost: 220, posunX: 60, posunY: 60, odStreduKHlave: 112 };
-const BUBLINA = { posunX: -40, posunY: -105, sirka: 460 };
-const TUKNI_NA_ME = { posunX: -150, posunY: 95 };
-const TLACITKO_HRAT_Y = 700;
-const MENU = { nadpisY: 792, kartyY: 880, rozestup: 164 };
+const TECKA = { velikost: 140, posunX: 90, posunY: 50, odStreduKHlave: 73 };
+// bublina se musí vejít do okénka a končit nad hlavou Tečky, jinak by ocásek mířil dovnitř bubliny
+const BUBLINA = { posunX: -40, posunY: -72, sirka: 520 };
+const TUKNI_NA_ME = { posunX: -160, posunY: 75 };
+const TLACITKO_HRAT_Y = 526;
+// Karty miniher ve třech řadách po třech (karta má 180 × 98 px, viz kartaHry.ts);
+// první řada je tak nízko, aby razítko HRAJ! nezasahovalo do nadpisu
+const MENU = { nadpisY: 586, prvniRadaY: 670, sloupce: 3, rozestupX: 192, rozestupY: 108 };
+const POD_HRAT = 50;     // „Tahle hra se ještě vaří“ – kousek pod tlačítkem Hrát
+// Na vysokém okně (mobil, okno na výšku) zbývá dole místo: rozdělí se do mezer mezi částmi
+// obrazovky, ať není všechno nalepené. Na širokém monitoru místo nezbývá a mezery zůstanou malé.
+const NAVIC = { nejvic: 160, pocetMezer: 4 };
 
 // Obrázky Tečky: velká v okénku (v klidu, když se raduje, když slaví) a malá na kartě Hrnce
 const TECKA_KLID = klicTecky("ahoj", TECKA.velikost);
@@ -37,6 +44,8 @@ export class Uvod extends Phaser.Scene {
   private tecka!: Phaser.GameObjects.Image;
   private bublina?: Phaser.GameObjects.Container;
   private pocetTuknuti = 0;
+  /** Mezera navíc mezi částmi obrazovky (px), když je okno vyšší než návrh */
+  private navic = 0;
 
   constructor() {
     super("Uvod");
@@ -55,16 +64,19 @@ export class Uvod extends Phaser.Scene {
     const t = texty(this.jazyk).uvod;
     this.pocetTuknuti = 0;
 
-    vycentrujKameru(this);
+    vycentrujKameru(this, "nahore");   // obrazovka začíná hned nahoře (přání Niky), volné místo zbude dole
+    const volno = Math.max(0, viditelnaPlocha(this).height - NAVRH.vyska);
+    this.navic = Math.min(volno, NAVIC.nejvic) / NAVIC.pocetMezer;
     spustPadajiciSuroviny(this);   // první = úplně vzadu
     this.vytvorHlavicku(t.hlavicka, t.nazev, t.podtitul);
     this.vytvorOkenkoSTeckou(t);
     this.vytvorTlacitkoHrat(t);
     this.vytvorMenu(t);
 
-    // přepínač jazyka v pravém horním rohu, nad novinovou hlavičkou
-    vytvorTlacitko(this, NAVRH.sirka - OKRAJ - 36, 28, t.prepnoutJazyk, () => this.prepniJazyk(), {
-      sirka: 72, vyska: 40, barva: BARVY.bila, barvaHover: BARVY.mata, barvaTextu: BARVY_TEXTU.inkoust,
+    // přepínač jazyka vpravo v novinové hlavičce (mezi linkami, vedle řádku textu)
+    const radekHlavicky = (HLAVICKA.horniLinka + HLAVICKA.dolniLinka) / 2;
+    vytvorTlacitko(this, NAVRH.sirka - OKRAJ - 36, radekHlavicky, t.prepnoutJazyk, () => this.prepniJazyk(), {
+      sirka: 72, vyska: 32, barva: BARVY.bila, barvaHover: BARVY.mata, barvaTextu: BARVY_TEXTU.inkoust,
     });
   }
 
@@ -89,7 +101,8 @@ export class Uvod extends Phaser.Scene {
   /** Žluté komiksové okénko, v něm Tečka (dá se na ni ťuknout) a bublina nad ní */
   private vytvorOkenkoSTeckou(t: Texty["uvod"]) {
     const stred = NAVRH.sirka / 2;
-    const { stredY, sirka, vyska, stin } = OKENKO;
+    const { sirka, vyska, stin } = OKENKO;
+    const stredY = OKENKO.stredY + this.navic;
     this.add.rectangle(stred + stin, stredY + stin, sirka, vyska, BARVY.inkoust);
     this.add.rectangle(stred, stredY, sirka, vyska, BARVY.horcice).setStrokeStyle(5, BARVY.inkoust);
 
@@ -152,23 +165,24 @@ export class Uvod extends Phaser.Scene {
   /** Velké tlačítko Hrát, které jemně „dýchá“, aby se na něj chtělo kliknout */
   private vytvorTlacitkoHrat(t: Texty["uvod"]) {
     const hrat = () => this.scene.start("Hrnec");
-    const tlacitko = vytvorTlacitko(this, NAVRH.sirka / 2, TLACITKO_HRAT_Y, t.hrat, hrat);
+    const tlacitko = vytvorTlacitko(this, NAVRH.sirka / 2, this.hratY(), t.hrat, hrat);
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: tlacitko, scale: 1.06, duration: 700, yoyo: true, repeat: -1, ease: "Sine.inOut" });
     }
     this.input.keyboard?.on("keydown-ENTER", hrat);
   }
 
-  /** „Dnes v menu“: nadpis mezi linkami a tři karty miniher */
+  /** „Dnes v menu“: nadpis mezi linkami a karty miniher */
   private vytvorMenu(t: Texty["uvod"]) {
     const W = NAVRH.sirka;
     const stred = W / 2;
-    const nadpis = this.add.text(stred, MENU.nadpisY, t.menu, {
+    const nadpisY = MENU.nadpisY + 3 * this.navic;
+    const nadpis = this.add.text(stred, nadpisY, t.menu, {
       fontFamily: PISMA.nadpis, fontStyle: "900", fontSize: "26px", color: BARVY_TEXTU.inkoust, letterSpacing: 3,
       backgroundColor: BARVY_TEXTU.papir, padding: { x: 14, y: 0 },
     }).setOrigin(0.5);
     // linka za nadpisem – nadpis má barvu papíru, takže linku uprostřed „přeruší“
-    this.add.graphics().lineStyle(3, BARVY.inkoust).lineBetween(OKRAJ, MENU.nadpisY, W - OKRAJ, MENU.nadpisY);
+    this.add.graphics().lineStyle(3, BARVY.inkoust).lineBetween(OKRAJ, nadpisY, W - OKRAJ, nadpisY);
     nadpis.setDepth(1);
 
     const zamceno = () => this.ukazHlasku(t.zamceno);
@@ -176,13 +190,25 @@ export class Uvod extends Phaser.Scene {
       { nazev: t.hry.hrnec, obrazek: TECKA_VARI, odemcena: true, akce: () => this.scene.start("Hrnec") },
       { nazev: t.hry.chnap, obrazek: klicSuroviny("citron"), odemcena: true, akce: () => this.scene.start("Chnap") },
       { nazev: t.hry.housenka, obrazek: klicSuroviny("jahoda"), odemcena: true, akce: () => this.scene.start("Housenka") },
+      { nazev: t.hry.aha, obrazek: klicSuroviny("mrkev"), odemcena: true, akce: () => this.scene.start("Aha") },
       { nazev: t.hry.trh, obrazek: MINCE, odemcena: false, akce: zamceno },
+      { nazev: t.hry.krup, obrazek: klicSuroviny("brokolice"), odemcena: false, akce: zamceno },
+      { nazev: t.hry.fakt, obrazek: klicSuroviny("vejce"), odemcena: false, akce: zamceno },
+      { nazev: t.hry.sust, obrazek: klicSuroviny("listy"), odemcena: false, akce: zamceno },
+      { nazev: t.hry.halo, obrazek: klicSuroviny("syr"), odemcena: false, akce: zamceno },
     ];
     karty.forEach((karta, i) => {
-      const x = stred + (i - (karty.length - 1) / 2) * MENU.rozestup;
+      const sloupec = i % MENU.sloupce;
+      const x = stred + (sloupec - (MENU.sloupce - 1) / 2) * MENU.rozestupX;
+      const y = MENU.prvniRadaY + 4 * this.navic + Math.floor(i / MENU.sloupce) * MENU.rozestupY;
       const stitek = karta.odemcena ? t.stitekHraj : t.stitekBrzy;
-      vytvorKartuHry(this, x, MENU.kartyY, { ...karta, stitek }, karta.akce);
+      vytvorKartuHry(this, x, y, { ...karta, stitek }, karta.akce);
     });
+  }
+
+  /** Kde je tlačítko Hrát (pod okénkem, na vysokém okně s mezerou navíc) */
+  private hratY(): number {
+    return TLACITKO_HRAT_Y + 2 * this.navic;
   }
 
   /** Přepne češtinu ↔ angličtinu a postaví obrazovku znovu */
@@ -194,7 +220,7 @@ export class Uvod extends Phaser.Scene {
 
   /** Krátká hláška dole (jako „toast“ v appce), po 2,5 s zmizí */
   private ukazHlasku(text: string) {
-    const hlaska = this.add.text(NAVRH.sirka / 2, TLACITKO_HRAT_Y + 50, text, {
+    const hlaska = this.add.text(NAVRH.sirka / 2, this.hratY() + POD_HRAT, text, {
       fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.bila,
       backgroundColor: BARVY_TEXTU.tmavePozadi, padding: { x: 18, y: 10 },
     }).setOrigin(0.5).setDepth(10);

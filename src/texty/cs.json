@@ -20,7 +20,12 @@
       "hrnec": "Žbluňk!",
       "housenka": "Mňam!",
       "trh": "Cink!",
-      "chnap": "Chňap!"
+      "chnap": "Chňap!",
+      "aha": "Aha!",
+      "krup": "Křup!",
+      "fakt": "Fakt?!",
+      "sust": "Šust!",
+      "halo": "Haló!"
     },
     "stitekHraj": "HRAJ!",
     "stitekBrzy": "BRZY",
@@ -269,6 +274,107 @@
       "otevrit": "?"
     },
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První chod snědený!", "Dva chody snědené – skvělé!", "Mistr mlsoun!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
+  },
+  "aha": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "napoveda": "Najdi k obrázku kartu, která o něm říká pravdu!",
+    "start": "Ťukni na dvě karty a najdi dvojici!",
+    "startKlavesy": "Klikni na dvě karty – nebo je vyber šipkami a Enterem.",
+    "nakouknuti": "ZAPAMATUJ SI JE!",
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "AHA, HOTOVO!",
+      "nazvy": {
+        "ovoce": "Ovoce",
+        "salat": "Do salátu",
+        "mix": "Velký mix"
+      },
+      "popisy": {
+        "ovoce": "Na začátku se na karty můžeš chvilku podívat.",
+        "salat": "Víc karet a tentokrát bez nakukování!",
+        "mix": "Všechno dohromady! A Tečka občas dvě zakryté karty prohodí – sleduj je."
+      },
+      "start": {
+        "ovoce": "Zapamatuj si, kde co leží!",
+        "salat": "Tak schválně, co si pamatuješ!",
+        "mix": "Hihi, budu míchat!"
+      }
+    },
+    "citoslovce": ["AHA!", "PÁR!", "JO!", "BINGO!"],
+    "spravne": ["Přesně tak!", "Tyhle dvě patří k sobě!", "Paráda!"],
+    "vedle": ["Tyhle k sobě nepatří.", "Vedle! Zkus jinou.", "Skoro! Zapamatuj si je."],
+    "zamichano": "Hihi, dvě karty jsem prohodila!",
+    "zamichanoNapis": "ZAMÍCHÁNO!",
+    "kombo": "KOMBO ×{kombo}!",
+    "informace": {
+      "nadpis": "AHA!",
+      "pokracovat": "Jasně!"
+    },
+    "suroviny": {
+      "citron": "Citron",
+      "jahoda": "Jahoda",
+      "banan": "Banán",
+      "jablko": "Jablko",
+      "mrkev": "Mrkev",
+      "rajce": "Rajče",
+      "brokolice": "Brokolice",
+      "listy": "Listová zelenina",
+      "vejce": "Vejce",
+      "syr": "Sýr"
+    },
+    "karty": {
+      "citron": "Hodně vitaminu C",
+      "jahoda": "Na povrchu asi 200 semínek",
+      "banan": "Hodně draslíku",
+      "jablko": "Hodně vlákniny je ve slupce",
+      "mrkev": "Oranžová díky beta-karotenu",
+      "rajce": "Červené díky lykopenu",
+      "brokolice": "Jíš vlastně poupata",
+      "listy": "Hodně vitaminu K",
+      "vejce": "Asi 6 g bílkovin",
+      "syr": "Hodně vápníku"
+    },
+    "vic": {
+      "citron": "Citron má hodně vitaminu C. Vitamin C ale nemá rád teplo – nejvíc ho zůstane v syrovém ovoci.",
+      "jahoda": "Jahoda má na povrchu kolem 200 semínek. A vitaminu C má na 100 gramů dokonce víc než citron!",
+      "banan": "Banán má hodně draslíku. A pro botaniky je to vlastně bobule!",
+      "jablko": "Jablko se slupkou má skoro dvakrát víc vlákniny než oloupané. Stačí ho umýt.",
+      "mrkev": "Oranžovou barvu mrkvi dává beta-karoten. Tělo si z něj vyrobí vitamin A – a líp ho využije s kapkou oleje.",
+      "rajce": "Červenou barvu rajčeti dává lykopen. Z vařených rajčat, třeba v omáčce, ho tělo získá víc než ze syrových.",
+      "brokolice": "Růžičky brokolice jsou nerozkvetlá poupata. Kdyby rostla dál, rozkvetla by drobnými žlutými kvítky.",
+      "listy": "Listová zelenina jako špenát, rukola nebo kapusta má hodně vitaminu K.",
+      "vejce": "Jedno vejce má asi 6 g bílkovin. A nejsou jen v bílku – část je i ve žloutku.",
+      "syr": "Tvrdé sýry jako eidam nebo parmazán mají na 100 gramů mnohonásobně víc vápníku než mléko."
+    },
+    "konecHotovo": "Všechno nalezeno!",
+    "konecCas": "Čas vypršel!",
+    "konecSouhrn": "Body: {body} · Tahy: {tahy}",
+    "tipy": {
+      "cas": "Tip: otáčej karty popořadě po řádcích – líp si zapamatuješ, kde co leží."
+    },
+    "navod": {
+      "nadpis": "Jak na Aha!",
+      "kroky": [
+        "Ťukni na dvě karty. Dvojici tvoří obrázek a pravdivá informace o něm.",
+        "Když k sobě patří, zůstanou otočené a dozvíš se o surovině něco víc.",
+        "Když ne, zase se zakryjí. Zapamatuj si, kde co leží!",
+        "Čekají tě tři chody, každý s víc kartami. Za každý hotový chod dostaneš hvězdu."
+      ],
+      "krokyKlavesy": [
+        "Klikni na dvě karty (nebo je vyber šipkami a Enterem). Dvojici tvoří obrázek a pravdivá informace o něm.",
+        "Když k sobě patří, zůstanou otočené a dozvíš se o surovině něco víc.",
+        "Když ne, zase se zakryjí. Zapamatuj si, kde co leží!",
+        "Čekají tě tři chody, každý s víc kartami. Za každý hotový chod dostaneš hvězdu."
+      ],
+      "zacit": "Jdu na to!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První chod hotový!", "Dva chody hotové – skvělé!", "Aha! Mistr paměti!"],
     "znovu": "Znovu",
     "menu": "Menu"
   }

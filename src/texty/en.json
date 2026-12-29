@@ -20,7 +20,12 @@
       "hrnec": "Plop!",
       "housenka": "Yum!",
       "trh": "Ka-ching!",
-      "chnap": "Snap!"
+      "chnap": "Snap!",
+      "aha": "Aha!",
+      "krup": "Crunch!",
+      "fakt": "Really?!",
+      "sust": "Rustle!",
+      "halo": "Yoo-hoo!"
     },
     "stitekHraj": "PLAY!",
     "stitekBrzy": "SOON",
@@ -269,6 +274,107 @@
       "otevrit": "?"
     },
     "konecHvezdy": ["Try again, you'll get it next time!", "First course eaten!", "Two courses eaten – great!", "Snack master!"],
+    "znovu": "Again",
+    "menu": "Menu"
+  },
+  "aha": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "napoveda": "Match each picture with the card that tells the truth about it!",
+    "start": "Tap two cards and find a pair!",
+    "startKlavesy": "Click two cards – or pick them with the arrows and Enter.",
+    "nakouknuti": "REMEMBER THEM!",
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "AHA, DONE!",
+      "nazvy": {
+        "ovoce": "Fruit",
+        "salat": "Into the salad",
+        "mix": "Big mix"
+      },
+      "popisy": {
+        "ovoce": "At the start you can take a quick peek at the cards.",
+        "salat": "More cards – and no peeking this time!",
+        "mix": "Everything together! And Tečka sometimes swaps two hidden cards – keep an eye on them."
+      },
+      "start": {
+        "ovoce": "Remember where everything is!",
+        "salat": "Let's see what you remember!",
+        "mix": "Hehe, I'm going to shuffle!"
+      }
+    },
+    "citoslovce": ["AHA!", "PAIR!", "YES!", "BINGO!"],
+    "spravne": ["Exactly!", "These two go together!", "Brilliant!"],
+    "vedle": ["These don't go together.", "Missed! Try another.", "Close! Remember them."],
+    "zamichano": "Hehe, I swapped two cards!",
+    "zamichanoNapis": "SHUFFLED!",
+    "kombo": "COMBO ×{kombo}!",
+    "informace": {
+      "nadpis": "AHA!",
+      "pokracovat": "Got it!"
+    },
+    "suroviny": {
+      "citron": "Lemon",
+      "jahoda": "Strawberry",
+      "banan": "Banana",
+      "jablko": "Apple",
+      "mrkev": "Carrot",
+      "rajce": "Tomato",
+      "brokolice": "Broccoli",
+      "listy": "Leafy greens",
+      "vejce": "Egg",
+      "syr": "Cheese"
+    },
+    "karty": {
+      "citron": "Lots of vitamin C",
+      "jahoda": "About 200 seeds on the outside",
+      "banan": "Lots of potassium",
+      "jablko": "Lots of fibre in the peel",
+      "mrkev": "Orange thanks to beta-carotene",
+      "rajce": "Red thanks to lycopene",
+      "brokolice": "You're eating flower buds",
+      "listy": "Lots of vitamin K",
+      "vejce": "About 6 g of protein",
+      "syr": "Lots of calcium"
+    },
+    "vic": {
+      "citron": "Lemons have lots of vitamin C. But vitamin C doesn't like heat – raw fruit keeps the most.",
+      "jahoda": "A strawberry has about 200 seeds on its skin. And per 100 grams it has even more vitamin C than a lemon!",
+      "banan": "Bananas have lots of potassium. And to a botanist, a banana is actually a berry!",
+      "jablko": "An apple with its peel has almost twice as much fibre as a peeled one. Just give it a wash.",
+      "mrkev": "Beta-carotene makes carrots orange. Your body turns it into vitamin A – and uses it better with a drop of oil.",
+      "rajce": "Lycopene makes tomatoes red. Your body gets more of it from cooked tomatoes, like in a sauce, than from raw ones.",
+      "brokolice": "Broccoli florets are unopened flower buds. Left to grow, they would bloom into tiny yellow flowers.",
+      "listy": "Leafy greens like spinach, rocket or kale have lots of vitamin K.",
+      "vejce": "One egg has about 6 g of protein – and it's not only in the white, the yolk has some too.",
+      "syr": "Hard cheeses like Edam or Parmesan have many times more calcium per 100 grams than milk."
+    },
+    "konecHotovo": "All found!",
+    "konecCas": "Time's up!",
+    "konecSouhrn": "Points: {body} · Turns: {tahy}",
+    "tipy": {
+      "cas": "Tip: turn the cards over row by row – it's easier to remember where everything is."
+    },
+    "navod": {
+      "nadpis": "How to play Aha!",
+      "kroky": [
+        "Tap two cards. A pair is a picture and a true fact about it.",
+        "If they match, they stay face up and you learn something new.",
+        "If not, they turn back over. Remember where everything is!",
+        "Three courses, each with more cards. Every finished course earns a star."
+      ],
+      "krokyKlavesy": [
+        "Click two cards (or pick them with the arrows and Enter). A pair is a picture and a true fact about it.",
+        "If they match, they stay face up and you learn something new.",
+        "If not, they turn back over. Remember where everything is!",
+        "Three courses, each with more cards. Every finished course earns a star."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "First course done!", "Two courses done – great!", "Aha! Memory master!"],
     "znovu": "Again",
     "menu": "Menu"
   }
