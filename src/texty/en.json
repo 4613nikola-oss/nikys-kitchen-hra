@@ -377,5 +377,84 @@
     "konecHvezdy": ["Try again, you'll get it next time!", "First course done!", "Two courses done – great!", "Aha! Memory master!"],
     "znovu": "Again",
     "menu": "Menu"
+  },
+  "cink": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "seznamy": {
+      "nakup": "SHOPPING LIST",
+      "sezona": "SUMMER SHOPPING",
+      "smena": "SWAP FOR YOUR HARVEST"
+    },
+    "penezenka": "In your purse:",
+    "uroda": "To swap:",
+    "farma": "FROM A FARM",
+    "dovoz": "IMPORTED",
+    "start": "Tap a stall and buy what's on the list!",
+    "startKlavesy": "Click a stall – or press 1, 2, 3 (or the left, down, right arrows).",
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "KA-CHING, ALL BOUGHT!",
+      "nazvy": {
+        "nakup": "Shopping",
+        "sezona": "Summer market",
+        "smena": "Swap"
+      },
+      "popisy": {
+        "nakup": "Buy what's on the list. Anything else is money down the drain!",
+        "sezona": "The same goods come from a farm for 1 coin or imported for 3. You have just enough money – buy seasonal!",
+        "smena": "No money this time, but you have carrots and tomatoes from your garden. Swap them for what's on the list!"
+      },
+      "start": {
+        "nakup": "Let's go shopping!",
+        "sezona": "Look for farm goods!",
+        "smena": "Harvest for goods – let's swap!"
+      }
+    },
+    "citoslovce": ["KA-CHING!", "CLINK!", "BUY!", "YES!"],
+    "spravne": ["Got it!", "Into the basket!", "Brilliant!"],
+    "nepatri": "That's not on our list!",
+    "uzDost": "We have enough of that!",
+    "nemasNa": "We can't afford that…",
+    "farmaHlaska": "From a farm – and cheaper!",
+    "dovozHlaska": "Imports are pricey – look for the same from a farm!",
+    "kombo": "COMBO ×{kombo}!",
+    "konecHotovo": "All bought!",
+    "konecCas": "Time's up!",
+    "konecPenize": "Nothing left to pay with!",
+    "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "nepatri": "{n}×\u00a0not on the list",
+      "uzDost": "{n}×\u00a0bought too many"
+    },
+    "tipy": {
+      "nepatri": "Tip: check the list before you tap – don't buy what isn't on it.",
+      "uzDost": "Tip: when a number on the list turns green, you have enough.",
+      "dovoz": "Tip: at the summer market, wait for farm goods – 1 coin instead of 3.",
+      "cas": "Tip: the stalls change quickly – buy as soon as you spot something on the list."
+    },
+    "navod": {
+      "nadpis": "How to play Ka-ching!",
+      "kroky": [
+        "Tap a stall to buy what's on it. The price is on the tag.",
+        "Only buy what's on the shopping list – anything else is wasted money.",
+        "The stalls change quickly. If you run out of money, the shopping is over.",
+        "Three courses: shopping, the summer market and swapping your garden harvest."
+      ],
+      "krokyKlavesy": [
+        "Click a stall (or press 1, 2, 3 or the left, down, right arrows) to buy what's on it.",
+        "Only buy what's on the shopping list – anything else is wasted money.",
+        "The stalls change quickly. If you run out of money, the shopping is over.",
+        "Three courses: shopping, the summer market and swapping your garden harvest."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "First shop done!", "Two shops done – great!", "Ka-ching! Market master!"],
+    "znovu": "Again",
+    "menu": "Menu"
   }
 }

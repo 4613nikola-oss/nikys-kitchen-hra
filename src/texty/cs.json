@@ -377,5 +377,84 @@
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První chod hotový!", "Dva chody hotové – skvělé!", "Aha! Mistr paměti!"],
     "znovu": "Znovu",
     "menu": "Menu"
+  },
+  "cink": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "seznamy": {
+      "nakup": "NÁKUPNÍ SEZNAM",
+      "sezona": "LETNÍ NÁKUP",
+      "smena": "VYMĚŇ ZA ÚRODU"
+    },
+    "penezenka": "V peněžence:",
+    "uroda": "Na výměnu:",
+    "farma": "Z FARMY",
+    "dovoz": "DOVOZ",
+    "start": "Ťukni na stánek a kup, co je na seznamu!",
+    "startKlavesy": "Klikni na stánek – nebo zmáčkni 1, 2, 3 (nebo šipky vlevo, dolů, vpravo).",
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "CINK, NAKOUPENO!",
+      "nazvy": {
+        "nakup": "Nákup",
+        "sezona": "Letní trh",
+        "smena": "Směna"
+      },
+      "popisy": {
+        "nakup": "Kup, co je na seznamu. Co tam není, je vyhozená útrata!",
+        "sezona": "Stejné zboží je z farmy za 1 minci, nebo z dovozu za 3. Peněz je tak akorát – kupuj sezónně!",
+        "smena": "Peníze nemáš, ale máš mrkev a rajčata ze záhonku. Vyměň je za to, co je na seznamu!"
+      },
+      "start": {
+        "nakup": "Jdeme nakupovat!",
+        "sezona": "Hledej zboží z farmy!",
+        "smena": "Úroda za zboží – jdeme měnit!"
+      }
+    },
+    "citoslovce": ["CINK!", "BRNK!", "KUP!", "ŠUP!"],
+    "spravne": ["Mám to!", "Do košíku!", "Paráda!"],
+    "nepatri": "Tohle na seznamu nemáme!",
+    "uzDost": "Tohohle už máme dost!",
+    "nemasNa": "Na tohle nemáme…",
+    "farmaHlaska": "Z farmy – a levnější!",
+    "dovozHlaska": "Dovoz je drahý – hledej to samé z farmy!",
+    "kombo": "KOMBO ×{kombo}!",
+    "konecHotovo": "Všechno nakoupeno!",
+    "konecCas": "Čas vypršel!",
+    "konecPenize": "Není čím zaplatit!",
+    "konecSouhrn": "Body: {body} · Chyby: {chyby}",
+    "konecCoSePokazilo": "Co se pokazilo: {seznam}",
+    "druhyChyb": {
+      "nepatri": "{n}×\u00a0nebylo na seznamu",
+      "uzDost": "{n}×\u00a0koupeno navíc"
+    },
+    "tipy": {
+      "nepatri": "Tip: než ťukneš, mrkni na seznam – co tam není, nekupuj.",
+      "uzDost": "Tip: když číslo na seznamu zezelená, máš toho dost.",
+      "dovoz": "Tip: na letním trhu počkej na zboží z farmy – je za 1 minci místo 3.",
+      "cas": "Tip: zboží na stáncích se rychle mění – kupuj hned, jak uvidíš něco ze seznamu."
+    },
+    "navod": {
+      "nadpis": "Jak na Cink!",
+      "kroky": [
+        "Ťukni na stánek a koupíš, co na něm je. Cena je na cedulce.",
+        "Kupuj jen to, co je na nákupním seznamu – ostatní je vyhozená útrata.",
+        "Zboží se na stáncích rychle mění. Když ti dojdou peníze, nákup končí.",
+        "Čekají tě tři chody: nákup, letní trh a směna za úrodu ze záhonku."
+      ],
+      "krokyKlavesy": [
+        "Klikni na stánek (nebo zmáčkni 1, 2, 3 nebo šipky vlevo, dolů, vpravo) a koupíš, co na něm je.",
+        "Kupuj jen to, co je na nákupním seznamu – ostatní je vyhozená útrata.",
+        "Zboží se na stáncích rychle mění. Když ti dojdou peníze, nákup končí.",
+        "Čekají tě tři chody: nákup, letní trh a směna za úrodu ze záhonku."
+      ],
+      "zacit": "Jdu na to!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První nákup hotový!", "Dva nákupy hotové – skvělé!", "Cink! Mistr trhu!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
   }
 }
