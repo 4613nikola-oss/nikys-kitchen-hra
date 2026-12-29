@@ -36,7 +36,6 @@ const TECKA_KLID = klicTecky("ahoj", TECKA.velikost);
 const TECKA_RADOST = klicTecky("radost", TECKA.velikost);
 const TECKA_SLAVI = klicTecky("slavi", TECKA.velikost);
 const VELIKOST_NA_KARTE = 96;
-const TECKA_NA_KARTE = klicTecky("ahoj", VELIKOST_NA_KARTE);
 
 export class Uvod extends Phaser.Scene {
   private jazyk: Jazyk = nactiJazyk();
@@ -53,7 +52,6 @@ export class Uvod extends Phaser.Scene {
   /** Načte obrázky dřív, než se obrazovka ukáže */
   preload() {
     nactiTecku(this, ["ahoj", "radost", "slavi"], TECKA.velikost);
-    nactiTecku(this, ["ahoj"], VELIKOST_NA_KARTE);
     nactiPromeny(this, VELIKOST_NA_KARTE);
     nactiObrazkySurovin(this, 96);
   }
@@ -197,13 +195,14 @@ export class Uvod extends Phaser.Scene {
       { nazev: t.hry.halo, promena: "zvonek", odemcena: false, akce: zamceno },
     ] as const;
     karty.forEach((karta, i) => {
+      // na kartě je jen Tečka proměněná ve věc z té hry (přání Niky 2026-12-29)
       const sloupec = i % MENU.sloupce;
       const x = stred + (sloupec - (MENU.sloupce - 1) / 2) * MENU.rozestupX;
       const y = MENU.prvniRadaY + 4 * this.navic + Math.floor(i / MENU.sloupce) * MENU.rozestupY;
       const stitek = karta.odemcena ? t.stitekHraj : t.stitekBrzy;
       vytvorKartuHry(this, x, y, {
-        nazev: karta.nazev, odemcena: karta.odemcena, stitek, poradi: i,
-        promena: klicPromeny(karta.promena, VELIKOST_NA_KARTE), tecka: TECKA_NA_KARTE,
+        nazev: karta.nazev, odemcena: karta.odemcena, stitek,
+        promena: klicPromeny(karta.promena, VELIKOST_NA_KARTE),
       }, karta.akce);
     });
   }
