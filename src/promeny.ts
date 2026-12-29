@@ -3,7 +3,7 @@
 import * as Phaser from "phaser";
 
 export const PROMENY = [
-  "hrnec", "miska", "housenka", "zarovka", "mince", "talir", "lupa", "kvetinac", "zvonek",
+  "hrnec", "miska", "olizuje", "zarovka", "mince", "talir", "lupa", "kvetinac", "zvonek",
 ] as const;
 export type Promena = (typeof PROMENY)[number];
 

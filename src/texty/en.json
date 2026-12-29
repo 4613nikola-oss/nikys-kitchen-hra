@@ -391,8 +391,9 @@
     "uroda": "To swap:",
     "farma": "FROM A FARM",
     "dovoz": "IMPORTED",
-    "start": "Tap a stall and buy what's on the list!",
-    "startKlavesy": "Click a stall – or press 1, 2, 3 (or the left, down, right arrows).",
+    "cena": "PRICE",
+    "start": "The number on the tag is the price. Buy what's on the list – as cheaply as you can!",
+    "startKlavesy": "The number on the tag is the price. Buy what's on the list – as cheaply as you can! Click a stall or press 1, 2, 3.",
     "chody": {
       "nadpis": "COURSE {n}",
       "pokracovat": "Let's go!",
@@ -403,7 +404,7 @@
         "smena": "Swap"
       },
       "popisy": {
-        "nakup": "Buy what's on the list. Anything else is money down the drain!",
+        "nakup": "Buy what's on the list. The same thing can cost 1 or 2 coins – buy it cheaper, every coin you save means extra points!",
         "sezona": "The same goods come from a farm for 1 coin or imported for 3. You have just enough money – buy seasonal!",
         "smena": "No money this time, but you have carrots and tomatoes from your garden. Swap them for what's on the list!"
       },
@@ -419,6 +420,7 @@
     "uzDost": "We have enough of that!",
     "nemasNa": "We can't afford that…",
     "farmaHlaska": "From a farm – and cheaper!",
+    "draho": "That cost {cena}. Sometimes it's just {levne} – wait a moment!",
     "dovozHlaska": "Imports are pricey – look for the same from a farm!",
     "kombo": "COMBO ×{kombo}!",
     "konecHotovo": "All bought!",
@@ -434,19 +436,20 @@
       "nepatri": "Tip: check the list before you tap – don't buy what isn't on it.",
       "uzDost": "Tip: when a number on the list turns green, you have enough.",
       "dovoz": "Tip: at the summer market, wait for farm goods – 1 coin instead of 3.",
+      "draho": "Tip: the same thing can cost 1 or 2 coins – buy it cheaper and the coins you save add points.",
       "cas": "Tip: the stalls change quickly – buy as soon as you spot something on the list."
     },
     "navod": {
       "nadpis": "How to play Ka-ching!",
       "kroky": [
-        "Tap a stall to buy what's on it. The price is on the tag.",
-        "Only buy what's on the shopping list – anything else is wasted money.",
+        "Tap a stall to buy what's on it. The number on the tag is the price – that many coins leave your purse.",
+        "Only buy what's on the list, as cheaply as you can. Every coin you save means extra points.",
         "The stalls change quickly. If you run out of money, the shopping is over.",
         "Three courses: shopping, the summer market and swapping your garden harvest."
       ],
       "krokyKlavesy": [
-        "Click a stall (or press 1, 2, 3 or the left, down, right arrows) to buy what's on it.",
-        "Only buy what's on the shopping list – anything else is wasted money.",
+        "Click a stall (or press 1, 2, 3 or the left, down, right arrows) to buy what's on it. The number on the tag is its price in coins.",
+        "Only buy what's on the list, as cheaply as you can. Every coin you save means extra points.",
         "The stalls change quickly. If you run out of money, the shopping is over.",
         "Three courses: shopping, the summer market and swapping your garden harvest."
       ],

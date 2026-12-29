@@ -391,8 +391,9 @@
     "uroda": "Na výměnu:",
     "farma": "Z FARMY",
     "dovoz": "DOVOZ",
-    "start": "Ťukni na stánek a kup, co je na seznamu!",
-    "startKlavesy": "Klikni na stánek – nebo zmáčkni 1, 2, 3 (nebo šipky vlevo, dolů, vpravo).",
+    "cena": "CENA",
+    "start": "Číslo na cedulce je cena. Kup, co je na seznamu – co nejlevněji!",
+    "startKlavesy": "Číslo na cedulce je cena. Kup, co je na seznamu – co nejlevněji! Klikni na stánek, nebo zmáčkni 1, 2, 3.",
     "chody": {
       "nadpis": "{n}. CHOD",
       "pokracovat": "Jedeme!",
@@ -403,7 +404,7 @@
         "smena": "Směna"
       },
       "popisy": {
-        "nakup": "Kup, co je na seznamu. Co tam není, je vyhozená útrata!",
+        "nakup": "Kup, co je na seznamu. Stejná věc bývá za 1 i za 2 mince – kupuj levněji, ušetřené mince jsou body navíc!",
         "sezona": "Stejné zboží je z farmy za 1 minci, nebo z dovozu za 3. Peněz je tak akorát – kupuj sezónně!",
         "smena": "Peníze nemáš, ale máš mrkev a rajčata ze záhonku. Vyměň je za to, co je na seznamu!"
       },
@@ -419,6 +420,7 @@
     "uzDost": "Tohohle už máme dost!",
     "nemasNa": "Na tohle nemáme…",
     "farmaHlaska": "Z farmy – a levnější!",
+    "draho": "To bylo za {cena}. Někdy to bývá i za {levne} – stačí chvilku počkat!",
     "dovozHlaska": "Dovoz je drahý – hledej to samé z farmy!",
     "kombo": "KOMBO ×{kombo}!",
     "konecHotovo": "Všechno nakoupeno!",
@@ -434,19 +436,20 @@
       "nepatri": "Tip: než ťukneš, mrkni na seznam – co tam není, nekupuj.",
       "uzDost": "Tip: když číslo na seznamu zezelená, máš toho dost.",
       "dovoz": "Tip: na letním trhu počkej na zboží z farmy – je za 1 minci místo 3.",
+      "draho": "Tip: stejná věc bývá za 1 i za 2 mince – kupuj levněji a ušetřené mince ti přidají body.",
       "cas": "Tip: zboží na stáncích se rychle mění – kupuj hned, jak uvidíš něco ze seznamu."
     },
     "navod": {
       "nadpis": "Jak na Cink!",
       "kroky": [
-        "Ťukni na stánek a koupíš, co na něm je. Cena je na cedulce.",
-        "Kupuj jen to, co je na nákupním seznamu – ostatní je vyhozená útrata.",
+        "Ťukni na stánek a koupíš, co na něm je. Číslo na cedulce je cena – tolik mincí ti ubyde z peněženky.",
+        "Kupuj jen to, co je na seznamu, a co nejlevněji. Každá ušetřená mince jsou body navíc.",
         "Zboží se na stáncích rychle mění. Když ti dojdou peníze, nákup končí.",
         "Čekají tě tři chody: nákup, letní trh a směna za úrodu ze záhonku."
       ],
       "krokyKlavesy": [
-        "Klikni na stánek (nebo zmáčkni 1, 2, 3 nebo šipky vlevo, dolů, vpravo) a koupíš, co na něm je.",
-        "Kupuj jen to, co je na nákupním seznamu – ostatní je vyhozená útrata.",
+        "Klikni na stánek (nebo zmáčkni 1, 2, 3 či šipky vlevo, dolů, vpravo) a koupíš, co na něm je. Číslo na cedulce je cena v mincích.",
+        "Kupuj jen to, co je na seznamu, a co nejlevněji. Každá ušetřená mince jsou body navíc.",
         "Zboží se na stáncích rychle mění. Když ti dojdou peníze, nákup končí.",
         "Čekají tě tři chody: nákup, letní trh a směna za úrodu ze záhonku."
       ],

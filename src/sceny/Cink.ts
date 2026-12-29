@@ -25,7 +25,7 @@ const PENEZENKA_Y = 252;
 const DLAZBA_Y = 285;                                  // horní hrana dlážděného náměstí
 const STANEK = { y: 535, sirka: 206, rozestup: 228, markyzaY: -165, markyzaVyska: 56, pruhy: 6, pultY: 70, pultVyska: 56 };
 const ZBOZI = { y: -22, meritko: 1.1 };                // poloha zboží na stánku (od středu stánku)
-const CEDULKA = { y: 70, sirka: 112, vyska: 42 };
+const CEDULKA = { y: 72, sirka: 112, vyska: 58, popisekY: -17, cenaY: 9 };   // cedulka s nápisem CENA a cenou
 const PUVOD_Y = -96;                                   // štítek Z FARMY / DOVOZ
 const ODPOCET = { y: 124, sirka: 160, vyska: 12 };     // ubývající čas zboží
 const KOSIK = { x: 600, y: 850, sirka: 150, hloubka: 64 };
@@ -71,6 +71,8 @@ export class Cink extends Phaser.Scene {
   private zbyvaSekund = 0;
   private farmaUkazana = false;
   private dovozUkazan = false;
+  private drahoUkazano = false;
+  private drazsichNakupu = 0;     // kolikrát hráč koupil za vyšší cenu, i když to bývá levněji
 
   private tecka!: Phaser.GameObjects.Image;
   private bublina?: Phaser.GameObjects.Container;
@@ -95,6 +97,8 @@ export class Cink extends Phaser.Scene {
     this.bezi = false;
     this.farmaUkazana = false;
     this.dovozUkazan = false;
+    this.drahoUkazano = false;
+    this.drazsichNakupu = 0;
     this.zacniCasChodu();
 
     vycentrujKameru(this, "nahore");
@@ -217,13 +221,16 @@ export class Cink extends Phaser.Scene {
       fontFamily: PISMA.komiks, fontSize: "22px", color: BARVY_TEXTU.bila, padding: { x: 8, y: 2 },
     }).setOrigin(0.5).setAngle(-5).setVisible(false);
 
-    const cenaIkona = this.add.image(-22, 0, klicIkony("mince", VELIKOST_IKONY));
-    const cenaText = this.add.text(4, 0, "", {
-      fontFamily: PISMA.komiks, fontSize: "32px", color: BARVY_TEXTU.inkoust,
+    const cenaIkona = this.add.image(-22, CEDULKA.cenaY, klicIkony("mince", VELIKOST_IKONY)).setScale(0.8);
+    const cenaText = this.add.text(4, CEDULKA.cenaY, "", {
+      fontFamily: PISMA.komiks, fontSize: "30px", color: BARVY_TEXTU.inkoust,
     }).setOrigin(0, 0.5);
+    const popisek = this.add.text(0, CEDULKA.popisekY, this.t.cena, {
+      fontFamily: PISMA.text, fontStyle: "800", fontSize: "14px", color: BARVY_TEXTU.tlumeny,
+    }).setOrigin(0.5);
     const cedulka = this.add.container(0, CEDULKA.y, [
       this.add.rectangle(0, 0, CEDULKA.sirka, CEDULKA.vyska, BARVY.bila).setRounded(10).setStrokeStyle(3, BARVY.inkoust),
-      cenaIkona, cenaText,
+      popisek, cenaIkona, cenaText,
     ]).setVisible(false);
 
     const odpocetPozadi = this.add.rectangle(0, ODPOCET.y, ODPOCET.sirka, ODPOCET.vyska, BARVY.bila).setStrokeStyle(3, BARVY.inkoust);
@@ -266,7 +273,7 @@ export class Cink extends Phaser.Scene {
     stanek.zbozi.setTexture(klicSuroviny(nabidka.surovina)).setVisible(true);
     stanek.cenaText.setText(String(nabidka.cena));
     stanek.cenaIkona.setTexture(nabidka.platidlo === "mince" ? klicIkony("mince", VELIKOST_IKONY) : klicSuroviny(nabidka.platidlo))
-      .setScale(nabidka.platidlo === "mince" ? 1 : 0.4);
+      .setScale(nabidka.platidlo === "mince" ? 0.8 : 0.36);
     stanek.cedulka.setVisible(true);
     this.ukazPuvod(stanek, nabidka);
     if (!chceOmezitPohyb()) {
@@ -328,6 +335,7 @@ export class Cink extends Phaser.Scene {
       return;
     }
 
+    this.ukazPlatbu(nabidka!, x, STANEK.y + CEDULKA.y);
     this.poslatDoKosiku(nabidka!.surovina, x, y, vysledek === "spravne");
     this.ukazZbozi(index);
     this.obnovPenezenku();
@@ -336,6 +344,22 @@ export class Cink extends Phaser.Scene {
     this.obnovListu();
     if (this.kolo.hotovo) this.dokonciChod();
     else if (this.kolo.prohra) this.skonci();
+  }
+
+  /** Z cedulky vyletí „−2 (mince)“ k peněžence a ta cinkne – je vidět, kolik peněz ubylo */
+  private ukazPlatbu(nabidka: Nabidka, x: number, y: number) {
+    const ikona = this.ikonaPlatidla(nabidka.platidlo).setScale(nabidka.platidlo === "mince" ? 0.8 : 0.36).setPosition(24, 0);
+    const castka = this.add.text(-6, 0, `−${nabidka.cena}`, {
+      fontFamily: PISMA.komiks, fontSize: "34px", color: BARVY_TEXTU.terakota, stroke: BARVY_TEXTU.bila, strokeThickness: 6,
+    }).setOrigin(1, 0.5);
+    const platba = this.add.container(x, y, [castka, ikona]).setDepth(6);
+    this.tweens.add({
+      targets: platba, x: STRED.x, y: PENEZENKA_Y, alpha: 0.2, duration: chceOmezitPohyb() ? 1 : 520, ease: "Quad.in",
+      onComplete: () => {
+        platba.destroy();
+        if (!chceOmezitPohyb()) this.tweens.add({ targets: this.penezenka, scale: { from: 1.15, to: 1 }, duration: 200, ease: "Back.out" });
+      },
+    });
   }
 
   /** Koupené zboží přeletí do košíku; zbytečné zmizí s „pufnutím“ */
@@ -366,7 +390,12 @@ export class Cink extends Phaser.Scene {
     if (this.kolo.kombo >= HODNOTY.komboOd) {
       ukazVelkyNapis(this, STRED.y + 120, doplnText(this.t.kombo, { kombo: this.kolo.kombo }));
     }
-    if (nabidka.puvod === "dovoz" && !this.dovozUkazan) {
+    const drazsi = nabidka.puvod === "trh" && nabidka.cena > HODNOTY.cena.od;
+    if (drazsi) this.drazsichNakupu++;
+    if (drazsi && !this.drahoUkazano) {
+      this.drahoUkazano = true;      // poprvé koupeno dráž → připomenout, že to bývá i levněji
+      this.rekni(doplnText(this.t.draho, { cena: nabidka.cena, levne: HODNOTY.cena.od }), "ahoj");
+    } else if (nabidka.puvod === "dovoz" && !this.dovozUkazan) {
       this.dovozUkazan = true;
       this.rekni(this.t.dovozHlaska, "jejda");
     } else if (Math.random() < 0.3) {
@@ -466,6 +495,7 @@ export class Cink extends Phaser.Scene {
     const chyba = this.kolo.nejcastejsiChyba();
     if (chyba) return this.t.tipy[chyba];
     if (this.kolo.dovozu > 1) return this.t.tipy.dovoz;
+    if (this.drazsichNakupu > 2) return this.t.tipy.draho;
     return this.kolo.vsechnoHotovo ? "" : this.t.tipy.cas;
   }
 
