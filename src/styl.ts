@@ -12,6 +12,7 @@ export const BARVY = {
   ruzova: 0xf3d0c8,     // komiksová růžová
   mata: 0xd3e3c9,       // komiksová mátová
   drevo: 0xe6c08f,      // kuchyňská linka
+  vanilka: 0xf6e3b0,    // světle žlutá (příloha na talíři v Křup!)
   bila: 0xffffff,
 } as const;
 

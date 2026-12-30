@@ -7,11 +7,15 @@
 // Je tu jen logika, žádné kreslení – proto se dá otestovat (testy/aha-pravidla.test.ts).
 import type { Surovina } from "../suroviny";   // jen typ – suroviny.ts načítá Phaser, který testy nemají
 
+/** Suroviny, ke kterým má Aha! fakta (v textech aha.karty a aha.vic) */
+export type SurovinaAha = Extract<Surovina,
+  "citron" | "jahoda" | "banan" | "jablko" | "mrkev" | "rajce" | "brokolice" | "listy" | "vejce" | "syr">;
+
 /** Jeden chod hry */
 export interface Chod {
   nazev: "ovoce" | "salat" | "mix";
   /** Z kterých surovin se vyberou dvojice */
-  suroviny: readonly Surovina[];
+  suroviny: readonly SurovinaAha[];
   pocetDvojic: number;
   delka: number;                 // s
   /** Jak dlouho jsou na začátku všechny karty vidět (0 = vůbec) */
@@ -66,7 +70,7 @@ export type StavKarty = "rubem" | "licem" | "nalezena";
 
 export interface Karta {
   id: number;
-  surovina: Surovina;
+  surovina: SurovinaAha;
   druh: DruhKarty;
   stav: StavKarty;
 }
@@ -92,7 +96,7 @@ export class KoloAha {
   /** Indexy karet, které jsou právě otočené a ještě nenalezené (nejvýš dvě) */
   private otocene: number[] = [];
   /** Suroviny, jejichž informaci už hráč v tomhle kole viděl celou */
-  private readonly poznane = new Set<Surovina>();
+  private readonly poznane = new Set<SurovinaAha>();
   body = 0;
   kombo = 0;
   /** Kolikrát hráč otočil dvojici karet (do souhrnu na konci) */

@@ -459,5 +459,96 @@
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "První nákup hotový!", "Dva nákupy hotové – skvělé!", "Cink! Mistr trhu!"],
     "znovu": "Znovu",
     "menu": "Menu"
+  },
+  "krup": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "talir": "TALÍŘ {n}/{z}",
+    "casti": {
+      "zelenina": "ZELENINA\nA OVOCE",
+      "bilkovina": "BÍLKOVINY",
+      "priloha": "PŘÍLOHA"
+    },
+    "castiVeVete": {
+      "zelenina": "zelenina a ovoce",
+      "bilkovina": "bílkoviny",
+      "priloha": "příloha"
+    },
+    "jidla": {
+      "rajce": "Rajče", "mrkev": "Mrkev", "brokolice": "Brokolice", "listy": "Salát", "jablko": "Jablko",
+      "banan": "Banán", "jahoda": "Jahoda", "citron": "Citron", "vejce": "Vejce", "syr": "Sýr", "kure": "Kuře",
+      "ryba": "Ryba", "fazole": "Fazole", "chleba": "Chleba", "ryze": "Rýže", "brambora": "Brambora", "testoviny": "Těstoviny"
+    },
+    "odlozit": "Odložit",
+    "start": "Ťukni na část talíře, kam to jídlo patří!",
+    "startKlavesy": "Klikni na část talíře – nebo zmáčkni 1, 2, 3. Odložit je 4.",
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "KŘUP, VŠECHNO NA STOLE!",
+      "srdicko": "Za hotový chod máš srdíčko zpátky!",
+      "nazvy": {
+        "obed": "Oběd",
+        "sport": "Talíř pro sportovce",
+        "vecere": "Rychlá večeře"
+      },
+      "popisy": {
+        "obed": "Půlka talíře zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha. Slož tři talíře!",
+        "sport": "Velký hlad po tréninku: stejný poměr, ale dvakrát víc kousků.",
+        "vecere": "Rychle, ať je večeře na stole! Kousky se střídají svižně a občas přijde zlatý."
+      },
+      "start": {
+        "obed": "Jdeme na oběd!",
+        "sport": "Velký talíř – stejný poměr!",
+        "vecere": "Rychlovka – hlídej zlaté kousky!"
+      }
+    },
+    "citoslovce": ["KŘUP!", "ŠUP!", "HOP!", "MŇAM!"],
+    "zlate": "ZLATÉ!",
+    "spravne": ["Přesně tam!", "Paráda!", "To se povedlo!"],
+    "spatnaCast": "Jinam! {jidlo} = {cast}.",
+    "plno": "Tahle část už je plná – příště to odlož!",
+    "skoda": "Škoda, na talíři pro to bylo místo!",
+    "propadlo": "Uteklo to! Na talíři pro to bylo místo.",
+    "odlozeno": "Správně, to už se nevejde!",
+    "talirHotovy": "KŘUP! TALÍŘ HOTOVÝ!",
+    "kombo": "KOMBO ×{kombo}!",
+    "konecHotovo": "Všechny talíře hotové!",
+    "konecCas": "Čas vypršel!",
+    "konecZivoty": "Došla srdíčka!",
+    "konecSouhrn": "Body: {body} · Chyby: {chyby}",
+    "konecCoSePokazilo": "Co se pokazilo: {seznam}",
+    "druhyChyb": {
+      "spatnaCast": "{n}×\u00a0na špatnou část",
+      "plno": "{n}×\u00a0na plnou část",
+      "pustene": "{n}×\u00a0uteklo, co chybělo"
+    },
+    "tipy": {
+      "spatnaCast": "Tip: maso, ryba, vejce, sýr a fazole jsou bílkoviny; chleba, rýže, brambory a těstoviny příloha.",
+      "plno": "Tip: když je část talíře plná, kousek odlož – na talíř už nepatří.",
+      "pustene": "Tip: kousek na prkénku dlouho nečeká – polož ho hned, jak víš kam.",
+      "cas": "Tip: nemusíš čekat, až kousek doběhne – ťukni hned, jak víš, kam patří."
+    },
+    "navod": {
+      "nadpis": "Jak na Křup!",
+      "kroky": [
+        "Na prkénku se objeví jídlo. Ťukni na část talíře, kam patří.",
+        "Půlka talíře je zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha.",
+        "Když je část plná, ťukni na Odložit. Špatná část nebo plná část stojí srdíčko.",
+        "Čekají tě tři chody: oběd, talíř pro sportovce a rychlá večeře."
+      ],
+      "krokyKlavesy": [
+        "Na prkénku se objeví jídlo. Klikni na část talíře, kam patří – nebo zmáčkni 1, 2, 3.",
+        "Půlka talíře je zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha.",
+        "Když je část plná, klikni na Odložit (nebo 4). Špatná nebo plná část stojí srdíčko.",
+        "Čekají tě tři chody: oběd, talíř pro sportovce a rychlá večeře."
+      ],
+      "zacit": "Jdu na to!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Oběd je na stole!", "Dva chody – skvělé!", "Křup! Mistr talíře!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
   }
 }

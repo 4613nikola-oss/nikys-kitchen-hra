@@ -189,7 +189,7 @@ export class Uvod extends Phaser.Scene {
       { nazev: t.hry.housenka, promena: "olizuje", odemcena: true, akce: () => this.scene.start("Housenka") },
       { nazev: t.hry.aha, promena: "zarovka", odemcena: true, akce: () => this.scene.start("Aha") },
       { nazev: t.hry.trh, promena: "mince", odemcena: true, akce: () => this.scene.start("Cink") },
-      { nazev: t.hry.krup, promena: "talir", odemcena: false, akce: zamceno },
+      { nazev: t.hry.krup, promena: "talir", odemcena: true, akce: () => this.scene.start("Krup") },
       { nazev: t.hry.fakt, promena: "lupa", odemcena: false, akce: zamceno },
       { nazev: t.hry.sust, promena: "kvetinac", odemcena: false, akce: zamceno },
       { nazev: t.hry.halo, promena: "zvonek", odemcena: false, akce: zamceno },

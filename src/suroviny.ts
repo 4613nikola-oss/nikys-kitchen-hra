@@ -4,6 +4,8 @@ import * as Phaser from "phaser";
 
 export const SUROVINY = [
   "rajce", "mrkev", "jablko", "brokolice", "citron", "vejce", "banan", "listy", "jahoda", "syr",
+  // přílohy a další bílkoviny (zatím jen pro Křup!)
+  "chleba", "ryze", "brambora", "testoviny", "kure", "ryba", "fazole",
 ] as const;
 
 export type Surovina = (typeof SUROVINY)[number];

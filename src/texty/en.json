@@ -459,5 +459,96 @@
     "konecHvezdy": ["Try again, you'll get it next time!", "First shop done!", "Two shops done – great!", "Ka-ching! Market master!"],
     "znovu": "Again",
     "menu": "Menu"
+  },
+  "krup": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "talir": "PLATE {n}/{z}",
+    "casti": {
+      "zelenina": "VEGGIES\nAND FRUIT",
+      "bilkovina": "PROTEIN",
+      "priloha": "CARBS"
+    },
+    "castiVeVete": {
+      "zelenina": "veggies and fruit",
+      "bilkovina": "protein",
+      "priloha": "carbs"
+    },
+    "jidla": {
+      "rajce": "Tomato", "mrkev": "Carrot", "brokolice": "Broccoli", "listy": "Lettuce", "jablko": "Apple",
+      "banan": "Banana", "jahoda": "Strawberry", "citron": "Lemon", "vejce": "Egg", "syr": "Cheese", "kure": "Chicken",
+      "ryba": "Fish", "fazole": "Beans", "chleba": "Bread", "ryze": "Rice", "brambora": "Potato", "testoviny": "Pasta"
+    },
+    "odlozit": "Set aside",
+    "start": "Tap the part of the plate where the food belongs!",
+    "startKlavesy": "Click a part of the plate – or press 1, 2, 3. Set aside is 4.",
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "CRUNCH, DINNER'S SERVED!",
+      "srdicko": "Course done – you get a heart back!",
+      "nazvy": {
+        "obed": "Lunch",
+        "sport": "Athlete's plate",
+        "vecere": "Quick dinner"
+      },
+      "popisy": {
+        "obed": "Half the plate veggies and fruit, a quarter protein, a quarter carbs. Make three plates!",
+        "sport": "Hungry after training: the same balance, but twice as many pieces.",
+        "vecere": "Quick, get dinner on the table! Food comes fast and sometimes it's golden."
+      },
+      "start": {
+        "obed": "Lunch time!",
+        "sport": "Big plate – same balance!",
+        "vecere": "Quick one – watch for golden pieces!"
+      }
+    },
+    "citoslovce": ["CRUNCH!", "SWISH!", "HOP!", "YUM!"],
+    "zlate": "GOLDEN!",
+    "spravne": ["Right there!", "Brilliant!", "Nicely done!"],
+    "spatnaCast": "Elsewhere! {jidlo} = {cast}.",
+    "plno": "That part is already full – set it aside next time!",
+    "skoda": "Shame, there was room on the plate for that!",
+    "propadlo": "It got away! There was room on the plate for it.",
+    "odlozeno": "Right, that won't fit any more!",
+    "talirHotovy": "CRUNCH! PLATE DONE!",
+    "kombo": "COMBO ×{kombo}!",
+    "konecHotovo": "All plates done!",
+    "konecCas": "Time's up!",
+    "konecZivoty": "Out of hearts!",
+    "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "spatnaCast": "{n}×\u00a0wrong part",
+      "plno": "{n}×\u00a0onto a full part",
+      "pustene": "{n}×\u00a0let a needed piece go"
+    },
+    "tipy": {
+      "spatnaCast": "Tip: meat, fish, eggs, cheese and beans are protein; bread, rice, potatoes and pasta are carbs.",
+      "plno": "Tip: when a part of the plate is full, set the piece aside – it doesn't belong on the plate.",
+      "pustene": "Tip: food doesn't wait long on the board – place it as soon as you know where.",
+      "cas": "Tip: no need to wait – tap as soon as you know where it goes."
+    },
+    "navod": {
+      "nadpis": "How to play Crunch!",
+      "kroky": [
+        "Food appears on the board. Tap the part of the plate where it belongs.",
+        "Half the plate is veggies and fruit, a quarter protein, a quarter carbs.",
+        "When a part is full, tap Set aside. A wrong or full part costs a heart.",
+        "Three courses: lunch, an athlete's plate and a quick dinner."
+      ],
+      "krokyKlavesy": [
+        "Food appears on the board. Click the part of the plate where it belongs – or press 1, 2, 3.",
+        "Half the plate is veggies and fruit, a quarter protein, a quarter carbs.",
+        "When a part is full, click Set aside (or 4). A wrong or full part costs a heart.",
+        "Three courses: lunch, an athlete's plate and a quick dinner."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "Lunch is served!", "Two courses – great!", "Crunch! Plate master!"],
+    "znovu": "Again",
+    "menu": "Menu"
   }
 }
