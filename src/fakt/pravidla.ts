@@ -103,6 +103,8 @@ export class KoloFakt {
   private balicek: Vyrok[] = [];
   private readonly nahoda: () => number;
   karta: Vyrok | null = null;
+  /** poslední ukázaná karta (zůstává i po odpovědi) – ať nepřijde dvakrát po sobě */
+  private posledni: IdVyroku | null = null;
   /** kolik ms má aktuální karta ještě čas (jen v bleskovce) */
   zbyvaNaKartu = 0;
   spravne = 0;
@@ -131,8 +133,11 @@ export class KoloFakt {
 
   /** Vezme další kartu z balíčku (když dojde, zamíchá se znovu celý chod) */
   dalsiKarta(): Vyrok {
-    if (this.balicek.length === 0) this.balicek = this.zamichany(this.karta?.id);
+    if (this.balicek.length === 0) this.balicek = this.zamichany(this.posledni ?? undefined);
+    // vrácená špatná karta může v balíčku ležet hned na začátku – pak ji posuneme o jednu dál
+    if (this.balicek.length > 1 && this.balicek[0].id === this.posledni) this.balicek.splice(1, 0, this.balicek.shift()!);
     this.karta = this.balicek.shift()!;
+    this.posledni = this.karta.id;
     this.zbyvaNaKartu = this.chod.casNaKartu ?? 0;
     return this.karta;
   }
@@ -193,6 +198,7 @@ export class KoloFakt {
     this.spravne = 0;
     this.kombo = 0;
     this.karta = null;
+    this.posledni = null;
     this.balicek = this.zamichany();
   }
 
