@@ -742,5 +742,92 @@
     "konecHvezdy": ["Try again, you'll get it next time!", "Spring done!", "Summer too – great!", "Rustle! Garden master!"],
     "znovu": "Again",
     "menu": "Menu"
+  },
+  "halo": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "obslouzeno": "Served: {n}/{cil}",
+    "start": "Tap food on the shelf, then tap a customer!",
+    "startKlavesy": "Put food on the tray with keys 1–6, hand it over with Q, W or E.",
+    "prvni": "Someone's here! Put what they want on the tray and tap them.",
+    "prvniKlavesy": "Someone's here! Put what they want on the tray and hand it over (Q, W, E).",
+    "telefonHlaska": "Hello! A phone order – it's only written, read carefully!",
+    "dochazi": "Someone's frowning – hurry up!",
+    "vysypat": "Empty",
+    "vysypatKlavesa": "key X",
+    "podnos": "TRAY",
+    "plno": "The tray is full! Hand it over or empty it.",
+    "prazdnyPodnos": "Put some food on the tray first!",
+    "spatneHlaska": "Nobody ordered that… check the speech bubble!",
+    "coJeCo": "Careful: {seznam}",
+    "odeselHlaska": "Oh no, they left empty-handed…",
+    "citoslovce": ["THANKS!", "YUM!", "LOVELY!", "GREAT!"],
+    "spatne": "NOPE!",
+    "odesel": "HMPH!",
+    "halo": "HELLO!",
+    "casti": {
+      "zelenina": "veg/fruit",
+      "bilkovina": "protein",
+      "priloha": "carbs"
+    },
+    "jidla": {
+      "rajce": "Tomato", "mrkev": "Carrot", "brokolice": "Broccoli", "listy": "Lettuce", "jablko": "Apple",
+      "banan": "Banana", "jahoda": "Strawberry", "citron": "Lemon", "vejce": "Egg", "syr": "Cheese", "kure": "Chicken",
+      "ryba": "Fish", "fazole": "Beans", "chleba": "Bread", "ryze": "Rice", "brambora": "Potato", "testoviny": "Pasta"
+    },
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "HELLO, ALL DONE!",
+      "nazvy": {
+        "snidane": "Breakfast",
+        "telefon": "Phone orders",
+        "prani": "Wishes"
+      },
+      "popisy": {
+        "snidane": "Customers have their order drawn in a bubble. Put it on the tray and hand it over.",
+        "telefon": "The phone's ringing! Orders are only written and there's more food.",
+        "prani": "Customers only say what kind of food they want, like veggies and protein. You pick what!"
+      },
+      "start": {
+        "snidane": "We're open!",
+        "telefon": "Hello, Dot's bistro!",
+        "prani": "What would you like?"
+      }
+    },
+    "konecHotovo": "Everyone served!",
+    "konecCas": "Time's up!",
+    "konecSouhrn": "Points: {body} · Mistakes: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "spatne": "{n}×\u00a0wrong tray",
+      "odesel": "{n}×\u00a0someone left"
+    },
+    "tipy": {
+      "spatne": "Tip: before handing over the tray, compare it with the bubble piece by piece.",
+      "odesel": "Tip: serve whoever's patience bar has turned red first.",
+      "cas": "Tip: you can prepare the tray while a customer is still arriving."
+    },
+    "navod": {
+      "nadpis": "How to play Yoo-hoo!",
+      "kroky": [
+        "Customers come to the counter. Their bubble shows what they want.",
+        "Tap food on the shelf to put it on the tray. Made a mistake? Empty the tray.",
+        "Then tap the customer to hand over the tray. Before they run out of patience!",
+        "Three courses: breakfast, phone orders and wishes, where you choose the food."
+      ],
+      "krokyKlavesy": [
+        "Customers come to the counter. Their bubble shows what they want.",
+        "Keys 1–6 (or a click) put food on the tray. Made a mistake? Press X.",
+        "Q, W or E hands the tray to the customer on the left, middle or right.",
+        "Three courses: breakfast, phone orders and wishes, where you choose the food."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "Breakfast done!", "Phone orders too – great!", "Yoo-hoo! A proper bistro!"],
+    "znovu": "Again",
+    "menu": "Menu"
   }
 }

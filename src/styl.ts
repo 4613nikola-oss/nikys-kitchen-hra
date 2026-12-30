@@ -21,6 +21,13 @@ export const BARVY = {
   bila: 0xffffff,
 } as const;
 
+/** Zákazníci v Haló!: různé barvy pleti a vlasů, ať u pultu stojí kdokoli */
+export const BARVY_LIDI = {
+  kuze: [0xf6d5b8, 0xe8b48e, 0xc68a5e, 0x9a6440, 0x6b4128],
+  vlasy: [0x1f1d1a, 0x5b3a24, 0xc9a26b, 0x9a3b22, 0xb8b2a8],
+  obleceni: [BARVY.zelena, BARVY.terakota, BARVY.horcice, BARVY.voda, BARVY.mata, BARVY.ruzova],
+} as const;
+
 /** Barvy textu (všechny mají na papíře kontrast aspoň 4,5 : 1) */
 export const BARVY_TEXTU = {
   inkoust: "#1f1d1a",

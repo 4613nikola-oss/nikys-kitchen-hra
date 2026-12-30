@@ -742,5 +742,92 @@
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Jaro zvládnuté!", "Léto taky – skvělé!", "Šust! Mistr zahrady!"],
     "znovu": "Znovu",
     "menu": "Menu"
+  },
+  "halo": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "obslouzeno": "Obslouženo: {n}/{cil}",
+    "start": "Ťukej na jídlo v regálu a pak na zákazníka!",
+    "startKlavesy": "Jídlo dáš na podnos klávesami 1–6, zákazníkovi ho podáš Q, W nebo E.",
+    "prvni": "Někdo přišel! Nandej na podnos, co chce, a ťukni na něj.",
+    "prvniKlavesy": "Někdo přišel! Nandej na podnos, co chce, a podej mu ho (Q, W, E).",
+    "telefonHlaska": "Haló! Objednávka po telefonu – je jen napsaná, čti pozorně!",
+    "dochazi": "Někdo už se mračí – pospěš si!",
+    "vysypat": "Vysypat",
+    "vysypatKlavesa": "klávesa X",
+    "podnos": "PODNOS",
+    "plno": "Podnos je plný! Podej ho, nebo ho vysyp.",
+    "prazdnyPodnos": "Nejdřív nandej jídlo na podnos!",
+    "spatneHlaska": "Tohle v objednávce není – mrkni do bubliny!",
+    "coJeCo": "Pozor: {seznam}",
+    "odeselHlaska": "Ach jo, zákazník to nevydržel…",
+    "citoslovce": ["DÍKY!", "MŇAM!", "PARÁDA!", "SUPER!"],
+    "spatne": "TO NE!",
+    "odesel": "PFF!",
+    "halo": "HALÓ!",
+    "casti": {
+      "zelenina": "zelenina/ovoce",
+      "bilkovina": "bílkovina",
+      "priloha": "příloha"
+    },
+    "jidla": {
+      "rajce": "Rajče", "mrkev": "Mrkev", "brokolice": "Brokolice", "listy": "Salát", "jablko": "Jablko",
+      "banan": "Banán", "jahoda": "Jahoda", "citron": "Citron", "vejce": "Vejce", "syr": "Sýr", "kure": "Kuře",
+      "ryba": "Ryba", "fazole": "Fazole", "chleba": "Chleba", "ryze": "Rýže", "brambora": "Brambora", "testoviny": "Těstoviny"
+    },
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "HALÓ, HOTOVO!",
+      "nazvy": {
+        "snidane": "Snídaně",
+        "telefon": "Telefon",
+        "prani": "Přání"
+      },
+      "popisy": {
+        "snidane": "Zákazníci mají objednávku namalovanou v bublině. Nandej ji na podnos a podej jim ji.",
+        "telefon": "Zvoní telefon! Objednávka je jen napsaná a jídla je víc.",
+        "prani": "Zákazníci řeknou jen, co chtějí: třeba zeleninu a bílkovinu. Co to bude, vybereš ty!"
+      },
+      "start": {
+        "snidane": "Otevíráme!",
+        "telefon": "Haló, Tečkino bistro!",
+        "prani": "Co si kdo přeje?"
+      }
+    },
+    "konecHotovo": "Všichni obslouženi!",
+    "konecCas": "Čas vypršel!",
+    "konecSouhrn": "Body: {body} · Chyby: {chyby}",
+    "konecCoSePokazilo": "Co se pokazilo: {seznam}",
+    "druhyChyb": {
+      "spatne": "{n}×\u00a0špatný podnos",
+      "odesel": "{n}×\u00a0někdo odešel"
+    },
+    "tipy": {
+      "spatne": "Tip: než podnos podáš, porovnej ho s bublinou – kousek po kousku.",
+      "odesel": "Tip: obsluž nejdřív toho, komu proužek trpělivosti zčervenal.",
+      "cas": "Tip: podnos můžeš chystat, už když zákazník přichází."
+    },
+    "navod": {
+      "nadpis": "Jak na Haló!",
+      "kroky": [
+        "K pultu chodí zákazníci. V bublině mají, co chtějí.",
+        "Ťukni na jídlo v regálu – dáš ho na podnos. Spleteš se? Podnos vysyp.",
+        "Pak ťukni na zákazníka a podáš mu podnos. Než mu dojde trpělivost!",
+        "Tři chody: snídaně, objednávky po telefonu a přání, kde vybíráš ty."
+      ],
+      "krokyKlavesy": [
+        "K pultu chodí zákazníci. V bublině mají, co chtějí.",
+        "Klávesami 1–6 (nebo kliknutím) dáš jídlo na podnos. Spleteš se? Zmáčkni X.",
+        "Q, W nebo E podá podnos zákazníkovi vlevo, uprostřed nebo vpravo.",
+        "Tři chody: snídaně, objednávky po telefonu a přání, kde vybíráš ty."
+      ],
+      "zacit": "Jdu na to!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Snídaně zvládnutá!", "Telefon taky – skvělé!", "Haló! Bistro jak má být!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
   }
 }

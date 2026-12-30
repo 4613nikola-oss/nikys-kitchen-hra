@@ -2,7 +2,7 @@
 
 ### 🎮 [Hrát hru → 4613nikola-oss.github.io/nikys-kitchen-hra](https://4613nikola-oss.github.io/nikys-kitchen-hra/)
 
-Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, **Mňam!**, **Aha!** (pexeso), **Cink!** (trh), **Křup!** (talíř), **Fakt?!** (pravda, nebo ne), **Šust!** (zahrádka), připravuje se **Haló!**.
+Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, **Mňam!**, **Aha!** (pexeso), **Cink!** (trh), **Křup!** (talíř), **Fakt?!** (pravda, nebo ne), **Šust!** (zahrádka) a **Haló!** (bistro).
 
 - **Žbluňk!** – ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění. Tři chody: polévka, omeleta s tajným receptem (ukáže se jen na začátku) a pizza na rychlost.
 - **Chňap!** – Tečka vyhazuje suroviny a ty je chytáš (na mobilu ťukáním, na počítači miskou). Tři chody: ovocný salát, zeleninový salát (pravidla naopak) a smoothie se zlatými surovinami.
@@ -12,10 +12,11 @@ Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minih
 - **Křup!** – Tečka skládá talíř: na prkénku se objeví jídlo a ty ťukneš na část talíře, kam patří (půlka zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha), nebo ho odložíš, když už se nevejde. Tři chody: oběd, talíř pro sportovce (dvakrát víc kousků) a rychlá večeře se zlatými kousky.
 - **Fakt?!** – Tečka ukáže kartu s výrokem o jídle a ty řekneš, jestli je to pravda (tlačítkem, odsunutím karty nebo šipkami). Po odpovědi se dozvíš, jak to je. Bez srdíček – karty, které nevíš, se vrátí. Tři chody: ze zahrady, mýty a bleskovka (na kartu jen pár sekund).
 - **Šust!** – Tečka hospodaří na šesti záhoncích. Ťuknutím zasadíš, zaliješ žíznící rostlinku, odeženeš slimáka nebo sklidíš zralou úrodu, než shnije. Bez srdíček, hraje se na čas. Tři chody: jaro, léto se slimáky a sucho, kdy konev stačí jen na 4 zalití a vodu musíš natáčet u studny (mezerník).
+- **Haló!** – Tečkino bistro: k pultu chodí zákazníci s objednávkou v bublině. Nandáš jídlo z regálu na podnos a podáš ho tomu, kdo ho chce, než mu dojde trpělivost. Bez srdíček, hraje se na čas. Tři chody: snídaně (objednávka v obrázcích), telefon (objednávka jen napsaná) a přání (zákazník chce třeba „zeleninu a bílkovinu“ a jídlo vybereš sám). Na počítači klávesy 1–6, Q W E a X.
 
 Za každý hotový chod je hvězda (a ve hrách se srdíčky i srdíčko zpátky).
 
-> Stav: **Žbluňk!, Chňap!, Mňam!, Aha!, Cink!, Křup!, Fakt?! a Šust! jsou hratelné** (mobil i počítač, čeština i angličtina), další minihry se připravují.
+> Stav: **Žbluňk!, Chňap!, Mňam!, Aha!, Cink!, Křup!, Fakt?!, Šust! a Haló! – všech devět miniher je hratelných** (mobil i počítač, čeština i angličtina).
 
 ## Odkazy
 

@@ -182,7 +182,6 @@ export class Uvod extends Phaser.Scene {
     this.add.graphics().lineStyle(3, BARVY.inkoust).lineBetween(OKRAJ, nadpisY, W - OKRAJ, nadpisY);
     nadpis.setDepth(1);
 
-    const zamceno = () => this.ukazHlasku(t.zamceno);
     const karty = [
       { nazev: t.hry.hrnec, promena: "hrnec", odemcena: true, akce: () => this.scene.start("Hrnec") },
       { nazev: t.hry.chnap, promena: "miska", odemcena: true, akce: () => this.scene.start("Chnap") },
@@ -192,7 +191,7 @@ export class Uvod extends Phaser.Scene {
       { nazev: t.hry.krup, promena: "talir", odemcena: true, akce: () => this.scene.start("Krup") },
       { nazev: t.hry.fakt, promena: "lupa", odemcena: true, akce: () => this.scene.start("Fakt") },
       { nazev: t.hry.sust, promena: "kvetinac", odemcena: true, akce: () => this.scene.start("Sust") },
-      { nazev: t.hry.halo, promena: "zvonek", odemcena: false, akce: zamceno },
+      { nazev: t.hry.halo, promena: "zvonek", odemcena: true, akce: () => this.scene.start("Halo") },
     ] as const;
     karty.forEach((karta, i) => {
       // na kartě je jen Tečka proměněná ve věc z té hry (přání Niky 2026-12-29)
@@ -203,7 +202,7 @@ export class Uvod extends Phaser.Scene {
       vytvorKartuHry(this, x, y, {
         nazev: karta.nazev, odemcena: karta.odemcena, stitek,
         promena: klicPromeny(karta.promena, VELIKOST_NA_KARTE),
-      }, karta.akce);
+      }, karta.odemcena ? karta.akce : () => this.ukazHlasku(t.zamceno));   // zamčená hra jen řekne „Brzy!“
     });
   }
 
