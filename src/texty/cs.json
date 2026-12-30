@@ -553,5 +553,101 @@
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Oběd je na stole!", "Dva chody – skvělé!", "Křup! Mistr talíře!"],
     "znovu": "Znovu",
     "menu": "Menu"
+  },
+  "fakt": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "spravneZ": "SPRÁVNĚ {n}/{z}",
+    "pravda": "PRAVDA",
+    "nepravda": "NEPRAVDA",
+    "razitkoPravda": "PRAVDA!",
+    "razitkoNepravda": "NEPRAVDA!",
+    "start": "Je to pravda, nebo ne? Ťukni na tlačítko – nebo kartu odsuň doleva či doprava.",
+    "startKlavesy": "Je to pravda, nebo ne? Šipka vlevo = nepravda, šipka vpravo = pravda.",
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "FAKT, VÍŠ TO!",
+      "nazvy": {
+        "zahrada": "Ze zahrady",
+        "myty": "Mýty",
+        "bleskovka": "Bleskovka"
+      },
+      "popisy": {
+        "zahrada": "Jak roste a z čeho je to, co jíme? Odpověz správně na 6 karet.",
+        "myty": "O jídle se říká leccos. Co je pravda a co jen mýtus? Zase 6 správně.",
+        "bleskovka": "Nové karty a na každou jen pár sekund! Za rychlou odpověď jsou body navíc."
+      },
+      "start": {
+        "zahrada": "Jdeme na to!",
+        "myty": "Pozor, mýty!",
+        "bleskovka": "Rychle, ať nevyprší čas!"
+      }
+    },
+    "citoslovce": ["FAKT!", "PŘESNĚ!", "JO!", "TREFA!"],
+    "spatne": "Kdepak!",
+    "pozde": "Čas vypršel!",
+    "kombo": "KOMBO ×{kombo}!",
+    "vyroky": {
+      "mrkevPodZemi": { "text": "Mrkev roste pod zemí.", "proc": "Jíme její kořen – nad zemí jsou jen listy." },
+      "bananStrom": { "text": "Banány rostou na stromě.", "proc": "Banánovník jen vypadá jako strom. Je to obří bylina." },
+      "rajceOvoce": { "text": "Rajče je podle botaniků plod, tedy ovoce.", "proc": "Má v sobě semínka jako ovoce. V kuchyni ho bereme jako zeleninu." },
+      "jahodaSeminka": { "text": "Jahoda má semínka na povrchu.", "proc": "Ty drobné žluté tečky na povrchu jsou semínka." },
+      "brokolicePoupata": { "text": "Brokolice jsou vlastně nerozkvetlá poupata.", "proc": "Když ji necháš růst, rozkvete drobnými žlutými kvítky." },
+      "citronSladky": { "text": "Citron obsahuje víc cukru než jahoda.", "proc": "Jahoda má cukru asi dvakrát víc. Citron je hlavně kyselý." },
+      "hnedaVejce": { "text": "Hnědá vejce jsou výživnější než bílá.", "proc": "Barva skořápky záleží na plemeni slepice, ne na výživě." },
+      "syrMleko": { "text": "Sýr se vyrábí z mléka.", "proc": "Mléko se srazí, odkape syrovátka a ze zbytku je sýr." },
+      "jablkoPlave": { "text": "Jablko na vodě plave.", "proc": "Asi čtvrtinu jablka tvoří vzduch, proto plave." },
+      "mrazenaZelenina": { "text": "Mražená zelenina nemá žádné vitaminy.", "proc": "Mrazí se brzy po sklizni, takže si většinu vitaminů udrží." },
+      "tukySpatne": { "text": "Všechny tuky jsou špatné.", "proc": "Tělo tuky potřebuje – třeba z ořechů, ryb nebo olivového oleje." },
+      "fazoleBilkoviny": { "text": "Fazole obsahují hodně bílkovin.", "proc": "Luštěniny jsou skvělý rostlinný zdroj bílkovin." },
+      "mrkevTma": { "text": "Díky mrkvi uvidíš ve tmě jako kočka.", "proc": "Vitamin A je pro oči důležitý, ale noční vidění ti nedá. Ten mýtus vznikl ve válce." },
+      "hnedyCukr": { "text": "Hnědý cukr je mnohem zdravější než bílý.", "proc": "Pořád je to cukr – rozdíl je jen nepatrný." },
+      "ovoceVecer": { "text": "Ovoce se po šesté večer nemá jíst.", "proc": "Na hodině nezáleží – ovoce je fajn kdykoli během dne." },
+      "salatVoda": { "text": "Hlávkový salát je skoro celý z vody.", "proc": "Voda tvoří asi 95 % salátu." },
+      "celozrnne": { "text": "Celozrnné pečivo má víc vlákniny než bílé.", "proc": "Je v něm celé zrno i se slupkou, kde je vlákniny nejvíc." },
+      "bananDraslik": { "text": "Banán obsahuje draslík.", "proc": "Banán je známý zdroj draslíku." },
+      "citronPaprika": { "text": "Citron má víc vitaminu C než červená paprika.", "proc": "Červená paprika ho má zhruba dvakrát víc než citron." },
+      "kureBilkoviny": { "text": "Kuřecí maso je dobrý zdroj bílkovin.", "proc": "Proto ho na talíři najdeš mezi bílkovinami." },
+      "medNezkazi": { "text": "Med se skoro nikdy nezkazí.", "proc": "Jedlý med našli archeologové i ve starých egyptských hrobkách." },
+      "testovinyVejce": { "text": "Všechny těstoviny se dělají z vajec.", "proc": "Většina sušených těstovin je jen z mouky a vody." },
+      "bramboraKoren": { "text": "Brambora je kořen.", "proc": "Je to hlíza – zásobárna, která roste na podzemních výhoncích." },
+      "ryzeVoda": { "text": "Rýže často roste na zaplavených polích.", "proc": "Rýžová pole se zaplavují vodou – rýži to nevadí, plevelu ano." },
+      "bananBobule": { "text": "Banán je podle botaniků bobule, jahoda ne.", "proc": "Botanika umí překvapit – jahoda bobule není, banán ano." }
+    },
+    "konecHotovo": "Všechno víš!",
+    "konecCas": "Čas vypršel!",
+    "konecSouhrn": "Body: {body} · Vedle: {chyby}",
+    "konecCoSePokazilo": "Co se pokazilo: {seznam}",
+    "druhyChyb": {
+      "spatne": "{n}×\u00a0vedle",
+      "pozde": "{n}×\u00a0nestihnuto"
+    },
+    "tipy": {
+      "spatne": "Tip: čti si vysvětlení – karty, které nevíš, se brzy vrátí.",
+      "pozde": "Tip: v bleskovce máš na kartu jen pár sekund – odpověz hned po přečtení.",
+      "cas": "Tip: neváhej moc dlouho – i špatná odpověď tě něco naučí."
+    },
+    "navod": {
+      "nadpis": "Jak na Fakt?!",
+      "kroky": [
+        "Tečka ukáže kartu s výrokem o jídle. Je to pravda, nebo ne?",
+        "Ťukni na PRAVDA nebo NEPRAVDA – nebo kartu odsuň doprava (pravda) či doleva (nepravda).",
+        "Po odpovědi se dozvíš, jak to je. Karty, které nevíš, se vrátí.",
+        "Čekají tě tři chody: ze zahrady, mýty a bleskovka."
+      ],
+      "krokyKlavesy": [
+        "Tečka ukáže kartu s výrokem o jídle. Je to pravda, nebo ne?",
+        "Klikni na PRAVDA nebo NEPRAVDA – nebo zmáčkni šipku vpravo (pravda) či vlevo (nepravda).",
+        "Po odpovědi se dozvíš, jak to je. Karty, které nevíš, se vrátí.",
+        "Čekají tě tři chody: ze zahrady, mýty a bleskovka."
+      ],
+      "zacit": "Jdu na to!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Zahradu znáš!", "Ani mýty tě nenachytají!", "Fakt?! Mistr faktů!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
   }
 }

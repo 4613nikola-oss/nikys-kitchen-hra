@@ -553,5 +553,101 @@
     "konecHvezdy": ["Try again, you'll get it next time!", "Lunch is served!", "Two courses – great!", "Crunch! Plate master!"],
     "znovu": "Again",
     "menu": "Menu"
+  },
+  "fakt": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "spravneZ": "CORRECT {n}/{z}",
+    "pravda": "TRUE",
+    "nepravda": "FALSE",
+    "razitkoPravda": "TRUE!",
+    "razitkoNepravda": "FALSE!",
+    "start": "True or not? Tap a button – or slide the card left or right.",
+    "startKlavesy": "True or not? Left arrow = false, right arrow = true.",
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "REALLY, YOU KNOW IT!",
+      "nazvy": {
+        "zahrada": "From the garden",
+        "myty": "Myths",
+        "bleskovka": "Lightning round"
+      },
+      "popisy": {
+        "zahrada": "How does our food grow and what is it made of? Get 6 cards right.",
+        "myty": "People say all sorts of things about food. What's true and what's a myth? 6 right again.",
+        "bleskovka": "New cards and only a few seconds for each! Quick answers earn extra points."
+      },
+      "start": {
+        "zahrada": "Here we go!",
+        "myty": "Watch out, myths!",
+        "bleskovka": "Quick, before time runs out!"
+      }
+    },
+    "citoslovce": ["REALLY!", "EXACTLY!", "YES!", "BULLSEYE!"],
+    "spatne": "Nope!",
+    "pozde": "Time's up!",
+    "kombo": "COMBO ×{kombo}!",
+    "vyroky": {
+      "mrkevPodZemi": { "text": "Carrots grow underground.", "proc": "We eat the root – only the leaves are above ground." },
+      "bananStrom": { "text": "Bananas grow on trees.", "proc": "A banana plant only looks like a tree. It's a giant herb." },
+      "rajceOvoce": { "text": "To a botanist, a tomato is a fruit.", "proc": "It has seeds inside like a fruit. In the kitchen we treat it as a vegetable." },
+      "jahodaSeminka": { "text": "Strawberries have their seeds on the outside.", "proc": "Those tiny yellow dots on the surface are the seeds." },
+      "brokolicePoupata": { "text": "Broccoli is actually unopened flower buds.", "proc": "If you let it grow, it blooms with tiny yellow flowers." },
+      "citronSladky": { "text": "A lemon has more sugar than a strawberry.", "proc": "A strawberry has about twice as much sugar. A lemon is mostly sour." },
+      "hnedaVejce": { "text": "Brown eggs are more nutritious than white ones.", "proc": "Shell colour depends on the breed of hen, not on nutrition." },
+      "syrMleko": { "text": "Cheese is made from milk.", "proc": "Milk curdles, the whey drains off and the rest becomes cheese." },
+      "jablkoPlave": { "text": "Apples float in water.", "proc": "About a quarter of an apple is air, so it floats." },
+      "mrazenaZelenina": { "text": "Frozen vegetables have no vitamins at all.", "proc": "They're frozen soon after harvest, so they keep most of their vitamins." },
+      "tukySpatne": { "text": "All fats are bad.", "proc": "Your body needs fats – for example from nuts, fish or olive oil." },
+      "fazoleBilkoviny": { "text": "Beans contain lots of protein.", "proc": "Beans and lentils are a great plant source of protein." },
+      "mrkevTma": { "text": "Carrots let you see in the dark like a cat.", "proc": "Vitamin A matters for your eyes, but it won't give you night vision. The myth started in wartime." },
+      "hnedyCukr": { "text": "Brown sugar is much healthier than white.", "proc": "It's still sugar – the difference is tiny." },
+      "ovoceVecer": { "text": "You shouldn't eat fruit after 6 pm.", "proc": "The time doesn't matter – fruit is fine any time of day." },
+      "salatVoda": { "text": "Lettuce is almost entirely water.", "proc": "Water makes up about 95% of lettuce." },
+      "celozrnne": { "text": "Wholegrain bread has more fibre than white bread.", "proc": "It contains the whole grain including the bran, where most of the fibre is." },
+      "bananDraslik": { "text": "Bananas contain potassium.", "proc": "Bananas are a well-known source of potassium." },
+      "citronPaprika": { "text": "A lemon has more vitamin C than a red pepper.", "proc": "A red pepper has roughly twice as much as a lemon." },
+      "kureBilkoviny": { "text": "Chicken is a good source of protein.", "proc": "That's why it goes in the protein part of the plate." },
+      "medNezkazi": { "text": "Honey almost never goes off.", "proc": "Archaeologists have found edible honey even in ancient Egyptian tombs." },
+      "testovinyVejce": { "text": "All pasta is made with eggs.", "proc": "Most dried pasta is made from just flour and water." },
+      "bramboraKoren": { "text": "A potato is a root.", "proc": "It's a tuber – a store of food that grows on underground shoots." },
+      "ryzeVoda": { "text": "Rice often grows in flooded fields.", "proc": "Rice fields are flooded – rice doesn't mind, but weeds do." },
+      "bananBobule": { "text": "To a botanist, a banana is a berry but a strawberry isn't.", "proc": "Botany can be surprising – a strawberry isn't a berry, a banana is." }
+    },
+    "konecHotovo": "You know it all!",
+    "konecCas": "Time's up!",
+    "konecSouhrn": "Points: {body} · Missed: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "spatne": "{n}×\u00a0wrong",
+      "pozde": "{n}×\u00a0too slow"
+    },
+    "tipy": {
+      "spatne": "Tip: read the explanations – cards you don't know come back soon.",
+      "pozde": "Tip: in the lightning round you only have a few seconds – answer as soon as you've read it.",
+      "cas": "Tip: don't think too long – even a wrong answer teaches you something."
+    },
+    "navod": {
+      "nadpis": "How to play Really?!",
+      "kroky": [
+        "Tečka shows a card with a statement about food. Is it true or not?",
+        "Tap TRUE or FALSE – or slide the card right (true) or left (false).",
+        "After you answer, you find out the facts. Cards you don't know come back.",
+        "Three courses: from the garden, myths and a lightning round."
+      ],
+      "krokyKlavesy": [
+        "Tečka shows a card with a statement about food. Is it true or not?",
+        "Click TRUE or FALSE – or press the right arrow (true) or left arrow (false).",
+        "After you answer, you find out the facts. Cards you don't know come back.",
+        "Three courses: from the garden, myths and a lightning round."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "You know your garden!", "Even myths can't fool you!", "Really?! Fact master!"],
+    "znovu": "Again",
+    "menu": "Menu"
   }
 }
