@@ -29,7 +29,10 @@ const TECKA = { x: 95, y: 790, velikost: 130 };
 const BUBLINA = { x: 410, y: 885, sirka: 460 };
 const VELIKOST_OBRAZKU = 96;
 /** Jak dlouho zůstane karta s vysvětlením, než přijde další (ms) */
-const PAUZA = { spravne: 1700, spatne: 3000, preskocitPo: 600 };
+/** Po odpovědi: známý fakt zodpovězený správně jde dál sám, jinak se čeká na ťuknutí (ms) */
+const PAUZA = { znamy: 1400, preskocitPo: 600 };
+const POKRACUJ_Y = 722;              // „Ťukni kamkoli – další karta“
+const KLIC_POZNANYCH = "hra-fakt-poznane";   // které fakty už hráč viděl (v prohlížeči)
 const PRESTAVKA_PRED_PREDELEM = 900;
 const DOBA_BUBLINY = 3200;
 const NALADY: readonly Nalada[] = ["ahoj", "radost", "jejda", "slavi", "premysli"];
@@ -49,7 +52,10 @@ export class Fakt extends Phaser.Scene {
   private zbyvaSekund = 0;
   /** po odpovědi: karta ukazuje výsledek a čeká se na další */
   private cekame = false;
-  private cekameOd = 0;
+  private cekameOd = 0;        // kdy začalo čekání (this.time.now)
+  private poznane = new Set<string>();
+  private pokracuj!: Phaser.GameObjects.Text;
+  private blikaniPokracuj?: Phaser.Tweens.Tween;
   private dalsiKartaZa?: Phaser.Time.TimerEvent;
   /** výrok, který je právě na kartě (zůstává i po odpovědi, kvůli vysvětlení) */
   private naKarte: Vyrok | null = null;
@@ -97,6 +103,11 @@ export class Fakt extends Phaser.Scene {
     this.vytvorKartu();
     this.vytvorOdpocet();
     this.vytvorTlacitka();
+    this.pokracuj = this.add.text(STRED.x + 50, POKRACUJ_Y, hrajeSePrstem() ? this.t.pokracuj : this.t.pokracujKlavesy, {
+      fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.tlumeny,
+    }).setOrigin(0.5).setVisible(false);
+    this.input.on("pointerup", () => this.zkusPreskocit());
+    this.nactiPoznane();
     this.tecka = this.add.image(TECKA.x, TECKA.y, klicTecky("ahoj", TECKA.velikost)).setDepth(3);
     this.ovladaniKlavesnici();
     this.obnovPocitadlo();
@@ -110,7 +121,7 @@ export class Fakt extends Phaser.Scene {
 
   update(_cas: number, delta: number) {
     if (this.skonceno || !this.bezi) return;
-    this.uplynuloMs += delta;
+    if (!this.cekame) this.uplynuloMs += delta;      // během vysvětlení čas chodu stojí
     if (!this.cekame && this.kolo.odpocitej(delta)) this.vyhodnot("pozde");
     this.posunOdpocet();
     this.hlidejCas(this.uplynuloMs / 1000);
@@ -241,7 +252,10 @@ export class Fakt extends Phaser.Scene {
   private vyhodnot(vysledek: "spravne" | DruhChyby, body = 0, odpoved?: boolean) {
     const karta = this.naKarte;
     this.cekame = true;
-    this.cekameOd = this.uplynuloMs;
+    this.cekameOd = this.time.now;
+    // na hráče se čeká, když odpověděl špatně nebo fakt vidí poprvé; jinak jde karta dál sama
+    const cekatNaHrace = vysledek !== "spravne" || !karta || !this.poznane.has(karta.id);
+    if (karta) this.zapamatujPoznany(karta.id);
     const proc = karta ? this.t.vyroky[karta.id].proc : "";
     this.ukazRazitko(vysledek === "spravne");
     if (karta) this.verdikt.setText(karta.pravda ? this.t.jePravda : this.t.neniPravda).setVisible(true);
@@ -250,20 +264,42 @@ export class Fakt extends Phaser.Scene {
       ukazCitoslovce(this, KARTA.x - 185, KARTA.y - 150, Phaser.Utils.Array.GetRandom(this.t.citoslovce));
       ukazBody(this, KARTA.x - 60, KARTA.y - 190, body);
       if (this.kolo.kombo >= HODNOTY.komboOd) ukazVelkyNapis(this, KARTA.y + 230, doplnText(this.t.kombo, { kombo: this.kolo.kombo }));
-      this.rekni(proc, "radost");
+      this.rekni(proc, "radost", cekatNaHrace);
     } else {
       if (!chceOmezitPohyb()) {
         this.cameras.main.flash(160, BARVA_CHYBY.r, BARVA_CHYBY.g, BARVA_CHYBY.b);
         this.tweens.add({ targets: this.karta, x: { from: KARTA.x - 10, to: KARTA.x + 10 }, duration: 60, yoyo: true, repeat: 2,
           onComplete: () => this.karta.setX(KARTA.x) });
       }
-      this.rekni(`${vysledek === "pozde" ? this.t.pozde : this.t.spatne} ${proc}`, "jejda");
+      this.rekni(`${vysledek === "pozde" ? this.t.pozde : this.t.spatne} ${proc}`, "jejda", true);
     }
     this.obnovPocitadlo();
     this.obnovListu();
 
     const smer = odpoved === undefined ? 0 : odpoved ? 1 : -1;
-    this.dalsiKartaZa = this.time.delayedCall(vysledek === "spravne" ? PAUZA.spravne : PAUZA.spatne, () => this.odhodKartu(smer));
+    if (cekatNaHrace) this.ukazPokracuj(true);
+    else this.dalsiKartaZa = this.time.delayedCall(PAUZA.znamy, () => this.odhodKartu(smer));
+  }
+
+  /** „Ťukni kamkoli – další karta“ jemně bliká, dokud hráč neťukne */
+  private ukazPokracuj(ukaz: boolean) {
+    this.blikaniPokracuj?.remove();
+    this.blikaniPokracuj = undefined;
+    this.pokracuj.setVisible(ukaz).setAlpha(1);
+    if (ukaz && !chceOmezitPohyb()) {
+      this.blikaniPokracuj = this.tweens.add({ targets: this.pokracuj, alpha: 0.35, duration: 600, yoyo: true, repeat: -1 });
+    }
+  }
+
+  private nactiPoznane() {
+    try { this.poznane = new Set(JSON.parse(localStorage.getItem(KLIC_POZNANYCH) ?? "[]") as string[]); }
+    catch { this.poznane = new Set(); }
+  }
+
+  private zapamatujPoznany(id: string) {
+    if (this.poznane.has(id)) return;
+    this.poznane.add(id);
+    try { localStorage.setItem(KLIC_POZNANYCH, JSON.stringify([...this.poznane])); } catch { /* nevadí, jen se nezapamatuje */ }
   }
 
   /** Razítko hodnotí odpověď hráče: SPRÁVNĚ! (zeleně), nebo VEDLE! (červeně) */
@@ -276,7 +312,7 @@ export class Fakt extends Phaser.Scene {
   /** Během vysvětlení jde další kartu přivolat dřív (tlačítkem nebo klávesou) */
   private zkusPreskocit() {
     if (!this.cekame || this.skonceno || !this.bezi) return;
-    if (this.uplynuloMs - this.cekameOd < PAUZA.preskocitPo) return;
+    if (this.time.now - this.cekameOd < PAUZA.preskocitPo) return;   // ať ťuknutí na odpověď hned kartu nepřeskočí
     this.dalsiKartaZa?.remove();
     this.odhodKartu(0);
   }
@@ -285,6 +321,8 @@ export class Fakt extends Phaser.Scene {
   private odhodKartu(smer: number) {
     if (this.skonceno) return;
     this.dalsiKartaZa = undefined;
+    this.ukazPokracuj(false);
+    this.bublina?.destroy();
     const dal = () => (this.kolo.hotovo ? this.dokonciChod() : this.ukazDalsiKartu());
     if (chceOmezitPohyb()) { this.karta.setVisible(false); dal(); return; }
     this.tweens.add({
@@ -404,7 +442,8 @@ export class Fakt extends Phaser.Scene {
     });
   }
 
-  private rekni(text: string, nalada: Nalada) {
+  /** Tečka promluví; `naporad` = bublina zůstane, dokud hráč neťukne na další kartu */
+  private rekni(text: string, nalada: Nalada, naporad = false) {
     this.nalada(nalada);
     this.bublina?.destroy();
     this.schovaniBubliny?.remove();
@@ -414,6 +453,6 @@ export class Fakt extends Phaser.Scene {
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: bublina, scale: { from: 0.85, to: 1 }, duration: 160, ease: "Back.out" });
     }
-    this.schovaniBubliny = this.time.delayedCall(DOBA_BUBLINY, () => bublina.destroy());
+    if (!naporad) this.schovaniBubliny = this.time.delayedCall(DOBA_BUBLINY, () => bublina.destroy());
   }
 }

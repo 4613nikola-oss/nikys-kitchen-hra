@@ -563,6 +563,8 @@
     "nepravda": "FALSE",
     "razitkoSpravne": "CORRECT!",
     "razitkoVedle": "WRONG!",
+    "pokracuj": "Tap anywhere – next card",
+    "pokracujKlavesy": "Click or press Enter – next card",
     "jePravda": "It's true.",
     "neniPravda": "It's not true.",
     "start": "True or not? Tap a button – or slide the card left or right.",
