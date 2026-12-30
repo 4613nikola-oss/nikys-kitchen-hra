@@ -481,6 +481,9 @@
       "ryba": "Ryba", "fazole": "Fazole", "chleba": "Chleba", "ryze": "Rýže", "brambora": "Brambora", "testoviny": "Těstoviny"
     },
     "odlozit": "Odložit",
+    "plnoRazitko": "PLNO!",
+    "napovedaOdlozit": "Tahle část je plná – na talíř už to nedávej, ťukni na Odložit!",
+    "napovedaOdlozitKlavesy": "Tahle část je plná – na talíř už to nedávej, klikni na Odložit (nebo 4)!",
     "start": "Ťukni na část talíře, kam to jídlo patří!",
     "startKlavesy": "Klikni na část talíře – nebo zmáčkni 1, 2, 3. Odložit je 4.",
     "chody": {
@@ -494,7 +497,7 @@
         "vecere": "Rychlá večeře"
       },
       "popisy": {
-        "obed": "Půlka talíře zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha. Slož tři talíře!",
+        "obed": "Půlka talíře zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha. Co se už nevejde, odlož!",
         "sport": "Velký hlad po tréninku: stejný poměr, ale dvakrát víc kousků.",
         "vecere": "Rychle, ať je večeře na stole! Kousky se střídají svižně a občas přijde zlatý."
       },
@@ -508,7 +511,7 @@
     "zlate": "ZLATÉ!",
     "spravne": ["Přesně tam!", "Paráda!", "To se povedlo!"],
     "spatnaCast": "Jinam! {jidlo} = {cast}.",
-    "plno": "Tahle část už je plná – příště to odlož!",
+    "plno": "Tady už je PLNO – takové jídlo patří do Odložit!",
     "skoda": "Škoda, na talíři pro to bylo místo!",
     "propadlo": "Uteklo to! Na talíři pro to bylo místo.",
     "odlozeno": "Správně, to už se nevejde!",
@@ -535,13 +538,13 @@
       "kroky": [
         "Na prkénku se objeví jídlo. Ťukni na část talíře, kam patří.",
         "Půlka talíře je zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha.",
-        "Když je část plná, ťukni na Odložit. Špatná část nebo plná část stojí srdíčko.",
+        "Na plné části svítí PLNO! Tam už nic nedávej – stálo by tě to srdíčko a body. Ťukni na Odložit.",
         "Čekají tě tři chody: oběd, talíř pro sportovce a rychlá večeře."
       ],
       "krokyKlavesy": [
         "Na prkénku se objeví jídlo. Klikni na část talíře, kam patří – nebo zmáčkni 1, 2, 3.",
         "Půlka talíře je zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha.",
-        "Když je část plná, klikni na Odložit (nebo 4). Špatná nebo plná část stojí srdíčko.",
+        "Na plné části svítí PLNO! Tam už nic nedávej – stálo by tě to srdíčko a body. Klikni na Odložit (nebo 4).",
         "Čekají tě tři chody: oběd, talíř pro sportovce a rychlá večeře."
       ],
       "zacit": "Jdu na to!",

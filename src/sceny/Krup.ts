@@ -38,6 +38,11 @@ const MISTA: Record<Cast, Record<number, readonly { x: number; y: number }[]>> =
   priloha: { 1: [{ x: 95, y: 100 }], 2: [{ x: 60, y: 115 }, { x: 140, y: 70 }] },
 };
 const MISTO = { polomer: 33, meritko: 0.62 };
+/** Razítko PLNO! na části, do které už nic nepatří (od středu talíře) */
+const RAZITKA: Record<Cast, { x: number; y: number }> = {
+  zelenina: { x: -105, y: 15 }, bilkovina: { x: 100, y: -95 }, priloha: { x: 100, y: 95 },
+};
+const NAPOVEDA_ODLOZIT_DO_CHODU = 1;   // v prvním chodu tlačítko Odložit samo zabliká, když je potřeba
 const PRKENKO = { x: STRED.x, y: 735, sirka: 220, vyska: 120, meritko: 1.15 };
 const ODPOCET = { y: 812, sirka: 200, vyska: 12 };
 const ODLOZIT = { x: 605, y: 735, sirka: 180, vyska: 64 };
@@ -69,6 +74,10 @@ export class Krup extends Phaser.Scene {
   private naTaliri!: Phaser.GameObjects.Container;
   private naPrkenku?: Phaser.GameObjects.Container;
   private odpocet!: Phaser.GameObjects.Rectangle;
+  private razitka!: Record<Cast, Phaser.GameObjects.Text>;
+  private zvyrazneniOdlozit!: Phaser.GameObjects.Rectangle;
+  private blikaniOdlozit?: Phaser.Tweens.Tween;
+  private napovedaOdlozitUkazana = false;
 
   private tecka!: Phaser.GameObjects.Image;
   private bublina?: Phaser.GameObjects.Container;
@@ -90,6 +99,7 @@ export class Krup extends Phaser.Scene {
     this.skonceno = false;
     this.bezi = false;
     this.naPrkenku = undefined;
+    this.napovedaOdlozitUkazana = false;
     this.zacniCasChodu();
 
     vycentrujKameru(this, "nahore");
@@ -102,6 +112,9 @@ export class Krup extends Phaser.Scene {
     }).setOrigin(0.5);
     this.vytvorTalir();
     this.vytvorPrkenko();
+    // zelená záře za tlačítkem Odložit – nápověda, že tohle jídlo se už nevejde
+    this.zvyrazneniOdlozit = this.add.rectangle(ODLOZIT.x + 3, ODLOZIT.y + 3, ODLOZIT.sirka + 26, ODLOZIT.vyska + 26, BARVY.zelena)
+      .setRounded(26).setVisible(false);
     vytvorTlacitko(this, ODLOZIT.x, ODLOZIT.y, this.popisOdlozit(), () => this.poloz("odlozit"), {
       sirka: ODLOZIT.sirka, vyska: ODLOZIT.vyska, barva: BARVY.bila, barvaHover: BARVY.mata, barvaTextu: BARVY_TEXTU.inkoust,
     });
@@ -173,7 +186,15 @@ export class Krup extends Phaser.Scene {
     });
     this.mista = this.add.container(0, 0);
     this.naTaliri = this.add.container(0, 0);
-    this.talir = this.add.container(TALIR.x, TALIR.y, [kresba, ...popisky, this.mista, this.naTaliri]);
+    const razitka = {} as Record<Cast, Phaser.GameObjects.Text>;
+    for (const cast of CASTI) {
+      razitka[cast] = this.add.text(RAZITKA[cast].x, RAZITKA[cast].y, this.t.plnoRazitko, {
+        fontFamily: PISMA.komiks, fontSize: "40px", color: BARVY_TEXTU.bila, backgroundColor: BARVY_TEXTU.zelena,
+        padding: { x: 12, y: 2 },
+      }).setOrigin(0.5).setAngle(-10).setVisible(false);
+    }
+    this.razitka = razitka;
+    this.talir = this.add.container(TALIR.x, TALIR.y, [kresba, ...popisky, this.mista, this.naTaliri, ...Object.values(razitka)]);
     this.nakresliMista();
   }
 
@@ -209,6 +230,31 @@ export class Krup extends Phaser.Scene {
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: prvek, scale: { from: 0.2, to: PRKENKO.meritko }, duration: 200, ease: "Back.out" });
     }
+    if (this.kolo.zbyva(castJidla(kousek.jidlo)) === 0) this.napovezOdlozit();
+  }
+
+  /** Jídlo patří do plné části: v prvním chodu zabliká Odložit a Tečka to poprvé vysvětlí */
+  private napovezOdlozit() {
+    if (this.kolo.cisloChodu > NAPOVEDA_ODLOZIT_DO_CHODU) return;
+    this.zvyrazneniOdlozit.setVisible(true).setAlpha(1);
+    if (!chceOmezitPohyb()) {
+      this.blikaniOdlozit = this.tweens.add({ targets: this.zvyrazneniOdlozit, alpha: 0.25, duration: 380, yoyo: true, repeat: -1 });
+    }
+    if (!this.napovedaOdlozitUkazana) {
+      this.napovedaOdlozitUkazana = true;
+      this.rekni(hrajeSePrstem() ? this.t.napovedaOdlozit : this.t.napovedaOdlozitKlavesy, "ahoj");
+    }
+  }
+
+  private schovejNapovedu() {
+    this.blikaniOdlozit?.remove();
+    this.blikaniOdlozit = undefined;
+    this.zvyrazneniOdlozit.setVisible(false);
+  }
+
+  /** PLNO! na částech, kam už nic nepatří */
+  private obnovRazitka() {
+    for (const cast of CASTI) this.razitka[cast].setVisible(this.kolo.zbyva(cast) === 0 && !this.kolo.talirHotovy);
   }
 
   private obnovNadpisTalire() {
@@ -245,6 +291,7 @@ export class Krup extends Phaser.Scene {
     const vysledek = this.kolo.poloz(cil);
     if (vysledek === "nic" || !kousek || !prvek) return;
     this.naPrkenku = undefined;
+    this.schovejNapovedu();
     this.zareaguj(vysledek, kousek, prvek, this.kolo.body - bodyPred);
     this.obnovListu();
 
@@ -261,6 +308,7 @@ export class Krup extends Phaser.Scene {
     switch (vysledek) {
       case "spravne": {
         this.polozNaTalir(prvek, cast);
+        this.obnovRazitka();
         const text = kousek.zlate ? this.t.zlate : Phaser.Utils.Array.GetRandom(this.t.citoslovce);
         ukazCitoslovce(this, PRKENKO.x, PRKENKO.y - 90, text);
         ukazBody(this, PRKENKO.x + 90, PRKENKO.y - 40, body);
@@ -320,6 +368,7 @@ export class Krup extends Phaser.Scene {
   private propadlo(potrebny: boolean) {
     const prvek = this.naPrkenku;
     this.naPrkenku = undefined;
+    this.schovejNapovedu();
     if (prvek) this.tweens.add({ targets: prvek, alpha: 0, y: prvek.y + 40, duration: 220, onComplete: () => prvek.destroy() });
     if (potrebny) this.rekni(this.t.propadlo, "jejda");
   }
@@ -336,6 +385,7 @@ export class Krup extends Phaser.Scene {
       if (this.kolo.hotovo) { this.dokonciChod(); return; }
       this.kolo.novyTalir();
       this.naTaliri.removeAll(true);
+      this.obnovRazitka();
       this.obnovNadpisTalire();
     });
   }
@@ -385,6 +435,8 @@ export class Krup extends Phaser.Scene {
     this.naPrkenku?.destroy();
     this.naPrkenku = undefined;
     this.nakresliMista();
+    this.obnovRazitka();
+    this.schovejNapovedu();
     this.obnovNadpisTalire();
     this.zacniCasChodu();
     this.lista.nastavZivoty(this.kolo.zivoty);

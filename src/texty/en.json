@@ -481,6 +481,9 @@
       "ryba": "Fish", "fazole": "Beans", "chleba": "Bread", "ryze": "Rice", "brambora": "Potato", "testoviny": "Pasta"
     },
     "odlozit": "Set aside",
+    "plnoRazitko": "FULL!",
+    "napovedaOdlozit": "That part is full – don't put it on the plate, tap Set aside!",
+    "napovedaOdlozitKlavesy": "That part is full – don't put it on the plate, click Set aside (or 4)!",
     "start": "Tap the part of the plate where the food belongs!",
     "startKlavesy": "Click a part of the plate – or press 1, 2, 3. Set aside is 4.",
     "chody": {
@@ -494,7 +497,7 @@
         "vecere": "Quick dinner"
       },
       "popisy": {
-        "obed": "Half the plate veggies and fruit, a quarter protein, a quarter carbs. Make three plates!",
+        "obed": "Half the plate veggies and fruit, a quarter protein, a quarter carbs. Whatever doesn't fit, set aside!",
         "sport": "Hungry after training: the same balance, but twice as many pieces.",
         "vecere": "Quick, get dinner on the table! Food comes fast and sometimes it's golden."
       },
@@ -508,7 +511,7 @@
     "zlate": "GOLDEN!",
     "spravne": ["Right there!", "Brilliant!", "Nicely done!"],
     "spatnaCast": "Elsewhere! {jidlo} = {cast}.",
-    "plno": "That part is already full – set it aside next time!",
+    "plno": "It's FULL here – food like that goes to Set aside!",
     "skoda": "Shame, there was room on the plate for that!",
     "propadlo": "It got away! There was room on the plate for it.",
     "odlozeno": "Right, that won't fit any more!",
@@ -535,13 +538,13 @@
       "kroky": [
         "Food appears on the board. Tap the part of the plate where it belongs.",
         "Half the plate is veggies and fruit, a quarter protein, a quarter carbs.",
-        "When a part is full, tap Set aside. A wrong or full part costs a heart.",
+        "A full part says FULL! Don't put anything more there – it costs a heart and points. Tap Set aside.",
         "Three courses: lunch, an athlete's plate and a quick dinner."
       ],
       "krokyKlavesy": [
         "Food appears on the board. Click the part of the plate where it belongs – or press 1, 2, 3.",
         "Half the plate is veggies and fruit, a quarter protein, a quarter carbs.",
-        "When a part is full, click Set aside (or 4). A wrong or full part costs a heart.",
+        "A full part says FULL! Don't put anything more there – it costs a heart and points. Click Set aside (or 4).",
         "Three courses: lunch, an athlete's plate and a quick dinner."
       ],
       "zacit": "Let's go!",
