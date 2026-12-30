@@ -191,7 +191,7 @@ export class Uvod extends Phaser.Scene {
       { nazev: t.hry.trh, promena: "mince", odemcena: true, akce: () => this.scene.start("Cink") },
       { nazev: t.hry.krup, promena: "talir", odemcena: true, akce: () => this.scene.start("Krup") },
       { nazev: t.hry.fakt, promena: "lupa", odemcena: true, akce: () => this.scene.start("Fakt") },
-      { nazev: t.hry.sust, promena: "kvetinac", odemcena: false, akce: zamceno },
+      { nazev: t.hry.sust, promena: "kvetinac", odemcena: true, akce: () => this.scene.start("Sust") },
       { nazev: t.hry.halo, promena: "zvonek", odemcena: false, akce: zamceno },
     ] as const;
     karty.forEach((karta, i) => {

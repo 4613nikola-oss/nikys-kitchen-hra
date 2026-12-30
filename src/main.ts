@@ -9,6 +9,7 @@ import { Aha } from "./sceny/Aha";
 import { Cink } from "./sceny/Cink";
 import { Krup } from "./sceny/Krup";
 import { Fakt } from "./sceny/Fakt";
+import { Sust } from "./sceny/Sust";
 import { BARVY, PISMA } from "./styl";
 
 // Nastavení hry. Obsah je navržený na 720 × 960 (na výšku, jako mobil). Phaser ho zvětší
@@ -23,7 +24,7 @@ const nastaveni: Phaser.Types.Core.GameConfig = {
     mode: Phaser.Scale.EXPAND,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [Uvod, Hrnec, Chnap, Housenka, Aha, Cink, Krup, Fakt],   // seznam obrazovek; první v seznamu se spustí sama
+  scene: [Uvod, Hrnec, Chnap, Housenka, Aha, Cink, Krup, Fakt, Sust],   // seznam obrazovek; první v seznamu se spustí sama
 };
 
 // Písma z Google Fonts se načítají chvilku. Počkáme na ně, jinak by Phaser

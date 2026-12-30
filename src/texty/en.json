@@ -653,5 +653,94 @@
     "konecHvezdy": ["Try again, you'll get it next time!", "You know your garden!", "Even myths can't fool you!", "Really?! Fact master!"],
     "znovu": "Again",
     "menu": "Menu"
+  },
+  "sust": {
+    "zpet": "Back",
+    "body": "Points: {body}",
+    "cas": "{cas} s",
+    "seznamy": {
+      "jaro": "SPRING HARVEST",
+      "leto": "SUMMER HARVEST",
+      "sklizen": "DROUGHT HARVEST"
+    },
+    "start": "Tap an empty bed to plant!",
+    "startKlavesy": "Click a bed – or press its number 1 to 6.",
+    "chody": {
+      "nadpis": "COURSE {n}",
+      "pokracovat": "Let's go!",
+      "hotovo": "RUSTLE, ALL HARVESTED!",
+      "nazvy": {
+        "jaro": "Spring",
+        "leto": "Summer",
+        "sklizen": "Drought"
+      },
+      "popisy": {
+        "jaro": "Plant carrots and lettuce. When a plant gets thirsty, water it – and harvest it when it's ripe!",
+        "leto": "Tomatoes, strawberries and broccoli. Watch out for snails – tap to shoo them away!",
+        "sklizen": "Drought – everything's thirsty! The can holds 4 waterings, then refill it at the well."
+      },
+      "start": {
+        "jaro": "Let's plant!",
+        "leto": "Watch out for snails!",
+        "sklizen": "Save your water!"
+      }
+    },
+    "citoslovce": ["RUSTLE!", "GOT IT!", "HOP!", "LOVELY!"],
+    "zalito": "SPLASH!",
+    "ojej": "OOPS!",
+    "odehnano": "SHOO!",
+    "zlata": "GOLDEN!",
+    "zasazeno": ["Growing!", "Into the soil!", "Now grow!"],
+    "dost": "Everything's already growing – wait for the harvest!",
+    "zizenHlaska": "A plant is thirsty – water it!",
+    "slimakHlaska": "A snail! Tap it!",
+    "zraleHlaska": "It's ripe – harvest it!",
+    "konev": "WATER",
+    "natocit": "Refill",
+    "natocitKlavesa": "space bar",
+    "natacise": "Filling…",
+    "plna": "Full!",
+    "nemasVodu": "The can is empty – refill it at the well!",
+    "pockej": "Still filling – hang on!",
+    "dosla": "Out of water! Refill while you can.",
+    "uvadlo": "Oh no, it wilted…",
+    "snedeno": "A snail ate it!",
+    "shnilo": "It went bad – harvest sooner next time!",
+    "konecHotovo": "All harvested!",
+    "konecCas": "Time's up!",
+    "konecSouhrn": "Points: {body} · Lost: {chyby}",
+    "konecCoSePokazilo": "What went wrong: {seznam}",
+    "druhyChyb": {
+      "uvadlo": "{n}×\u00a0wilted",
+      "snedeno": "{n}×\u00a0eaten by a snail",
+      "shnilo": "{n}×\u00a0went bad"
+    },
+    "tipy": {
+      "uvadlo": "Tip: when you see a drop above a plant, tap it – you'll water it.",
+      "snedeno": "Tip: tap the bed to shoo a snail away. The sooner the better.",
+      "shnilo": "Tip: harvest ripe crops straight away – they don't last long.",
+      "cas": "Tip: plant all six beds at once so more things grow at the same time.",
+      "voda": "Tip: in the drought, refill before the can runs dry – filling takes a moment."
+    },
+    "navod": {
+      "nadpis": "How to play Rustle!",
+      "kroky": [
+        "Tap an empty bed – you'll plant what's still missing from the harvest.",
+        "When you see a drop above a plant, tap it to water it. Otherwise it wilts.",
+        "Tap a snail to shoo it away. Harvest ripe crops before they go bad.",
+        "Three courses: spring, summer and a drought, when you carry water from the well."
+      ],
+      "krokyKlavesy": [
+        "Click an empty bed (or press its number 1–6) – you'll plant what's still missing.",
+        "When you see a drop above a plant, click it to water it. Otherwise it wilts.",
+        "Click a snail to shoo it away. Harvest ripe crops before they go bad.",
+        "Three courses: spring, summer and a drought. Refill water with the well button or the space bar."
+      ],
+      "zacit": "Let's go!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Try again, you'll get it next time!", "Spring done!", "Summer too – great!", "Rustle! Garden master!"],
+    "znovu": "Again",
+    "menu": "Menu"
   }
 }

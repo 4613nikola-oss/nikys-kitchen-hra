@@ -13,6 +13,11 @@ export const BARVY = {
   mata: 0xd3e3c9,       // komiksová mátová
   drevo: 0xe6c08f,      // kuchyňská linka
   vanilka: 0xf6e3b0,    // světle žlutá (příloha na talíři v Křup!)
+  hlina: 0x9b6b43,      // záhonky v Šust!
+  voda: 0x6fa8dc,       // kapka a zalévání (tmavý text na ní 6,6 : 1)
+  vodaHover: 0x5a93c8,  // tlačítko u studny po najetí (tmavý text 5,1 : 1)
+  listi: 0x6f9a52,      // rostoucí rostlinka
+  suche: 0xb39a5a,      // žíznící rostlinka
   bila: 0xffffff,
 } as const;
 

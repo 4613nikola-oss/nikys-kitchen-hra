@@ -2,7 +2,7 @@
 
 ### 🎮 [Hrát hru → 4613nikola-oss.github.io/nikys-kitchen-hra](https://4613nikola-oss.github.io/nikys-kitchen-hra/)
 
-Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, **Mňam!**, **Aha!** (pexeso), **Cink!** (trh), **Křup!** (talíř), **Fakt?!** (pravda, nebo ne), připravují se **Šust!** a **Haló!**.
+Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minihry mají komiksové názvy: **Žbluňk!** (v kódu `Hrnec`), **Chňap!**, **Mňam!**, **Aha!** (pexeso), **Cink!** (trh), **Křup!** (talíř), **Fakt?!** (pravda, nebo ne), **Šust!** (zahrádka), připravuje se **Haló!**.
 
 - **Žbluňk!** – ze skříněk vykukují suroviny, ťukáš na ty z receptu, hlídáš zkažené kousky a překypění. Tři chody: polévka, omeleta s tajným receptem (ukáže se jen na začátku) a pizza na rychlost.
 - **Chňap!** – Tečka vyhazuje suroviny a ty je chytáš (na mobilu ťukáním, na počítači miskou). Tři chody: ovocný salát, zeleninový salát (pravidla naopak) a smoothie se zlatými surovinami.
@@ -11,10 +11,11 @@ Minihry s maskotem Tečkou pro web Niky's Kitchen a appku Jídlo od A–Z. Minih
 - **Cink!** – Tečka nakupuje na trhu: na třech stáncích se střídá zboží s cenou a ty kupuješ jen to, co je na seznamu, a hlídáš, aby ti vystačily peníze. Bez srdíček, hraje se na čas. Tři chody: nákup, letní trh (zboží z farmy je levnější než dovoz) a směna (místo mincí platíš úrodou ze záhonku).
 - **Křup!** – Tečka skládá talíř: na prkénku se objeví jídlo a ty ťukneš na část talíře, kam patří (půlka zelenina a ovoce, čtvrtka bílkoviny, čtvrtka příloha), nebo ho odložíš, když už se nevejde. Tři chody: oběd, talíř pro sportovce (dvakrát víc kousků) a rychlá večeře se zlatými kousky.
 - **Fakt?!** – Tečka ukáže kartu s výrokem o jídle a ty řekneš, jestli je to pravda (tlačítkem, odsunutím karty nebo šipkami). Po odpovědi se dozvíš, jak to je. Bez srdíček – karty, které nevíš, se vrátí. Tři chody: ze zahrady, mýty a bleskovka (na kartu jen pár sekund).
+- **Šust!** – Tečka hospodaří na šesti záhoncích. Ťuknutím zasadíš, zaliješ žíznící rostlinku, odeženeš slimáka nebo sklidíš zralou úrodu, než shnije. Bez srdíček, hraje se na čas. Tři chody: jaro, léto se slimáky a sucho, kdy konev stačí jen na 4 zalití a vodu musíš natáčet u studny (mezerník).
 
 Za každý hotový chod je hvězda (a ve hrách se srdíčky i srdíčko zpátky).
 
-> Stav: **Žbluňk!, Chňap!, Mňam!, Aha!, Cink!, Křup! a Fakt?! jsou hratelné** (mobil i počítač, čeština i angličtina), další minihry se připravují.
+> Stav: **Žbluňk!, Chňap!, Mňam!, Aha!, Cink!, Křup!, Fakt?! a Šust! jsou hratelné** (mobil i počítač, čeština i angličtina), další minihry se připravují.
 
 ## Odkazy
 

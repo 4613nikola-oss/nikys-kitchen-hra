@@ -653,5 +653,94 @@
     "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Zahradu znáš!", "Ani mýty tě nenachytají!", "Fakt?! Mistr faktů!"],
     "znovu": "Znovu",
     "menu": "Menu"
+  },
+  "sust": {
+    "zpet": "Zpět",
+    "body": "Body: {body}",
+    "cas": "{cas} s",
+    "seznamy": {
+      "jaro": "JARNÍ SKLIZEŇ",
+      "leto": "LETNÍ SKLIZEŇ",
+      "sklizen": "SKLIZEŇ V SUCHU"
+    },
+    "start": "Ťukni na prázdný záhonek a zasaď!",
+    "startKlavesy": "Klikni na záhonek – nebo zmáčkni jeho číslo 1 až 6.",
+    "chody": {
+      "nadpis": "{n}. CHOD",
+      "pokracovat": "Jedeme!",
+      "hotovo": "ŠUST, SKLIZENO!",
+      "nazvy": {
+        "jaro": "Jaro",
+        "leto": "Léto",
+        "sklizen": "Sucho"
+      },
+      "popisy": {
+        "jaro": "Zasaď mrkev a salát. Když rostlinka dostane žízeň, zalij ji – a zralou úrodu skliď!",
+        "leto": "Rajčata, jahody a brokolice. Pozor na slimáky – ťuknutím je odeženeš!",
+        "sklizen": "Sucho, všechno žízní! Konev stačí na 4 zalití – pak ji natoč u studny."
+      },
+      "start": {
+        "jaro": "Jdeme sázet!",
+        "leto": "Pozor na slimáky!",
+        "sklizen": "Šetři vodou!"
+      }
+    },
+    "citoslovce": ["ŠUST!", "MÁM!", "HOP!", "PARÁDA!"],
+    "zalito": "ŠPLOUCH!",
+    "ojej": "OJ!",
+    "odehnano": "PRYČ!",
+    "zlata": "ZLATÁ!",
+    "zasazeno": ["Roste!", "Do hlíny!", "Tak, a teď růst!"],
+    "dost": "Všechno už roste – počkej na sklizeň!",
+    "zizenHlaska": "Rostlinka má žízeň – zalij ji!",
+    "slimakHlaska": "Slimák! Ťukni na něj!",
+    "zraleHlaska": "Je to zralé – skliď to!",
+    "konev": "KONEV",
+    "natocit": "Natočit",
+    "natocitKlavesa": "mezerník",
+    "natacise": "Natáčím…",
+    "plna": "Plná!",
+    "nemasVodu": "Konev je prázdná – natoč vodu u studny!",
+    "pockej": "Ještě se natáčí – vydrž!",
+    "dosla": "Došla voda! Natoč ji, dokud to jde.",
+    "uvadlo": "Ach jo, uvadlo to…",
+    "snedeno": "Slimák to snědl!",
+    "shnilo": "Shnilo to – příště skliď dřív!",
+    "konecHotovo": "Všechno sklizeno!",
+    "konecCas": "Čas vypršel!",
+    "konecSouhrn": "Body: {body} · Přišlo vniveč: {chyby}",
+    "konecCoSePokazilo": "Co se pokazilo: {seznam}",
+    "druhyChyb": {
+      "uvadlo": "{n}×\u00a0uvadlo",
+      "snedeno": "{n}×\u00a0snědl slimák",
+      "shnilo": "{n}×\u00a0shnilo"
+    },
+    "tipy": {
+      "uvadlo": "Tip: když nad rostlinkou uvidíš kapku, ťukni na ni – zaliješ ji.",
+      "snedeno": "Tip: slimáka odeženeš ťuknutím na záhonek. Čím dřív, tím líp.",
+      "shnilo": "Tip: zralou úrodu skliď hned – dlouho nevydrží.",
+      "cas": "Tip: sázej na všech šest záhonků najednou, ať roste víc věcí naráz.",
+      "voda": "Tip: v suchu natoč vodu dřív, než konev úplně dojde – natáčení chvíli trvá."
+    },
+    "navod": {
+      "nadpis": "Jak na Šust!",
+      "kroky": [
+        "Ťukni na prázdný záhonek – zasadíš to, co ze sklizně ještě chybí.",
+        "Když nad rostlinkou uvidíš kapku, ťukni – zaliješ ji. Jinak uvadne.",
+        "Na slimáka ťukni, ať odleze. Zralou úrodu skliď, než shnije.",
+        "Čekají tě tři chody: jaro, léto a sucho, kdy musíš nosit vodu ze studny."
+      ],
+      "krokyKlavesy": [
+        "Klikni na prázdný záhonek (nebo zmáčkni jeho číslo 1–6) – zasadíš, co ze sklizně chybí.",
+        "Když nad rostlinkou uvidíš kapku, klikni – zaliješ ji. Jinak uvadne.",
+        "Na slimáka klikni, ať odleze. Zralou úrodu skliď, než shnije.",
+        "Tři chody: jaro, léto a sucho. V suchu natočíš vodu tlačítkem u studny nebo mezerníkem."
+      ],
+      "zacit": "Jdu na to!",
+      "otevrit": "?"
+    },
+    "konecHvezdy": ["Zkus to znovu, příště to dáš!", "Jaro zvládnuté!", "Léto taky – skvělé!", "Šust! Mistr zahrady!"],
+    "znovu": "Znovu",
+    "menu": "Menu"
   }
 }
