@@ -406,12 +406,12 @@
       "popisy": {
         "nakup": "Kup, co je na seznamu. Stejná věc bývá za 1 i za 2 mince – kupuj levněji, ušetřené mince jsou body navíc!",
         "sezona": "Stejné zboží je z farmy za 1 minci, nebo z dovozu za 3. Peněz je tak akorát – kupuj sezónně!",
-        "smena": "Peníze nemáš, ale máš mrkev a rajčata ze záhonku. Vyměň je za to, co je na seznamu!"
+        "smena": "Peníze nemáš, ale máš mrkev a rajčata ze záhonku. Kolik jich máš, vidíš nahoře v rámečku. Cedulka ukáže, kolik mrkví nebo rajčat zboží stojí."
       },
       "start": {
         "nakup": "Jdeme nakupovat!",
         "sezona": "Hledej zboží z farmy!",
-        "smena": "Úroda za zboží – jdeme měnit!"
+        "smena": "Nahoře v rámečku je, co můžeš vyměnit. Na co nemáš, má cedulku vybledlou!"
       }
     },
     "citoslovce": ["CINK!", "BRNK!", "KUP!", "ŠUP!"],

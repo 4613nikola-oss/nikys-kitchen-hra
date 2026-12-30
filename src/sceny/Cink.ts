@@ -21,7 +21,8 @@ import { HODNOTY, KoloCink, type DruhChyby, type Nabidka, type Platidlo, type Vy
 import { hrajeSePrstem } from "../zarizeni";
 
 // Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
-const PENEZENKA_Y = 252;
+const PENEZENKA_Y = 254;
+const PENEZENKA = { vyska: 50, okraj: 18, meritkoUrody: 0.6 };   // bílý rámeček s penězi nebo úrodou
 const DLAZBA_Y = 285;                                  // horní hrana dlážděného náměstí
 const STANEK = { y: 535, sirka: 206, rozestup: 228, markyzaY: -165, markyzaVyska: 56, pruhy: 6, pultY: 70, pultVyska: 56 };
 const ZBOZI = { y: -22, meritko: 1.1 };                // poloha zboží na stánku (od středu stánku)
@@ -54,6 +55,8 @@ interface Stanek {
   odpocet: Phaser.GameObjects.Rectangle;
   /** id zboží, které stánek právě ukazuje (aby se nepřekreslovalo zbytečně) */
   idZbozi: number;
+  /** jestli na zboží stačí peníze nebo úroda (null = zatím nezjištěno) */
+  mamNa: boolean | null;
 }
 
 export class Cink extends Phaser.Scene {
@@ -173,15 +176,20 @@ export class Cink extends Phaser.Scene {
     this.penezenka.add(popis);
     let x = 16;
     for (const [platidlo, kolik] of polozky) {
-      const ikona = this.ikonaPlatidla(platidlo).setPosition(x + 20, 0).setScale(platidlo === "mince" ? 1 : 0.45);
+      const ikona = this.ikonaPlatidla(platidlo).setPosition(x + 20, 0).setScale(platidlo === "mince" ? 1 : PENEZENKA.meritkoUrody);
       const pocet = this.add.text(x + 46, 0, String(kolik), {
         fontFamily: PISMA.komiks, fontSize: "36px", color: kolik > 0 ? BARVY_TEXTU.inkoust : BARVY_TEXTU.terakota,
       }).setOrigin(0, 0.5);
       this.penezenka.add([ikona, pocet]);
       x += 46 + pocet.width + 24;
     }
-    // celé zarovnat na střed obrazovky
-    this.penezenka.setX(STRED.x - (x - popis.width) / 2 + popis.width / 2);
+    // bílý rámeček kolem všeho, ať je hned vidět, čím můžeš platit; celé na střed obrazovky
+    const levy = -popis.width - PENEZENKA.okraj;
+    const pravy = x - 24 + PENEZENKA.okraj;
+    const stred = (levy + pravy) / 2;
+    this.penezenka.addAt(this.add.rectangle(stred, 0, pravy - levy, PENEZENKA.vyska, BARVY.bila)
+      .setRounded(14).setStrokeStyle(4, BARVY.inkoust), 0);
+    this.penezenka.setX(STRED.x - stred);
   }
 
   private ikonaPlatidla(platidlo: Platidlo): Phaser.GameObjects.Image {
@@ -244,7 +252,7 @@ export class Cink extends Phaser.Scene {
     const kontejner = this.add.container(x, STANEK.y, [...prvky, zbozi, puvod, cedulka, odpocetPozadi, odpocet, cislo]);
     kontejner.setSize(sirka, pultY + pultVyska - markyzaY + markyzaVyska).setInteractive({ useHandCursor: true });
     kontejner.on("pointerup", () => this.kup(index));
-    return { kontejner, zbozi, cenaText, cenaIkona, cedulka, puvod, odpocet, idZbozi: 0 };
+    return { kontejner, zbozi, cenaText, cenaIkona, cedulka, puvod, odpocet, idZbozi: 0, mamNa: null };
   }
 
   /** Košík vpravo dole – sem letí koupené zboží */
@@ -273,7 +281,7 @@ export class Cink extends Phaser.Scene {
     stanek.zbozi.setTexture(klicSuroviny(nabidka.surovina)).setVisible(true);
     stanek.cenaText.setText(String(nabidka.cena));
     stanek.cenaIkona.setTexture(nabidka.platidlo === "mince" ? klicIkony("mince", VELIKOST_IKONY) : klicSuroviny(nabidka.platidlo))
-      .setScale(nabidka.platidlo === "mince" ? 0.8 : 0.36);
+      .setScale(nabidka.platidlo === "mince" ? 0.8 : 0.46);
     stanek.cedulka.setVisible(true);
     this.ukazPuvod(stanek, nabidka);
     if (!chceOmezitPohyb()) {
@@ -297,7 +305,17 @@ export class Cink extends Phaser.Scene {
       const nabidka = this.kolo.nabidky[i];
       const podil = nabidka ? Phaser.Math.Clamp(nabidka.zbyvaMs / vydrzNabidky.od, 0, 1) : 0;
       stanek.odpocet.setScale(podil, 1);
+      this.ukazJestliMamNa(stanek, nabidka);
     });
+  }
+
+  /** Na co nemáš, má cedulku vybledlou a cenu červeně – hned vidíš, co si můžeš dovolit */
+  private ukazJestliMamNa(stanek: Stanek, nabidka: Nabidka | null) {
+    const mamNa = !nabidka || this.kolo.mam(nabidka.platidlo) >= nabidka.cena;
+    if (mamNa === stanek.mamNa) return;      // text se překresluje jen při změně
+    stanek.mamNa = mamNa;
+    stanek.cedulka.setAlpha(mamNa ? 1 : 0.55);
+    stanek.cenaText.setColor(mamNa ? BARVY_TEXTU.inkoust : BARVY_TEXTU.terakota);
   }
 
   private obnovListu() {
@@ -348,7 +366,7 @@ export class Cink extends Phaser.Scene {
 
   /** Z cedulky vyletí „−2 (mince)“ k peněžence a ta cinkne – je vidět, kolik peněz ubylo */
   private ukazPlatbu(nabidka: Nabidka, x: number, y: number) {
-    const ikona = this.ikonaPlatidla(nabidka.platidlo).setScale(nabidka.platidlo === "mince" ? 0.8 : 0.36).setPosition(24, 0);
+    const ikona = this.ikonaPlatidla(nabidka.platidlo).setScale(nabidka.platidlo === "mince" ? 0.8 : 0.46).setPosition(24, 0);
     const castka = this.add.text(-6, 0, `−${nabidka.cena}`, {
       fontFamily: PISMA.komiks, fontSize: "34px", color: BARVY_TEXTU.terakota, stroke: BARVY_TEXTU.bila, strokeThickness: 6,
     }).setOrigin(1, 0.5);

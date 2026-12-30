@@ -406,12 +406,12 @@
       "popisy": {
         "nakup": "Buy what's on the list. The same thing can cost 1 or 2 coins – buy it cheaper, every coin you save means extra points!",
         "sezona": "The same goods come from a farm for 1 coin or imported for 3. You have just enough money – buy seasonal!",
-        "smena": "No money this time, but you have carrots and tomatoes from your garden. Swap them for what's on the list!"
+        "smena": "No money this time, but you have carrots and tomatoes from your garden. The frame at the top shows how many you have. The tag shows how many carrots or tomatoes each thing costs."
       },
       "start": {
         "nakup": "Let's go shopping!",
         "sezona": "Look for farm goods!",
-        "smena": "Harvest for goods – let's swap!"
+        "smena": "The frame at the top shows what you can swap. Faded tags mean you can't afford it!"
       }
     },
     "citoslovce": ["KA-CHING!", "CLINK!", "BUY!", "YES!"],
