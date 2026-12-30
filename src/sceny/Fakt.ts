@@ -20,7 +20,7 @@ import { hrajeSePrstem } from "../zarizeni";
 
 // Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
 const POCITADLO_Y = 146;
-const KARTA = { x: STRED.x, y: 385, sirka: 540, vyska: 330, obrazekY: -88, textY: 40, sirkaTextu: 470 };
+const KARTA = { x: STRED.x, y: 385, sirka: 540, vyska: 330, obrazekY: -88, textY: 30, verdiktY: 122, sirkaTextu: 470 };
 const RAZITKO = { x: 165, y: -120, uhel: 10 };             // razítko PRAVDA!/NEPRAVDA! v rohu karty, ať nezakryje výrok
 const ODSUNUTI = { naOdpoved: 130, uhel: 18, kam: 620 };   // px tahu prstem, náklon karty, kam karta odletí
 const ODPOCET = { y: 578, sirka: 300, vyska: 14 };
@@ -59,6 +59,8 @@ export class Fakt extends Phaser.Scene {
   private obrazek!: Phaser.GameObjects.Image;
   private textKarty!: Phaser.GameObjects.Text;
   private razitko!: Phaser.GameObjects.Text;
+  /** po odpovědi pod výrokem: „Je to pravda.“ / „Není to pravda.“ */
+  private verdikt!: Phaser.GameObjects.Text;
   private odpocetPozadi!: Phaser.GameObjects.Rectangle;
   private odpocet!: Phaser.GameObjects.Rectangle;
 
@@ -145,7 +147,10 @@ export class Fakt extends Phaser.Scene {
     this.razitko = this.add.text(RAZITKO.x, RAZITKO.y, "", {
       fontFamily: PISMA.komiks, fontSize: "46px", color: BARVY_TEXTU.bila, padding: { x: 14, y: 2 },
     }).setOrigin(0.5).setAngle(RAZITKO.uhel).setVisible(false);
-    this.karta = this.add.container(x, y, [stin, plocha, this.obrazek, this.textKarty, this.razitko]).setVisible(false);
+    this.verdikt = this.add.text(0, KARTA.verdiktY, "", {
+      fontFamily: PISMA.text, fontStyle: "800", fontSize: "26px", color: BARVY_TEXTU.tlumeny,
+    }).setOrigin(0.5).setVisible(false);
+    this.karta = this.add.container(x, y, [stin, plocha, this.obrazek, this.textKarty, this.verdikt, this.razitko]).setVisible(false);
 
     this.karta.setSize(sirka, vyska).setInteractive({ draggable: true, useHandCursor: true });
     this.input.dragDistanceThreshold = 10;
@@ -213,6 +218,7 @@ export class Fakt extends Phaser.Scene {
     else this.obrazek.setVisible(false);
     this.textKarty.setText(texty.text).setY(vyrok.obrazek ? KARTA.textY : 0);
     this.razitko.setVisible(false);
+    this.verdikt.setVisible(false);
     this.karta.setPosition(KARTA.x, KARTA.y).setAngle(0).setAlpha(1).setVisible(true);
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: this.karta, scale: { from: 0.6, to: 1 }, alpha: { from: 0, to: 1 }, duration: 220, ease: "Back.out" });
@@ -237,11 +243,12 @@ export class Fakt extends Phaser.Scene {
     this.cekame = true;
     this.cekameOd = this.uplynuloMs;
     const proc = karta ? this.t.vyroky[karta.id].proc : "";
-    if (karta) this.ukazRazitko(karta.pravda);
+    this.ukazRazitko(vysledek === "spravne");
+    if (karta) this.verdikt.setText(karta.pravda ? this.t.jePravda : this.t.neniPravda).setVisible(true);
 
     if (vysledek === "spravne") {
-      ukazCitoslovce(this, KARTA.x + 180, KARTA.y - 150, Phaser.Utils.Array.GetRandom(this.t.citoslovce));
-      ukazBody(this, KARTA.x, KARTA.y - 190, body);
+      ukazCitoslovce(this, KARTA.x - 185, KARTA.y - 150, Phaser.Utils.Array.GetRandom(this.t.citoslovce));
+      ukazBody(this, KARTA.x - 60, KARTA.y - 190, body);
       if (this.kolo.kombo >= HODNOTY.komboOd) ukazVelkyNapis(this, KARTA.y + 230, doplnText(this.t.kombo, { kombo: this.kolo.kombo }));
       this.rekni(proc, "radost");
     } else {
@@ -259,9 +266,10 @@ export class Fakt extends Phaser.Scene {
     this.dalsiKartaZa = this.time.delayedCall(vysledek === "spravne" ? PAUZA.spravne : PAUZA.spatne, () => this.odhodKartu(smer));
   }
 
-  private ukazRazitko(pravda: boolean) {
-    this.razitko.setText(pravda ? this.t.razitkoPravda : this.t.razitkoNepravda)
-      .setBackgroundColor(pravda ? BARVY_TEXTU.zelena : BARVY_TEXTU.terakota).setVisible(true);
+  /** Razítko hodnotí odpověď hráče: SPRÁVNĚ! (zeleně), nebo VEDLE! (červeně) */
+  private ukazRazitko(spravne: boolean) {
+    this.razitko.setText(spravne ? this.t.razitkoSpravne : this.t.razitkoVedle)
+      .setBackgroundColor(spravne ? BARVY_TEXTU.zelena : BARVY_TEXTU.terakota).setVisible(true);
     if (!chceOmezitPohyb()) this.tweens.add({ targets: this.razitko, scale: { from: 1.8, to: 1 }, duration: 200, ease: "Back.out" });
   }
 

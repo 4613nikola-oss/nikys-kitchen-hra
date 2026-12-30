@@ -561,8 +561,10 @@
     "spravneZ": "SPRÁVNĚ {n}/{z}",
     "pravda": "PRAVDA",
     "nepravda": "NEPRAVDA",
-    "razitkoPravda": "PRAVDA!",
-    "razitkoNepravda": "NEPRAVDA!",
+    "razitkoSpravne": "SPRÁVNĚ!",
+    "razitkoVedle": "VEDLE!",
+    "jePravda": "Je to pravda.",
+    "neniPravda": "Není to pravda.",
     "start": "Je to pravda, nebo ne? Ťukni na tlačítko – nebo kartu odsuň doleva či doprava.",
     "startKlavesy": "Je to pravda, nebo ne? Šipka vlevo = nepravda, šipka vpravo = pravda.",
     "chody": {
