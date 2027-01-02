@@ -5,7 +5,8 @@
 export const BARVY = {
   papir: 0xf4efe2,      // pozadí jako novinový papír
   inkoust: 0x1f1d1a,    // obrysy (kontrast 15 : 1 na papíře)
-  zelena: 0x3d5233,     // hlavní barva značky
+  zelena: 0x3d5233,     // hlavní barva značky (bílý text na ní 9,6 : 1)
+  zelenaHover: 0x2e3e26,
   terakota: 0xa24e33,   // hlavní tlačítko
   terakotaHover: 0x87402a,
   horcice: 0xe9b949,    // komiksová žlutá

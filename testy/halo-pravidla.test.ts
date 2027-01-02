@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { castJidla } from "../src/krup/pravidla.ts";
-import { CHODY, HODNOTY, KoloHalo, novaObjednavka, pocetKousku, sedi } from "../src/halo/pravidla.ts";
+import { CHODY, HODNOTY, KoloHalo, maNavic, novaObjednavka, pocetKousku, prubeh, sedi } from "../src/halo/pravidla.ts";
 
 const PRVNI = () => 0;          // náhoda vždy vybere první možnost
 
@@ -41,6 +41,16 @@ test("podnos sedí bez ohledu na pořadí; navíc nebo míň nesedí", () => {
   assert.ok(!sedi(objednavka, ["chleba"]));
   assert.ok(!sedi(objednavka, ["chleba", "vejce", "syr"]));
   assert.ok(!sedi(objednavka, ["chleba", "chleba"]));
+});
+
+test("průběh ukazuje, co už je na podnosu; navíc se pozná", () => {
+  const objednavka = { druh: "jidla" as const, jidla: { vejce: 2, chleba: 1 } };
+  assert.deepEqual(prubeh(objednavka, ["vejce", "syr"]), [{ klic: "vejce", chce: 2, ma: 1 }, { klic: "chleba", chce: 1, ma: 0 }]);
+  assert.ok(maNavic(objednavka, ["vejce", "syr"]));
+  assert.ok(!maNavic(objednavka, ["vejce", "vejce"]));
+  assert.ok(maNavic(objednavka, ["chleba", "chleba"]));
+  const prani = { druh: "casti" as const, casti: { bilkovina: 1 } };
+  assert.deepEqual(prubeh(prani, ["ryba"]), [{ klic: "bilkovina", chce: 1, ma: 1 }]);
 });
 
 test("přání sedí s jakýmkoli jídlem správného druhu", () => {

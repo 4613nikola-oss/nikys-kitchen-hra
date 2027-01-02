@@ -748,10 +748,15 @@
     "body": "Body: {body}",
     "cas": "{cas} s",
     "obslouzeno": "Obslouženo: {n}/{cil}",
-    "start": "Ťukej na jídlo v regálu a pak na zákazníka!",
-    "startKlavesy": "Jídlo dáš na podnos klávesami 1–6, zákazníkovi ho podáš Q, W nebo E.",
-    "prvni": "Někdo přišel! Nandej na podnos, co chce, a ťukni na něj.",
-    "prvniKlavesy": "Někdo přišel! Nandej na podnos, co chce, a podej mu ho (Q, W, E).",
+    "start": "Vítej v bistru! Za chvilku přijde první zákazník.",
+    "startKlavesy": "Vítej v bistru! Za chvilku přijde první zákazník.",
+    "podat": "PODAT",
+    "krok1": "V bublině je, co chce. Ťukni na to dole v regálu – dá se to na podnos.",
+    "krok1Klavesy": "V bublině je, co chce. Klikni na to dole v regálu (nebo zmáčkni jeho číslo) – dá se to na podnos.",
+    "krok2": "Máš to! Teď ťukni na zelené tlačítko PODAT.",
+    "krok2Klavesy": "Máš to! Teď klikni na zelené tlačítko PODAT (nebo zmáčkni písmeno na něm).",
+    "krok3": "Paráda! Takhle obsluž všechny – než jim v bublině dojde proužek trpělivosti.",
+    "krokNavic": "Tohle nechce. Vysyp podnos a zkus to znovu.",
     "telefonHlaska": "Haló! Objednávka po telefonu – je jen napsaná, čti pozorně!",
     "dochazi": "Někdo už se mračí – pospěš si!",
     "vysypat": "Vysypat",
@@ -806,21 +811,21 @@
     },
     "tipy": {
       "spatne": "Tip: než podnos podáš, porovnej ho s bublinou – kousek po kousku.",
-      "odesel": "Tip: obsluž nejdřív toho, komu proužek trpělivosti zčervenal.",
+      "odesel": "Tip: obsluž nejdřív toho, komu proužek v bublině zčervenal.",
       "cas": "Tip: podnos můžeš chystat, už když zákazník přichází."
     },
     "navod": {
       "nadpis": "Jak na Haló!",
       "kroky": [
-        "K pultu chodí zákazníci. V bublině mají, co chtějí.",
-        "Ťukni na jídlo v regálu – dáš ho na podnos. Spleteš se? Podnos vysyp.",
-        "Pak ťukni na zákazníka a podáš mu podnos. Než mu dojde trpělivost!",
+        "K pultu přijde zákazník. V bublině nad ním je, co chce.",
+        "Ťukni na to jídlo v regálu dole – dá se na podnos. Spleteš se? Podnos vysyp.",
+        "Když je na podnosu všechno, tlačítko PODAT zezelená. Ťukni na něj, než proužek v bublině dojde!",
         "Tři chody: snídaně, objednávky po telefonu a přání, kde vybíráš ty."
       ],
       "krokyKlavesy": [
-        "K pultu chodí zákazníci. V bublině mají, co chtějí.",
-        "Klávesami 1–6 (nebo kliknutím) dáš jídlo na podnos. Spleteš se? Zmáčkni X.",
-        "Q, W nebo E podá podnos zákazníkovi vlevo, uprostřed nebo vpravo.",
+        "K pultu přijde zákazník. V bublině nad ním je, co chce.",
+        "Kliknutím na jídlo v regálu (nebo klávesou 1–6) ho dáš na podnos. Spleteš se? Zmáčkni X.",
+        "Když je na podnosu všechno, tlačítko PODAT zezelená. Klikni na něj (nebo Q, W, E), než proužek v bublině dojde!",
         "Tři chody: snídaně, objednávky po telefonu a přání, kde vybíráš ty."
       ],
       "zacit": "Jdu na to!",

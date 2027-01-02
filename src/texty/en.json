@@ -748,10 +748,15 @@
     "body": "Points: {body}",
     "cas": "{cas} s",
     "obslouzeno": "Served: {n}/{cil}",
-    "start": "Tap food on the shelf, then tap a customer!",
-    "startKlavesy": "Put food on the tray with keys 1–6, hand it over with Q, W or E.",
-    "prvni": "Someone's here! Put what they want on the tray and tap them.",
-    "prvniKlavesy": "Someone's here! Put what they want on the tray and hand it over (Q, W, E).",
+    "start": "Welcome to the bistro! The first customer is on the way.",
+    "startKlavesy": "Welcome to the bistro! The first customer is on the way.",
+    "podat": "SERVE",
+    "krok1": "The bubble shows what they want. Tap it on the shelf below – it goes on the tray.",
+    "krok1Klavesy": "The bubble shows what they want. Click it on the shelf below (or press its number) – it goes on the tray.",
+    "krok2": "Got it! Now tap the green SERVE button.",
+    "krok2Klavesy": "Got it! Now click the green SERVE button (or press the letter on it).",
+    "krok3": "Great! Serve everyone like that – before the patience bar in their bubble runs out.",
+    "krokNavic": "They don't want that. Empty the tray and try again.",
     "telefonHlaska": "Hello! A phone order – it's only written, read carefully!",
     "dochazi": "Someone's frowning – hurry up!",
     "vysypat": "Empty",
@@ -806,21 +811,21 @@
     },
     "tipy": {
       "spatne": "Tip: before handing over the tray, compare it with the bubble piece by piece.",
-      "odesel": "Tip: serve whoever's patience bar has turned red first.",
+      "odesel": "Tip: serve whoever's bubble bar has turned red first.",
       "cas": "Tip: you can prepare the tray while a customer is still arriving."
     },
     "navod": {
       "nadpis": "How to play Yoo-hoo!",
       "kroky": [
-        "Customers come to the counter. Their bubble shows what they want.",
-        "Tap food on the shelf to put it on the tray. Made a mistake? Empty the tray.",
-        "Then tap the customer to hand over the tray. Before they run out of patience!",
+        "A customer comes to the counter. The bubble above them shows what they want.",
+        "Tap that food on the shelf below – it goes on the tray. Made a mistake? Empty the tray.",
+        "When everything is on the tray, the SERVE button turns green. Tap it before the bar in the bubble runs out!",
         "Three courses: breakfast, phone orders and wishes, where you choose the food."
       ],
       "krokyKlavesy": [
-        "Customers come to the counter. Their bubble shows what they want.",
-        "Keys 1–6 (or a click) put food on the tray. Made a mistake? Press X.",
-        "Q, W or E hands the tray to the customer on the left, middle or right.",
+        "A customer comes to the counter. The bubble above them shows what they want.",
+        "Click food on the shelf (or press 1–6) to put it on the tray. Made a mistake? Press X.",
+        "When everything is on the tray, the SERVE button turns green. Click it (or Q, W, E) before the bar in the bubble runs out!",
         "Three courses: breakfast, phone orders and wishes, where you choose the food."
       ],
       "zacit": "Let's go!",

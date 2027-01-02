@@ -100,17 +100,47 @@ export interface Udalost {
   co: "prisel" | "odesel";
 }
 
-/** Sedí podnos s objednávkou? (na pořadí nezáleží) */
-export function sedi(objednavka: Objednavka, podnos: readonly Surovina[]): boolean {
+/** Kolik čeho je na podnosu – podle jídel, nebo podle druhů (u přání) */
+function spocitej(objednavka: Objednavka, podnos: readonly Surovina[]): Map<string, number> {
   const pocty = new Map<string, number>();
   for (const jidlo of podnos) {
     const klic = objednavka.druh === "jidla" ? jidlo : castJidla(jidlo);
     pocty.set(klic, (pocty.get(klic) ?? 0) + 1);
   }
-  const chce: Partial<Record<string, number>> = objednavka.druh === "jidla" ? objednavka.jidla : objednavka.casti;
+  return pocty;
+}
+
+function coChce(objednavka: Objednavka): Partial<Record<string, number>> {
+  return objednavka.druh === "jidla" ? objednavka.jidla : objednavka.casti;
+}
+
+/** Sedí podnos s objednávkou? (na pořadí nezáleží) */
+export function sedi(objednavka: Objednavka, podnos: readonly Surovina[]): boolean {
+  const pocty = spocitej(objednavka, podnos);
+  const chce = coChce(objednavka);
   const klice = new Set([...pocty.keys(), ...Object.keys(chce)]);
   for (const klic of klice) if ((pocty.get(klic) ?? 0) !== (chce[klic] ?? 0)) return false;
   return true;
+}
+
+/** Jedna položka objednávky: co (jídlo nebo druh), kolik chce, kolik už je na podnosu (nejvýš kolik chce) */
+export interface PolozkaPrubehu {
+  klic: string;
+  chce: number;
+  ma: number;
+}
+
+/** Co z objednávky už je na podnosu – aby se dalo v bublině odškrtávat */
+export function prubeh(objednavka: Objednavka, podnos: readonly Surovina[]): PolozkaPrubehu[] {
+  const pocty = spocitej(objednavka, podnos);
+  return Object.entries(coChce(objednavka)).map(([klic, n]) => ({ klic, chce: n ?? 0, ma: Math.min(n ?? 0, pocty.get(klic) ?? 0) }));
+}
+
+/** Je na podnosu něco, co zákazník nechce (nebo víc, než chce)? */
+export function maNavic(objednavka: Objednavka, podnos: readonly Surovina[]): boolean {
+  const chce = coChce(objednavka);
+  for (const [klic, n] of spocitej(objednavka, podnos)) if (n > (chce[klic] ?? 0)) return true;
+  return false;
 }
 
 /** Kolik kousků objednávka má */

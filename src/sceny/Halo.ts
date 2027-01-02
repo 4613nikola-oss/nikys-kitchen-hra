@@ -1,5 +1,7 @@
 // Minihra Haló!: Tečkino bistro. K pultu chodí zákazníci (ve druhém chodu volají po telefonu)
-// s objednávkou v bublině. Ťukáním na regál nandáš jídlo na podnos, ťuknutím na zákazníka mu ho podáš.
+// s objednávkou v bublině. Ťukáním na regál nandáš jídlo na podnos a tlačítkem PODAT ho zákazníkovi podáš
+// (PODAT zezelená, když podnos sedí; v bublině se odškrtává, co už je na podnosu).
+// U prvního zákazníka hráče provede Tečka krok za krokem a čas mezitím stojí.
 // Na počítači i klávesami: 1–6 regál, Q W E zákazníci, X vysypat podnos.
 // Pravidla jsou v src/halo/pravidla.ts, tady je jen to, co je vidět.
 import * as Phaser from "phaser";
@@ -7,7 +9,7 @@ import { STRED, vycentrujKameru } from "../obrazovka";
 import { BARVY, BARVY_TEXTU, PISMA } from "../styl";
 import { klicSuroviny, nactiObrazkySurovin, type Surovina } from "../suroviny";
 import { castJidla } from "../krup/pravidla";
-import { KoloHalo, type Cast, type DruhChyby, type Objednavka, type Udalost } from "../halo/pravidla";
+import { KoloHalo, maNavic, prubeh, sedi, type Cast, type DruhChyby, type Objednavka, type Udalost } from "../halo/pravidla";
 import { nahodnyVzhled, vytvorTelefon, vytvorZakaznika, type KreslenyZakaznik, type NaladaZakaznika } from "../halo/kresbaZakaznika";
 import { klicTecky, nactiTecku, type Nalada } from "../tecka";
 import { doplnText, nactiJazyk, texty, type Texty } from "../texty/jazyk";
@@ -24,11 +26,15 @@ import { hrajeSePrstem } from "../zarizeni";
 // Rozvržení obrazovky (návrh 720 × 960, viz obrazovka.ts)
 const POCITADLO = { x: 680, y: 98 };
 const MISTA_X = [135, 360, 585];
-const OBJEDNAVKA = { y: 200, sirka: 206, vyska: 116, ocasek: 18 };
+// bublina s objednávkou: nahoře co chce, dole proužek trpělivosti
+const OBJEDNAVKA = { y: 196, sirka: 206, vyska: 132, ocasek: 18, obsahY: -12, radek: 26, trpelivostY: 46 };
+const ODSKRTNUTO = { dx: 24, dy: -24, polomer: 13 };     // zelené kolečko s fajfkou u hotové položky
 const ZAKAZNIK = { y: 352, telefonY: 350, prichod: 40 };    // telefon stojí na pultu
 const DOTYK = { y: 300, sirka: 220, vyska: 330 };        // kam se dá ťuknout, když chceš zákazníka obsloužit
 const PULT = { y: 462, vyska: 60, sirka: 700 };
-const TRPELIVOST = { sirka: 140, vyska: 14, klavesaX: -92 };
+const TRPELIVOST = { sirka: 160, vyska: 12 };
+const PODAT = { sirka: 196, vyska: 48, stin: 5, pulz: 1.08 };   // tlačítko PODAT na pultu u každého zákazníka
+const ZARE_REGALU = { okraj: 18, od: 0.35, do: 0.9 };    // zelená záře za jídlem, na které má hráč ťuknout (průvodce)
 const PODNOS = { x: 290, y: 556, sirka: 440, vyska: 104, mista: [-153, -51, 51, 153], polomerTalirku: 42, meritko: 0.62, popisekY: -52 };
 const VYSYPAT = { x: 612, y: 556, sirka: 168, vyska: 60, klavesaY: 44 };
 const REGAL = { y: 676, prvniX: 70, rozestup: 116, dlazdice: 104, meritko: 0.8 };
@@ -49,16 +55,28 @@ const KLAVESY_MIST = ["Q", "W", "E"];
 
 type TextyHalo = Texty["halo"];
 
+type StavPodat = "skryto" | "ceka" | "sedi";
+
+/** Tlačítko PODAT: bílé, a když podnos sedí s objednávkou, zezelená a pulzuje */
+interface TlacitkoPodat {
+  kontejner: Phaser.GameObjects.Container;
+  plocha: Phaser.GameObjects.Rectangle;
+  text: Phaser.GameObjects.Text;
+  stav: StavPodat;
+  pulz?: Phaser.Tweens.Tween;
+}
+
 /** Co je vidět na jednom místě u pultu */
 interface MistoNaObrazovce {
   id: number | null;                       // který zákazník tu je (z pravidel)
   postava?: Phaser.GameObjects.Container;
   kresleny?: KreslenyZakaznik;             // jen u lidí, telefon náladu nemá
   objednavka?: Phaser.GameObjects.Container;
+  obsahObjednavky?: Phaser.GameObjects.Container;   // překreslí se, když se změní podnos (odškrtávání)
+  trpelivost?: Phaser.GameObjects.Rectangle;
   nalada: NaladaZakaznika;
   zlobiSeDo: number;                       // čas hry, do kdy se mračí kvůli špatnému podnosu
-  trpelivostPozadi: Phaser.GameObjects.Rectangle;
-  trpelivost: Phaser.GameObjects.Rectangle;
+  podat: TlacitkoPodat;
 }
 
 export class Halo extends Phaser.Scene {
@@ -69,7 +87,11 @@ export class Halo extends Phaser.Scene {
   private naPodnosu!: Phaser.GameObjects.Container;
   private pocitadlo!: Phaser.GameObjects.Text;
   private regal: Phaser.GameObjects.Image[] = [];
+  private zare: Phaser.GameObjects.Rectangle[] = [];
   private regalKontejner!: Phaser.GameObjects.Container;
+  /** průvodce u prvního zákazníka: čas stojí a Tečka radí krok za krokem */
+  private ucim = false;
+  private radaPruvodce = "";
   private skonceno = false;
   private bezi = false;
   private uplynuloMs = 0;
@@ -99,6 +121,8 @@ export class Halo extends Phaser.Scene {
     this.skonceno = false;
     this.bezi = false;
     this.rekla = new Set();
+    this.ucim = this.kolo.chod.druh === "obrazky";
+    this.radaPruvodce = "";
     this.zacniCasChodu();
 
     vycentrujKameru(this, "nahore");
@@ -123,8 +147,10 @@ export class Halo extends Phaser.Scene {
 
   update(_cas: number, delta: number) {
     if (this.skonceno || !this.bezi) return;
-    this.uplynuloMs += delta;
-    for (const udalost of this.kolo.obnov(delta)) this.zareagujNaUdalost(udalost);
+    // během průvodce čas stojí: první zákazník počká a další nepřijdou
+    const beh = this.ucim ? 0 : delta;
+    this.uplynuloMs += beh;
+    for (const udalost of this.kolo.obnov(beh)) this.zareagujNaUdalost(udalost);
     this.mista.forEach((_, i) => this.posunTrpelivost(i));
     this.hlidejCas(this.uplynuloMs / 1000);
   }
@@ -149,23 +175,86 @@ export class Halo extends Phaser.Scene {
 
   // ——— Stavba obrazovky ———
 
-  /** Dřevěný pult se třemi místy: na každém proužek trpělivosti a (na počítači) písmeno klávesy */
+  /** Dřevěný pult se třemi místy: u každého zákazníka tlačítko PODAT (na počítači i s písmenem klávesy) */
   private vytvorPult() {
     this.add.rectangle(STRED.x + 6, PULT.y + 6, PULT.sirka, PULT.vyska, BARVY.inkoust).setRounded(16).setDepth(1);
     this.add.rectangle(STRED.x, PULT.y, PULT.sirka, PULT.vyska, BARVY.drevo).setRounded(16).setStrokeStyle(5, BARVY.inkoust).setDepth(1);
     MISTA_X.forEach((x, i) => {
-      const trpelivostPozadi = this.add.rectangle(x, PULT.y, TRPELIVOST.sirka, TRPELIVOST.vyska, BARVY.bila).setStrokeStyle(3, BARVY.inkoust).setDepth(1);
-      const trpelivost = this.add.rectangle(x - TRPELIVOST.sirka / 2, PULT.y, TRPELIVOST.sirka, TRPELIVOST.vyska, BARVY.zelena).setOrigin(0, 0.5).setDepth(1);
-      if (!hrajeSePrstem()) {
-        this.add.text(x + TRPELIVOST.klavesaX, PULT.y, KLAVESY_MIST[i], {
-          fontFamily: PISMA.komiks, fontSize: "30px", color: BARVY_TEXTU.inkoust,
-        }).setOrigin(0.5).setDepth(1);
-      }
       const dotyk = this.add.zone(x, DOTYK.y, DOTYK.sirka, DOTYK.vyska).setInteractive({ useHandCursor: true });
       dotyk.on("pointerup", () => this.obsluz(i));
-      this.mista.push({ id: null, nalada: "ceka", zlobiSeDo: 0, trpelivostPozadi, trpelivost });
-      this.posunTrpelivost(i);
+      this.mista.push({ id: null, nalada: "ceka", zlobiSeDo: 0, podat: this.vytvorPodat(x, i) });
     });
+  }
+
+  private vytvorPodat(x: number, i: number): TlacitkoPodat {
+    const { sirka, vyska } = PODAT;
+    const stin = this.add.rectangle(PODAT.stin, PODAT.stin, sirka, vyska, BARVY.inkoust).setRounded(14);
+    const plocha = this.add.rectangle(0, 0, sirka, vyska, BARVY.bila).setRounded(14).setStrokeStyle(4, BARVY.inkoust);
+    const popis = hrajeSePrstem() ? this.t.podat : `${this.t.podat} · ${KLAVESY_MIST[i]}`;
+    const text = this.add.text(0, 0, popis, {
+      fontFamily: PISMA.text, fontStyle: "700", fontSize: "24px", color: BARVY_TEXTU.inkoust,
+    }).setOrigin(0.5);
+    const kontejner = this.add.container(x, PULT.y, [stin, plocha, text]).setDepth(2).setVisible(false);
+    kontejner.setSize(sirka, vyska).setInteractive({ useHandCursor: true });
+    const tlacitko: TlacitkoPodat = { kontejner, plocha, text, stav: "skryto" };
+    kontejner.on("pointerover", () => plocha.setFillStyle(tlacitko.stav === "sedi" ? BARVY.zelenaHover : BARVY.mata));
+    kontejner.on("pointerout", () => plocha.setFillStyle(tlacitko.stav === "sedi" ? BARVY.zelena : BARVY.bila));
+    kontejner.on("pointerup", () => this.obsluz(i));
+    return tlacitko;
+  }
+
+  /** PODAT: schované, když tu nikdo není; zelené a pulzující, když podnos sedí */
+  private nastavPodat(i: number) {
+    const zakaznik = this.kolo.mista[i];
+    const stav: StavPodat = !zakaznik ? "skryto" : sedi(zakaznik.objednavka, this.kolo.podnos) ? "sedi" : "ceka";
+    const tlacitko = this.mista[i].podat;
+    if (stav === tlacitko.stav) return;
+    tlacitko.stav = stav;
+    tlacitko.kontejner.setVisible(stav !== "skryto");
+    tlacitko.plocha.setFillStyle(stav === "sedi" ? BARVY.zelena : BARVY.bila);
+    tlacitko.text.setColor(stav === "sedi" ? BARVY_TEXTU.bila : BARVY_TEXTU.inkoust);
+    tlacitko.pulz?.remove();
+    tlacitko.pulz = undefined;
+    tlacitko.kontejner.setScale(1);
+    if (stav === "sedi" && !chceOmezitPohyb()) {
+      tlacitko.pulz = this.tweens.add({ targets: tlacitko.kontejner, scale: PODAT.pulz, duration: 420, yoyo: true, repeat: -1, ease: "Sine.inOut" });
+    }
+  }
+
+  /** Po každé změně podnosu nebo zákazníků: odškrtat bubliny, přebarvit PODAT, poradit (průvodce) */
+  private obnovStav() {
+    this.mista.forEach((_, i) => { this.nakresliObsahObjednavky(i); this.nastavPodat(i); });
+    this.pruvodce();
+  }
+
+  /** Průvodce u prvního zákazníka: co udělat teď (ťuknout na jídlo, nebo na PODAT) */
+  private pruvodce() {
+    if (!this.ucim) return;
+    const i = this.kolo.mista.findIndex((z) => z !== null);
+    const zakaznik = i >= 0 ? this.kolo.mista[i] : null;
+    if (!zakaznik) { this.zvyrazniRegal([]); return; }
+    const { objednavka } = zakaznik;
+    const { podnos } = this.kolo;
+    let rada: string;
+    if (sedi(objednavka, podnos)) {
+      rada = hrajeSePrstem() ? this.t.krok2 : this.t.krok2Klavesy;
+      this.zvyrazniRegal([]);
+    } else if (maNavic(objednavka, podnos)) {
+      rada = this.t.krokNavic;
+      this.zvyrazniRegal([]);
+    } else {
+      rada = hrajeSePrstem() ? this.t.krok1 : this.t.krok1Klavesy;
+      const chybi = prubeh(objednavka, podnos).filter((p) => p.ma < p.chce).map((p) => p.klic);
+      this.zvyrazniRegal(this.kolo.chod.regal.flatMap((jidlo, r) => (chybi.includes(jidlo) ? [r] : [])));
+    }
+    if (rada !== this.radaPruvodce) {
+      this.rekni(rada, "ahoj", true);
+      this.radaPruvodce = rada;
+    }
+  }
+
+  private zvyrazniRegal(indexy: number[]) {
+    this.zare.forEach((zare, i) => zare.setVisible(indexy.includes(i)));
   }
 
   /** Podnos se čtyřmi talířky a tlačítko na vysypání */
@@ -203,10 +292,13 @@ export class Halo extends Phaser.Scene {
     this.kolo.chod.regal.forEach((jidlo, i) => {
       const x = REGAL.prvniX + i * REGAL.rozestup;
       const d = REGAL.dlazdice;
+      const zare = this.add.rectangle(x, 0, d + ZARE_REGALU.okraj, d + ZARE_REGALU.okraj, BARVY.zelena).setRounded(24).setVisible(false);
+      if (chceOmezitPohyb()) zare.setAlpha(ZARE_REGALU.do);
+      else this.tweens.add({ targets: zare, alpha: { from: ZARE_REGALU.od, to: ZARE_REGALU.do }, duration: 500, yoyo: true, repeat: -1 });
       const stin = this.add.rectangle(x + 5, 5, d, d, BARVY.inkoust).setRounded(18);
       const plocha = this.add.rectangle(x, 0, d, d, BARVY.bila).setRounded(18).setStrokeStyle(4, BARVY.inkoust);
       const obrazek = this.add.image(x, 0, klicSuroviny(jidlo)).setScale(REGAL.meritko);
-      const prvky: Phaser.GameObjects.GameObject[] = [stin, plocha, obrazek];
+      const prvky: Phaser.GameObjects.GameObject[] = [zare, stin, plocha, obrazek];
       if (!hrajeSePrstem()) {
         prvky.push(this.add.text(x - d / 2 + 10, -d / 2 + 4, String(i + 1), {
           fontFamily: PISMA.komiks, fontSize: "24px", color: BARVY_TEXTU.inkoust,
@@ -218,12 +310,14 @@ export class Halo extends Phaser.Scene {
       plocha.on("pointerup", () => this.pridej(i));
       this.regalKontejner.add(prvky);
       this.regal[i] = obrazek;
+      this.zare[i] = zare;
     });
   }
 
   private obnovRegal() {
     this.regalKontejner.destroy();
     this.regal = [];
+    this.zare = [];
     this.vytvorRegal();
   }
 
@@ -232,6 +326,7 @@ export class Halo extends Phaser.Scene {
     this.kolo.podnos.forEach((jidlo, i) => {
       this.naPodnosu.add(this.add.image(PODNOS.mista[i], 0, klicSuroviny(jidlo)).setScale(PODNOS.meritko));
     });
+    this.obnovStav();
   }
 
   private obnovListu() {
@@ -261,13 +356,13 @@ export class Halo extends Phaser.Scene {
       misto.kresleny = vytvorZakaznika(this, x, ZAKAZNIK.y, nahodnyVzhled());
       misto.postava = misto.kresleny.kontejner;
     }
-    misto.objednavka = this.vytvorObjednavku(x, zakaznik.objednavka);
+    this.vytvorObjednavku(i, x);
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: misto.postava, y: { from: misto.postava.y + ZAKAZNIK.prichod, to: misto.postava.y }, alpha: { from: 0, to: 1 }, duration: 260, ease: "Back.out" });
       this.tweens.add({ targets: misto.objednavka, scale: { from: 0.6, to: 1 }, duration: 220, ease: "Back.out" });
     }
     if (this.kolo.chod.druh === "telefon") this.radaPoprve("telefon", this.t.telefonHlaska);
-    else this.radaPoprve("prvni", hrajeSePrstem() ? this.t.prvni : this.t.prvniKlavesy);
+    this.obnovStav();
   }
 
   /** Zákazník odchází: spokojený nahoru, nespokojený dolů, null = jen uklidit (bez pohybu) */
@@ -278,6 +373,8 @@ export class Halo extends Phaser.Scene {
     misto.postava = undefined;
     misto.kresleny = undefined;
     misto.objednavka = undefined;
+    misto.obsahObjednavky = undefined;
+    misto.trpelivost = undefined;
     objednavka?.destroy();
     if (!postava) return;
     if (spokojeny === null || chceOmezitPohyb()) { postava.destroy(); return; }
@@ -287,56 +384,90 @@ export class Halo extends Phaser.Scene {
     });
   }
 
-  /** Bublina s objednávkou: obrázky (snídaně), napsaná jídla (telefon), nebo druhy jídla (přání) */
-  private vytvorObjednavku(x: number, objednavka: Objednavka): Phaser.GameObjects.Container {
+  /** Bublina s objednávkou: nahoře co zákazník chce (odškrtává se), dole proužek trpělivosti */
+  private vytvorObjednavku(i: number, x: number) {
     const { sirka, vyska, ocasek } = OBJEDNAVKA;
     const g = this.add.graphics().fillStyle(BARVY.bila).lineStyle(4, BARVY.inkoust);
     g.fillRoundedRect(-sirka / 2, -vyska / 2, sirka, vyska, 22).strokeRoundedRect(-sirka / 2, -vyska / 2, sirka, vyska, 22);
     g.fillTriangle(-ocasek, vyska / 2 - 3, ocasek, vyska / 2 - 3, 0, vyska / 2 + ocasek + 6);
     g.lineBetween(-ocasek, vyska / 2, 0, vyska / 2 + ocasek + 6).lineBetween(ocasek, vyska / 2, 0, vyska / 2 + ocasek + 6);
-    const prvky: Phaser.GameObjects.GameObject[] = [g];
-    if (objednavka.druh === "jidla" && this.kolo.chod.druh === "obrazky") {
-      prvky.push(...this.obrazkyObjednavky(objednavka.jidla));
-    } else {
-      prvky.push(this.add.text(0, 0, this.radkyObjednavky(objednavka).join("\n"), {
-        fontFamily: PISMA.text, fontStyle: "700", fontSize: "21px", color: BARVY_TEXTU.inkoust, align: "center", lineSpacing: 2,
-      }).setOrigin(0.5));
-    }
-    return this.add.container(x, OBJEDNAVKA.y, prvky).setDepth(2);
+    const obsah = this.add.container(0, OBJEDNAVKA.obsahY);
+    const y = OBJEDNAVKA.trpelivostY;
+    const pozadi = this.add.rectangle(0, y, TRPELIVOST.sirka, TRPELIVOST.vyska, BARVY.papir).setStrokeStyle(3, BARVY.inkoust);
+    const trpelivost = this.add.rectangle(-TRPELIVOST.sirka / 2, y, TRPELIVOST.sirka, TRPELIVOST.vyska, BARVY.zelena).setOrigin(0, 0.5);
+    const misto = this.mista[i];
+    misto.objednavka = this.add.container(x, OBJEDNAVKA.y, [g, obsah, pozadi, trpelivost]).setDepth(2);
+    misto.obsahObjednavky = obsah;
+    misto.trpelivost = trpelivost;
   }
 
-  private obrazkyObjednavky(jidla: Partial<Record<Surovina, number>>): Phaser.GameObjects.GameObject[] {
-    const polozky = Object.entries(jidla) as [Surovina, number][];
-    const sirky = polozky.map(([, n]) => (n > 1 ? IKONA_OBJEDNAVKY.sirkaSPoctem : IKONA_OBJEDNAVKY.sirka));
+  /** Obsah bubliny podle toho, co už je na podnosu: hotové položky mají zelenou fajfku */
+  private nakresliObsahObjednavky(i: number) {
+    const misto = this.mista[i];
+    const zakaznik = this.kolo.mista[i];
+    const obsah = misto.obsahObjednavky;
+    if (!obsah || !zakaznik) return;
+    obsah.removeAll(true);
+    const polozky = prubeh(zakaznik.objednavka, this.kolo.podnos);
+    if (zakaznik.objednavka.druh === "jidla" && this.kolo.chod.druh === "obrazky") {
+      obsah.add(this.obrazkyObjednavky(polozky));
+    } else {
+      obsah.add(this.radkyObjednavky(zakaznik.objednavka, polozky));
+    }
+  }
+
+  private obrazkyObjednavky(polozky: { klic: string; chce: number; ma: number }[]): Phaser.GameObjects.GameObject[] {
+    const sirky = polozky.map((p) => (p.chce > 1 ? IKONA_OBJEDNAVKY.sirkaSPoctem : IKONA_OBJEDNAVKY.sirka));
     let x = -sirky.reduce((s, w) => s + w, 0) / 2;
     const prvky: Phaser.GameObjects.GameObject[] = [];
-    polozky.forEach(([jidlo, n], i) => {
+    polozky.forEach((p, i) => {
       const vpravo = x + sirky[i];
-      if (n > 1) {
-        prvky.push(this.add.text(x + 2, 0, `${n}×`, {
-          fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: BARVY_TEXTU.inkoust,
+      const hotovo = p.ma >= p.chce;
+      if (p.chce > 1) {
+        // „2×“, a když je na podnosu teprve jeden, tak „1/2“
+        const popis = p.ma > 0 && !hotovo ? `${p.ma}/${p.chce}` : `${p.chce}×`;
+        prvky.push(this.add.text(x + 2, 0, popis, {
+          fontFamily: PISMA.text, fontStyle: "700", fontSize: "22px", color: p.ma > 0 ? BARVY_TEXTU.zelena : BARVY_TEXTU.inkoust,
         }).setOrigin(0, 0.5));
       }
-      prvky.push(this.add.image(vpravo - IKONA_OBJEDNAVKY.sirka / 2, 0, klicSuroviny(jidlo)).setScale(IKONA_OBJEDNAVKY.meritko));
+      const ix = vpravo - IKONA_OBJEDNAVKY.sirka / 2;
+      prvky.push(this.add.image(ix, 0, klicSuroviny(p.klic as Surovina)).setScale(IKONA_OBJEDNAVKY.meritko));
+      if (hotovo) prvky.push(this.vytvorFajfku(ix + ODSKRTNUTO.dx, ODSKRTNUTO.dy));
       x = vpravo;
     });
     return prvky;
   }
 
-  private radkyObjednavky(objednavka: Objednavka): string[] {
-    if (objednavka.druh === "jidla") {
-      return (Object.entries(objednavka.jidla) as [Surovina, number][]).map(([jidlo, n]) => `${n}× ${this.t.jidla[jidlo]}`);
-    }
-    return (Object.entries(objednavka.casti) as [Cast, number][]).map(([cast, n]) => `${n}× ${this.t.casti[cast]}`);
+  /** Zelené kolečko s bílou fajfkou – tahle položka už je na podnosu */
+  private vytvorFajfku(x: number, y: number): Phaser.GameObjects.Container {
+    const r = ODSKRTNUTO.polomer;
+    const kolecko = this.add.circle(0, 0, r, BARVY.zelena).setStrokeStyle(2, BARVY.bila);
+    const fajfka = this.add.graphics().lineStyle(4, BARVY.bila).beginPath()
+      .moveTo(-r * 0.45, 0).lineTo(-r * 0.1, r * 0.35).lineTo(r * 0.5, -r * 0.35).strokePath();
+    return this.add.container(x, y, [kolecko, fajfka]);
   }
 
-  /** Proužek trpělivosti: zelený → žlutý → červený; pod třetinou se zákazník mračí */
+  /** Napsaná objednávka (telefon, přání): každý řádek zvlášť, hotový řádek s fajfkou a zeleně */
+  private radkyObjednavky(objednavka: Objednavka, polozky: { klic: string; chce: number; ma: number }[]): Phaser.GameObjects.GameObject[] {
+    const nazev = (klic: string) => (objednavka.druh === "jidla" ? this.t.jidla[klic as Surovina] : this.t.casti[klic as Cast]);
+    const prvniY = -((polozky.length - 1) * OBJEDNAVKA.radek) / 2;
+    const prvky: Phaser.GameObjects.GameObject[] = [];
+    polozky.forEach((p, i) => {
+      const y = prvniY + i * OBJEDNAVKA.radek;
+      const hotovo = p.ma >= p.chce;
+      const text = this.add.text(hotovo ? 12 : 0, y, `${p.chce}× ${nazev(p.klic)}`, {
+        fontFamily: PISMA.text, fontStyle: "700", fontSize: "20px", color: hotovo ? BARVY_TEXTU.zelena : BARVY_TEXTU.inkoust,
+      }).setOrigin(0.5);
+      prvky.push(text);
+      if (hotovo) prvky.push(this.vytvorFajfku(text.x - text.width / 2 - 14, y).setScale(0.75));
+    });
+    return prvky;
+  }
+
+  /** Proužek trpělivosti v bublině: zelený → žlutý → červený; pod třetinou se zákazník mračí */
   private posunTrpelivost(i: number) {
     const misto = this.mista[i];
-    const je = this.kolo.mista[i] !== null;
-    misto.trpelivostPozadi.setVisible(je);
-    misto.trpelivost.setVisible(je);
-    if (!je) return;
+    if (!misto.trpelivost || this.kolo.mista[i] === null) return;
     const podil = this.kolo.podilTrpelivosti(i);
     misto.trpelivost.setScale(podil, 1).setFillStyle(podil > ZLUTA_POD ? BARVY.zelena : podil > MRACI_SE_POD ? BARVY.horcice : BARVY.terakota);
     const nalada: NaladaZakaznika = podil < MRACI_SE_POD || this.time.now < misto.zlobiSeDo ? "zlost" : "ceka";
@@ -355,6 +486,7 @@ export class Halo extends Phaser.Scene {
     if (!chceOmezitPohyb()) this.cameras.main.flash(120, BARVA_CHYBY.r, BARVA_CHYBY.g, BARVA_CHYBY.b);
     this.odejdi(i, false);
     this.rekni(this.t.odeselHlaska, "jejda");
+    this.obnovStav();
   }
 
   // ——— Ovládání a hra ———
@@ -417,8 +549,15 @@ export class Halo extends Phaser.Scene {
         ukazCitoslovce(this, x, ZAKAZNIK.y - 80, Phaser.Utils.Array.GetRandom(this.t.citoslovce));
         ukazBody(this, x + 60, ZAKAZNIK.y - 30, this.kolo.body - bodyPred);
         this.odejdi(i, true);
-        this.posunTrpelivost(i);
-        this.nalada("radost");
+        this.obnovStav();
+        if (this.ucim) {
+          // průvodce skončil: teď už čas běží a přicházejí další zákazníci
+          this.ucim = false;
+          this.zvyrazniRegal([]);
+          this.rekni(this.t.krok3, "radost");
+        } else {
+          this.nalada("radost");
+        }
         this.obnovListu();
         if (this.kolo.hotovo) this.dokonciChod();
     }
@@ -477,7 +616,7 @@ export class Halo extends Phaser.Scene {
   }
 
   private zacniDalsiChod() {
-    this.mista.forEach((_, i) => { this.odejdi(i, null); this.posunTrpelivost(i); });
+    this.mista.forEach((_, i) => this.odejdi(i, null));
     this.obnovPodnos();
     this.obnovRegal();
     this.zacniCasChodu();
@@ -535,7 +674,9 @@ export class Halo extends Phaser.Scene {
     });
   }
 
-  private rekni(text: string, nalada: Nalada) {
+  /** Tečka něco řekne; naporad = bublina zůstane, dokud Tečka neřekne něco jiného (průvodce) */
+  private rekni(text: string, nalada: Nalada, naporad = false) {
+    if (!naporad) this.radaPruvodce = "";     // průvodce se pak ozve znovu při dalším kroku
     this.nalada(nalada);
     this.bublina?.destroy();
     this.schovaniBubliny?.remove();
@@ -545,6 +686,6 @@ export class Halo extends Phaser.Scene {
     if (!chceOmezitPohyb()) {
       this.tweens.add({ targets: bublina, scale: { from: 0.85, to: 1 }, duration: 160, ease: "Back.out" });
     }
-    this.schovaniBubliny = this.time.delayedCall(DOBA_BUBLINY, () => bublina.destroy());
+    if (!naporad) this.schovaniBubliny = this.time.delayedCall(DOBA_BUBLINY, () => bublina.destroy());
   }
 }
